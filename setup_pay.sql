@@ -2,9 +2,9 @@
 -- 1) 가격 표: 누구나 읽을 수 있고, 고치는 건 관리자(대시보드)만.
 create table if not exists public.app_settings (
   id int primary key default 1 check (id = 1),
-  price int not null default 1000
+  price int not null default 3900
 );
-insert into public.app_settings (id, price) values (1, 1000) on conflict (id) do nothing;
+insert into public.app_settings (id, price) values (1, 3900) on conflict (id) do update set price = 3900;
 alter table public.app_settings enable row level security;
 drop policy if exists "settings read" on public.app_settings;
 create policy "settings read" on public.app_settings for select to anon, authenticated using (true);

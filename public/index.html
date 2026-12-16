@@ -692,7 +692,7 @@ async function initAuth(){if(!SB){drawAcct();return}
   SB.auth.onAuthStateChange(async(ev,ses)=>{const was=!!ME;ME=ses?ses.user:null;if(!!ME!==was){await loadCloud();drawAcct();if(st!==3&&st!==4)start(true)}})}
 // ===== 복채(토스페이먼츠 결제위젯) =====
 const TOSS_CK='test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm';
-let PRICE=1000,WG=null,BOOT=null;const PK='zwds-pending';
+let PRICE=3900,WG=null,BOOT=null;const PK='zwds-pending';
 const inpOf=v=>({cal:v.cal,date:v.date,time:v.time,sex:v.sex,leap:!!v.leap,kst:v.kst!==false,city:v.city||''});
 const paid=v=>CLOUD.some(x=>hlabel(x)===hlabel(v));
 const kakaoLogin=()=>SB.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname}});
