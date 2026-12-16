@@ -205,7 +205,7 @@ body.mine header.band{display:none}
 <div id="log" aria-live="polite"></div>
 <div id="chips"></div>
 <div id="paybox" hidden><div id="paytop"><b>복채 <span id="price"></span>원</b><button type="button" id="paycancel">닫기</button></div><div id="payment-method"></div><div id="agreement"></div><button type="button" id="paybtn">복채 내기</button><p class="paynote">지금은 테스트 결제라 실제로 돈이 나가지 않아요.</p></div>
-<form id="cf" autocomplete="off"><input id="ci" aria-label="답하기" placeholder="예: 2000.01.01 양력 12:34 여자"><button type="submit">보내기</button></form>
+<form id="cf" autocomplete="off"><input id="ci" aria-label="답하기" placeholder="예: 2000.01.01 양력 12:34 여자 서울"><button type="submit">보내기</button></form>
 <label class="chk sm"><input id="kst" type="checkbox" checked> 태어난 곳 기준 진태양시 보정 (경도·서머타임·균시차)</label>
 </div>
 <div class="err" id="err" role="status"></div>
@@ -739,7 +739,7 @@ function setChips(o){chips.innerHTML='';o.forEach(x=>{const b=document.createEle
 function pDate(t){t=t.replace(/\s/g,'');let m=t.match(/^(\d{4})(\d{2})(\d{2})$/)||t.match(/(\d{2,4})\D+(\d{1,2})\D+(\d{1,2})/);if(!m)return null;let y=+m[1];const yy=new Date().getFullYear()%100;if(y<100)y+=y<=yy?2000:1900;const mo=+m[2],d=+m[3];if(y<1900||y>2100||mo<1||mo>12||d<1||d>31)return null;return y+'-'+mo+'-'+d}
 function pTime(t){t=t.replace(/\s/g,'');if(/모르|몰라/.test(t))return 'x';let m=t.match(/(\d{1,2})(?::|시)(\d{1,2})?/)||t.match(/^(\d{1,2})(\d{2})$/)||t.match(/^(\d{1,2})$/);if(!m)return null;let h=+m[1],mi=+(m[2]||0);
  if(/오후|저녁|밤/.test(t)&&h<12)h+=12;if(/(오전|새벽|아침)/.test(t)&&h===12)h=0;if(/밤/.test(t)&&h===24)h=0;if(h>23||mi>59)return null;return h+':'+mi}
-const EX='2000.01.01 양력 12:34 여자';
+const EX='2000.01.01 양력 12:34 여자 서울';
 async function start(again){log.innerHTML='';st=0;cur={};chatView.said=0;if(location.hash==='#read')history.replaceState(null,'',location.pathname);document.body.classList.remove('reading');$('out').hidden=true;
   await bot(again?'또 왔구나. 오늘은 누구의 별자리를 비춰 볼까?':'정화수 한 그릇 떠 놓고 왔느냐. 북두의 일곱 별이 너를 굽어보고 있단다.',[],300);
   await bot('네가 세상에 온 날을 한 번에 일러 주렴.\n생년월일, 양력인지 음력인지, 태어난 시각, 아들인지 딸인지.\n예: '+EX+'\n(음력 윤달이면 "윤달", 태어난 도시도 적어 주면 그곳 해에 맞춰 더 정확히 본단다)'+(hist().length?'\n\n전에 비춰 본 별자리는 아래에서 다시 펼쳐 볼 수 있단다.':''),hist().slice(0,6).map(hlabel))}
