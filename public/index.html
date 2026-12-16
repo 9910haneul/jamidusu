@@ -112,6 +112,7 @@ main .grid{border:1px solid #3a4b6e;box-shadow:0 0 0 6px #0f1a2e,0 0 40px #1d356
 .bot::before{content:"✦ 칠성님";display:block;font-size:12px;color:#ffb59f;margin-bottom:2px}
 .me{background:#ff8a6b;color:#1a0f0c;border-top-right-radius:4px;align-self:flex-end}
 #chips{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+#paybox{background:#fff;color:#191f28;border-radius:16px;padding:14px 10px 12px;margin:10px 0}#paytop{display:flex;justify-content:space-between;align-items:center;padding:2px 14px 6px}#paytop b{font-size:17px}#paycancel{background:none;border:0;color:#6b7684;min-height:36px}#paybtn{display:block;width:calc(100% - 28px);margin:8px auto 0;min-height:52px;border:0;border-radius:12px;background:#ff8a6b;color:#fff;font-size:17px;font-weight:700}.paynote{text-align:center;color:#8b95a1;font-size:12px;margin:8px 0 0}
 #chips button{background:transparent;color:#ffd1c2;border:1px solid #ff8a6b;border-radius:999px;min-height:40px;padding:6px 14px;font-weight:500}
 #cf{display:flex;gap:8px;margin-top:6px}#cf input{flex:1}
 .sm{font-size:13px;color:#93a1b8;margin-top:8px}
@@ -203,6 +204,7 @@ body.mine header.band{display:none}
 <div id="chat">
 <div id="log" aria-live="polite"></div>
 <div id="chips"></div>
+<div id="paybox" hidden><div id="paytop"><b>복채 <span id="price"></span>원</b><button type="button" id="paycancel">닫기</button></div><div id="payment-method"></div><div id="agreement"></div><button type="button" id="paybtn">복채 내기</button><p class="paynote">지금은 테스트 결제라 실제로 돈이 나가지 않아요.</p></div>
 <form id="cf" autocomplete="off"><input id="ci" aria-label="답하기" placeholder="예: 2000.01.01 양력 12:34 여자"><button type="submit">보내기</button></form>
 <label class="chk sm"><input id="kst" type="checkbox" checked> 한국 시간 30분 보정 (실제 태양시에 맞춤)</label>
 </div>
@@ -246,6 +248,7 @@ body.mine header.band{display:none}
 
 <script src="https://cdn.jsdelivr.net/npm/iztro@2.6.5/dist/iztro.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="https://js.tosspayments.com/v2/standard"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -672,8 +675,41 @@ function myView(){document.body.classList.remove('reading');document.body.classL
 async function saveCloud(v){if(!SB||!ME)return;const input={cal:v.cal,date:v.date,time:v.time,sex:v.sex,leap:!!v.leap,kst:!!v.kst};
   const {error}=await SB.from('readings').insert({label:hlabel(input),input});if(error)console.error(error);await loadCloud();drawAcct()}
 async function initAuth(){if(!SB){drawAcct();return}
-  const {data}=await SB.auth.getSession();ME=data.session?data.session.user:null;await loadCloud();drawAcct();
+  const {data}=await SB.auth.getSession();ME=data.session?data.session.user:null;await loadCloud();drawAcct();resume();
   SB.auth.onAuthStateChange(async(ev,ses)=>{const was=!!ME;ME=ses?ses.user:null;if(!!ME!==was){await loadCloud();drawAcct();if(st!==3&&st!==4)start(true)}})}
+// ===== 복채(토스페이먼츠 결제위젯) =====
+const TOSS_CK='test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm';
+let PRICE=1000,WG=null,BOOT=null;const PK='zwds-pending';
+const inpOf=v=>({cal:v.cal,date:v.date,time:v.time,sex:v.sex,leap:!!v.leap,kst:v.kst!==false});
+const paid=v=>CLOUD.some(x=>hlabel(x)===hlabel(v));
+const kakaoLogin=()=>SB.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname}});
+function savePend(){try{sessionStorage.setItem(PK,JSON.stringify(inpOf(cur)))}catch(x){}}
+function getPend(){try{return JSON.parse(sessionStorage.getItem(PK)||'null')}catch(x){return null}}
+async function loadPrice(){if(!SB)return;const {data}=await SB.from('app_settings').select('price').eq('id',1).maybeSingle();if(data&&data.price)PRICE=data.price}
+async function openPay(){const box=$('paybox');$('price').textContent=PRICE.toLocaleString();box.hidden=false;
+  try{if(!window.TossPayments)throw new Error('no toss');if(!WG)WG=TossPayments(TOSS_CK).widgets({customerKey:ME.id});
+    await WG.setAmount({currency:'KRW',value:PRICE});
+    if(!openPay.drawn){await Promise.all([WG.renderPaymentMethods({selector:'#payment-method',variantKey:'DEFAULT'}),WG.renderAgreement({selector:'#agreement',variantKey:'AGREEMENT'})]);openPay.drawn=1}
+    box.scrollIntoView({behavior:'smooth',block:'start'})}
+  catch(e){console.error(e);box.hidden=true;bot('복채 상을 펴는 데 문제가 생겼구나. 잠시 뒤 다시 해 보렴.',['복채 내기'])}}
+async function payNow(){if(!ME||!WG)return;const b=$('paybtn');b.disabled=true;
+  const oid='cs'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+  const {error}=await SB.from('payments').insert({order_id:oid,amount:PRICE,input:inpOf(cur)});
+  if(error){b.disabled=false;console.error(error);alert('주문을 만들지 못했어요. 새로고침한 뒤 다시 해 주세요.');return}
+  savePend();const md=ME.user_metadata||{};
+  try{await WG.requestPayment({orderId:oid,orderName:'칠성님 명반 풀이',successUrl:location.origin+location.pathname+'?pay=ok',failUrl:location.origin+location.pathname+'?pay=fail',customerName:(md.name||md.nickname||'').slice(0,20)||undefined})}
+  catch(e){console.error(e)}b.disabled=false}
+async function resume(){const q=new URLSearchParams(location.search),pay=q.get('pay'),pend=getPend();
+  if(!pay&&!(pend&&ME))return;if(BOOT)await BOOT;
+  if(pay){history.replaceState(null,'',location.pathname+location.hash);
+    if(pay==='ok'&&ME){st=4;await bot('놓아 준 복채를 확인하고 있단다…',[],300);
+      const {data,error}=await SB.functions.invoke('confirm-payment',{body:{paymentKey:q.get('paymentKey'),orderId:q.get('orderId'),amount:+q.get('amount')}});
+      if(error||!data||!data.ok){let m='';try{m=(await error.context.json()).error||''}catch(x){}console.error(error,data);cur=pend||{};st=pend?7:0;
+        return bot('복채가 제대로 놓이지 않았구나.'+(m?' ('+m+')':'')+(pend?'\n다시 해 볼까?':''),pend?['복채 내기']:[])}
+      try{sessionStorage.removeItem(PK)}catch(x){}await loadCloud();drawAcct();cur=inpOf(data.input);setv(cur);return showResult()}
+    if(pend){cur=pend;st=7;return bot('복채 놓기를 멈췄구나. 마음이 정해지면 다시 하렴.',['복채 내기'])}return}
+  cur=pend;try{sessionStorage.removeItem(PK)}catch(x){}setv(cur);return askPay()}
+$('paybtn').onclick=payNow;$('paycancel').onclick=()=>{$('paybox').hidden=true};
 const KEYH='zwds-history';
 const hist=()=>{if(ME)return CLOUD;try{return JSON.parse(localStorage.getItem(KEYH)||'[]')}catch(x){return[]}};
 const hlabel=v=>v.date.replace(/-/g,'.')+' '+(v.cal==='lunar'?'음력':'양력')+' '+v.time.replace(/:(\d)$/,':0$1')+' '+(v.sex==='女'?'여자':'남자');
@@ -706,7 +742,9 @@ function parseAll(t){const o={};let r=' '+t+' ';
   else if(/모르|몰라/.test(tr))o.time='x';
   return o}
 async function answer(t){t=String(t).trim();if(!t)return;say(t,'me');$('ci').value='';
-  if(/처음부터|다시 시작/.test(t))return start(true);
+  if(/처음부터|다시 시작/.test(t)){$('paybox').hidden=true;return start(true)}
+  if(st===6&&/로그인|카카오/.test(t)){kakaoLogin();return}
+  if(st===7&&/복채|결제|낼게|내기|낼래/.test(t)){openPay();return}
   {const hv=hist().find(x=>hlabel(x)===t);if(hv){cur={cal:hv.cal,date:hv.date,time:hv.time,sex:hv.sex,leap:!!hv.leap};return proceed()}}
   if(st===5&&/봐|볼래|볼게|명반|보러|보여|응|네|ㅇㅇ|좋아/.test(t)){reveal();return}
   if(st===3){if(/^(맞아요|맞아|맞습니다|응|네|예|ㅇㅇ|ㅇ|그래|맞음)/.test(t))return proceed();
@@ -719,11 +757,17 @@ async function answer(t){t=String(t).trim();if(!t)return;say(t,'me');$('ci').val
   if(miss.length===4){cur={};return bot('별빛에 글자가 흐려 잘 읽히지 않는구나. 이렇게 적어 주겠니?\n예: '+EX)}
   if(miss.length)return bot('옳지, 조금만 더 일러 주렴.\n빠진 것: '+miss.join(', '),!cur.cal?['양력','음력']:!cur.sex?['남자','여자']:[]);
   st=3;return bot((cur.cal==='lunar'?(cur.leap?'음력(윤달) ':'음력 '):'양력 ')+cur.date.replace(/^(\d+)-(\d+)-(\d+)$/,'$1년 $2월 $3일')+' '+cur.time.replace(/^(\d+):(\d+)$/,(m,h,mi)=>h+'시 '+mi+'분')+'에 태어난 '+(cur.sex==='女'?'딸':'아들')+'이로구나.\n이게 맞느냐?',['맞아요','아니에요'])}
-async function proceed(){
-  cur.kst=$('kst').checked;st=4;await bot('네가 태어나던 밤, 일곱 별이 어디를 비추고 있었는지 보자꾸나…',[],900);
+async function proceed(){cur.kst=$('kst').checked;
+  if(ME&&paid(cur))return showResult();
+  if(!SB)return bot('오늘은 복채 상을 차릴 수가 없구나. 잠시 뒤 다시 오렴.');
+  if(!ME){savePend();st=6;return bot('별자리를 비추려면 먼저 네가 누구인지 알아야 한단다.\n카카오로 로그인하고 오렴. 일러 준 생년월일은 기억해 두마.',['카카오로 로그인'])}
+  return askPay()}
+async function askPay(){st=7;await loadPrice();await bot('좋다. 복채 '+PRICE.toLocaleString()+'원을 놓으면 네 별자리를 펼쳐 보이마.',['복채 내기']);openPay()}
+async function showResult(){
+  $('paybox').hidden=true;st=4;await bot('네가 태어나던 밤, 일곱 별이 어디를 비추고 있었는지 보자꾸나…',[],900);
   if(!run(cur,false)){cur={};st=0;return bot('이 날로는 별자리가 맞춰지지 않는구나. 다시 한 번 일러 주렴.\n예: '+EX)}
   try{localStorage.setItem(KEY,JSON.stringify(cur))}catch(x){}
-  addHist(cur);saveCloud(cur);
+  addHist(cur);
   const mi=A.palaces.findIndex(p=>p.name==='명궁'),m=A.palaces[mi],ms=(m.majorStars.length?m.majorStars:A.palaces[(mi+6)%12].majorStars).map(x=>x.name);
   const k=STAR[ms[0]];const fw=sysOf();const gj=geju();
   await bot('네 명궁에는 '+(m.majorStars.length?jo(ms.join('·'),'이','가')+' 자리를 지키고 있구나.':'주성이 없어, 맞은편의 '+jo(ms.join('·'),'을','를')+' 비추어 쓰는 명이란다. 곁의 사람과 환경에서 힘을 얻는 아이지.')+(k?'\n'+jo(ms[0],'은','는')+' '+k[0]+'. '+k[1]:''),[],900);
@@ -872,7 +916,7 @@ $('cf').addEventListener('submit',e=>{e.preventDefault();answer($('ci').value)})
 
 if(!window.iztro){$('err').textContent='계산 라이브러리를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';say('오늘은 구름이 짙어 별이 보이지 않는구나. 조금 있다 다시 오렴.')}
 else{let v=null;try{v=JSON.parse(localStorage.getItem(KEY)||'null')}catch(x){}
-  if(v&&v.date){setv(v);run(v,false);start(true)}else{v={cal:'solar',date:'2000-01-01',time:'12:00',sex:'男',leap:false,kst:true};setv(v);run(v,true);start(false)}}
+  if(v&&v.date){setv(v);run(v,false);BOOT=start(true)}else{v={cal:'solar',date:'2000-01-01',time:'12:00',sex:'男',leap:false,kst:true};setv(v);run(v,true);BOOT=start(false)}}
 }
 </script>
 </body>
