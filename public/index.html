@@ -177,6 +177,22 @@ body.reading header.band{display:none}
 #rbar #back{background:transparent;color:#ffd27a;border:1px solid #3a4b6e;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700;cursor:pointer}
 #rbar #back:hover{background:#1b2947}
 #rtitle{color:#93a1b8;font-size:14px}
+
+body.mine header.band{display:none}
+#acct .mebtn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid #2f3f60;border-radius:999px;padding:5px 14px 5px 6px;min-height:40px;color:#c9d3e6;cursor:pointer;font-size:14px}
+#acct .mebtn:hover{background:#1b2947}#acct .mebtn b{color:#ffd27a}
+#acct .mebtn img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+#mypage{padding-top:24px;padding-bottom:40px;min-height:70vh}
+#rbar2{margin:6px 0 18px}
+.backbtn{background:transparent;color:#ffd27a;border:1px solid #3a4b6e;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700;cursor:pointer}
+#myhead{display:flex;align-items:center;gap:16px;margin-bottom:18px}#myhead h2{margin:0;font-size:clamp(22px,3vw,28px)}
+.myav{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #ffd27a}
+#mylist{display:flex;flex-direction:column;gap:10px;max-width:720px}
+.myrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0f1a2ecc;border:1px solid #2f3f60;border-radius:14px;padding:14px 16px}
+.myrow b{display:block;font-size:17px;color:#e3e8f2}.myrow small{color:#93a1b8;font-size:13px}
+.myact{display:flex;gap:8px}.myact button{border-radius:999px;padding:8px 14px;min-height:38px;font-weight:700;cursor:pointer}
+.myact .see{background:#ff8a65;color:#1a1020;border:0}.myact .del{background:transparent;color:#93a1b8;border:1px solid #3a4b6e}
+#acct2 .kakao{background:#FEE500;color:#191919;border:0;border-radius:12px;padding:8px 16px;min-height:40px;font-weight:700;display:inline-flex;align-items:center;gap:6px}#acct2 .kakao svg{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -222,6 +238,10 @@ body.reading header.band{display:none}
 </div>
 <div id="book"><nav id="toc" aria-label="목차"></nav><div id="stage"></div><div id="pager"><button type="button" id="prev">‹ 이전</button><span id="pinfo"></span><button type="button" id="next">다음 ›</button></div></div>
 </div></main>
+<section class="band" id="mypage" hidden><div class="wrap">
+<div id="rbar2"><button type="button" class="backbtn" id="myback">‹ 칠성님께 돌아가기</button></div>
+<div id="myhead"></div><div id="mylist"></div>
+</div></section>
 <footer class="band"><div class="wrap note">자미두수 명반 풀이 · 입력한 내용은 이 브라우저에만 저장돼요.</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/iztro@2.6.5/dist/iztro.min.js"></script>
@@ -630,10 +650,25 @@ try{if(SUPA_URL&&SUPA_KEY&&window.supabase)SB=window.supabase.createClient(SUPA_
 const KIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .9.1 1.3.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>';
 function drawAcct(){const el=$('acct');if(!SB){el.innerHTML='';return}
   if(ME){const n=(ME.user_metadata&&(ME.user_metadata.name||ME.user_metadata.full_name||ME.user_metadata.nickname||ME.user_metadata.preferred_username))||'나';
-    el.innerHTML='<span>'+esc(n)+'님 · 기록 '+CLOUD.length+'개</span><button type="button" class="out" id="logout">로그아웃</button>';$('logout').onclick=async()=>{await SB.auth.signOut();ME=null;CLOUD=[];drawAcct();start(true)}}
+    const av=ME.user_metadata&&(ME.user_metadata.avatar_url||ME.user_metadata.picture);
+    el.innerHTML='<button type="button" class="mebtn" id="mypg" title="마이페이지">'+(av?'<img src="'+esc(av)+'" alt="">':'')+'<b>'+esc(n)+'님</b> · 기록 '+CLOUD.length+'개 ›</button><button type="button" class="out" id="logout">로그아웃</button>';
+    $('mypg').onclick=()=>{location.hash='my'};$('logout').onclick=doLogout;if(location.hash==='#my')drawMy()}
   else{el.innerHTML='<button type="button" class="kakao" id="klogin">'+KIC+'카카오로 로그인</button>';$('klogin').onclick=()=>SB.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname}})}}
-async function loadCloud(){if(!SB||!ME){CLOUD=[];return}const {data,error}=await SB.from('readings').select('input,created_at').order('created_at',{ascending:false}).limit(30);
-  if(error){console.error(error);CLOUD=[];return}const seen=new Set();CLOUD=(data||[]).map(r=>r.input).filter(v=>v&&v.date&&!seen.has(hlabel(v))&&seen.add(hlabel(v)))}
+let ROWS=[];
+async function doLogout(){await SB.auth.signOut();ME=null;CLOUD=[];ROWS=[];drawAcct();if(location.hash)history.pushState(null,'',location.pathname);route();start(true)}
+async function loadCloud(){if(!SB||!ME){CLOUD=[];ROWS=[];return}const {data,error}=await SB.from('readings').select('id,input,created_at').order('created_at',{ascending:false}).limit(200);
+  if(error){console.error(error);CLOUD=[];ROWS=[];return}const m=new Map();
+  (data||[]).forEach(r=>{const v=r.input;if(!v||!v.date)return;const k=hlabel(v);if(!m.has(k))m.set(k,{v,ids:[],at:r.created_at,n:0});const o=m.get(k);o.ids.push(r.id);o.n++});
+  ROWS=[...m.values()];CLOUD=ROWS.map(o=>o.v)}
+function drawMy(){const el=$('mylist');if(!el)return;
+  if(!ME){$('myhead').innerHTML='<div><h2>마이페이지</h2><p class="note">카카오로 로그인하면 지금까지 본 명반이 여기에 모여요.</p></div>';el.innerHTML=SB?'<div id="acct2"><button type="button" class="kakao" id="klogin2">'+KIC+'카카오로 로그인</button></div>':'';if($('klogin2'))$('klogin2').onclick=()=>SB.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname+'#my'}});return}
+  const md=ME.user_metadata||{},n=md.name||md.full_name||md.nickname||md.preferred_username||'나',av=md.avatar_url||md.picture;
+  $('myhead').innerHTML=(av?'<img class="myav" src="'+esc(av)+'" alt="">':'')+'<div><h2>'+esc(n)+'님의 별자리 기록</h2><p class="note">지금까지 칠성님께 비춰 본 명반 '+ROWS.length+'개</p></div>';
+  if(!ROWS.length){el.innerHTML='<p class="note">아직 저장된 기록이 없어요. 칠성님께 생년월일을 일러 드리면 여기에 차곡차곡 쌓여요.</p>';return}
+  el.innerHTML=ROWS.map((o,i)=>{const d=new Date(o.at);return '<div class="myrow"><div><b>'+esc(hlabel(o.v))+'</b><small>'+d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' 저장'+(o.n>1?' · '+o.n+'번 봄':'')+'</small></div><div class="myact"><button type="button" class="see" data-i="'+i+'">풀이 보기</button><button type="button" class="del" data-i="'+i+'">삭제</button></div></div>'}).join('');
+  el.querySelectorAll('.see').forEach(b=>b.onclick=()=>{const o=ROWS[+b.dataset.i];cur={cal:o.v.cal,date:o.v.date,time:o.v.time,sex:o.v.sex,leap:!!o.v.leap,kst:o.v.kst!==false};if(run(cur,false)){st=5;location.hash='read'}});
+  el.querySelectorAll('.del').forEach(b=>b.onclick=async()=>{const o=ROWS[+b.dataset.i];if(!confirm('「'+hlabel(o.v)+'」 기록을 지울까요?'))return;const {error}=await SB.from('readings').delete().in('id',o.ids);if(error){alert('지우지 못했어요. 잠시 뒤 다시 해 주세요.');console.error(error);return}await loadCloud();drawAcct();drawMy()})}
+function myView(){document.body.classList.remove('reading');document.body.classList.add('mine');$('out').hidden=true;$('mypage').hidden=false;drawMy();scrollTo(0,0)}
 async function saveCloud(v){if(!SB||!ME)return;const input={cal:v.cal,date:v.date,time:v.time,sex:v.sex,leap:!!v.leap,kst:!!v.kst};
   const {error}=await SB.from('readings').insert({label:hlabel(input),input});if(error)console.error(error);await loadCloud();drawAcct()}
 async function initAuth(){if(!SB){drawAcct();return}
@@ -698,14 +733,17 @@ async function proceed(){
   st=5;return bot('네 이야기를 책 한 권에 차례로 적어 두었단다. 맨 앞에는 네 명반을 그려 두었지.\n한번 볼래?',['봐볼래'])}
 function reveal(){if(location.hash!=='#read')location.hash='read';else readView()}
 function readView(){if(!CH.length){history.replaceState(null,'',location.pathname);return}
-  document.body.classList.add('reading');$('out').hidden=false;
+  document.body.classList.remove('mine');$('mypage').hidden=true;document.body.classList.add('reading');$('out').hidden=false;
   $('rtitle').textContent=A?(A.solarDate.replace(/-/g,'.')+' · '+A.time+' 의 명반'):'';
   layout();show(0,true);scrollTo(0,0)}
 function chatView(){document.body.classList.remove('reading');$('out').hidden=true;
   if(st===5&&!chatView.said){chatView.said=1;bot('다시 보고 싶으면 언제든 "봐볼래"라고 하렴.',['봐볼래'])}}
-addEventListener('hashchange',()=>location.hash==='#read'?readView():chatView());
+function route(){const h=location.hash;if(h!=='#my'){document.body.classList.remove('mine');$('mypage').hidden=true}if(h==='#read')readView();else if(h==='#my')myView();else chatView()}
+addEventListener('hashchange',route);
+$('myback').onclick=()=>{history.pushState(null,'',location.pathname);route();scrollTo(0,0)};
 $('back').onclick=()=>{history.pushState(null,'',location.pathname);chatView();scrollTo(0,0)};
 if(location.hash==='#read')history.replaceState(null,'',location.pathname);
+if(location.hash==='#my')setTimeout(route,0);
 
 let CH=[],BP=[],pgI=0;
 const CHT=['나의 명반','한눈에 보기','인생 그래프','시기별 흐름','분야별 운','열두 궁 이야기','60성계 꽃 도감','읽을 때 참고할 점'];
