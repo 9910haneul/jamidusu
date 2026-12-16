@@ -206,7 +206,7 @@ body.mine header.band{display:none}
 <div id="chips"></div>
 <div id="paybox" hidden><div id="paytop"><b>복채 <span id="price"></span>원</b><button type="button" id="paycancel">닫기</button></div><div id="payment-method"></div><div id="agreement"></div><button type="button" id="paybtn">복채 내기</button><p class="paynote">지금은 테스트 결제라 실제로 돈이 나가지 않아요.</p></div>
 <form id="cf" autocomplete="off"><input id="ci" aria-label="답하기" placeholder="예: 2000.01.01 양력 12:34 여자"><button type="submit">보내기</button></form>
-<label class="chk sm"><input id="kst" type="checkbox" checked> 한국 시간 30분 보정 (실제 태양시에 맞춤)</label>
+<label class="chk sm"><input id="kst" type="checkbox" checked> 태어난 곳 기준 진태양시 보정 (경도·서머타임·균시차)</label>
 </div>
 <div class="err" id="err" role="status"></div>
 </div></header>
@@ -299,14 +299,26 @@ const jo=(w,a,b)=>{const c=(w||'').charCodeAt(w.length-1);return w+((c>=0xAC00&&
 const pname=p=>p.name==='명궁'?'명궁':p.name+'궁';
 
 function hourIdx(h,m){const t=h*60+m;if(t>=23*60)return 12;if(t<60)return 0;return Math.floor((t+60)/120)}
+// ===== 출생 도시 진태양시 보정: 그 도시의 그때 시간대(서머타임 포함) → 세계시 → 경도 + 균시차 =====
+const KZ='Asia/Seoul';
+const CITY={'서울':[126.98,KZ],'인천':[126.71,KZ],'수원':[127.03,KZ],'성남':[127.13,KZ],'고양':[126.83,KZ],'용인':[127.18,KZ],'부천':[126.78,KZ],'안산':[126.83,KZ],'안양':[126.95,KZ],'의정부':[127.03,KZ],'파주':[126.78,KZ],'평택':[127.11,KZ],'화성':[126.83,KZ],'춘천':[127.73,KZ],'원주':[127.95,KZ],'강릉':[128.9,KZ],'속초':[128.59,KZ],'동해':[129.11,KZ],'대전':[127.38,KZ],'세종':[127.29,KZ],'청주':[127.49,KZ],'충주':[127.93,KZ],'천안':[127.15,KZ],'공주':[127.12,KZ],'전주':[127.15,KZ],'군산':[126.74,KZ],'익산':[126.96,KZ],'광주':[126.85,KZ],'목포':[126.39,KZ],'여수':[127.66,KZ],'순천':[127.49,KZ],'대구':[128.6,KZ],'포항':[129.37,KZ],'경주':[129.22,KZ],'구미':[128.34,KZ],'안동':[128.73,KZ],'울산':[129.31,KZ],'부산':[129.08,KZ],'창원':[128.68,KZ],'마산':[128.57,KZ],'김해':[128.89,KZ],'진주':[128.11,KZ],'통영':[128.43,KZ],'제주':[126.53,KZ],'서귀포':[126.56,KZ],'울릉':[130.9,KZ],'평양':[125.75,'Asia/Pyongyang'],
+ '도쿄':[139.69,'Asia/Tokyo'],'오사카':[135.5,'Asia/Tokyo'],'베이징':[116.4,'Asia/Shanghai'],'상하이':[121.47,'Asia/Shanghai'],'홍콩':[114.17,'Asia/Hong_Kong'],'타이베이':[121.56,'Asia/Taipei'],'방콕':[100.5,'Asia/Bangkok'],'싱가포르':[103.82,'Asia/Singapore'],'시드니':[151.21,'Australia/Sydney'],'런던':[-0.13,'Europe/London'],'파리':[2.35,'Europe/Paris'],'베를린':[13.4,'Europe/Berlin'],'뉴욕':[-74.01,'America/New_York'],'시카고':[-87.63,'America/Chicago'],'엘에이':[-118.24,'America/Los_Angeles'],'로스앤젤레스':[-118.24,'America/Los_Angeles'],'샌프란시스코':[-122.42,'America/Los_Angeles'],'시애틀':[-122.33,'America/Los_Angeles'],'토론토':[-79.38,'America/Toronto'],'밴쿠버':[-123.12,'America/Vancouver']};
+const CITYRE=new RegExp('('+Object.keys(CITY).sort((a,b)=>b.length-a.length).join('|')+')(?:시|에서|생|출생)?');
+function wallUtc(tz,y,mo,d,h,mi){const want=Date.UTC(y,mo-1,d,h,mi);let g=want;
+  try{const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
+    for(let k=0;k<3;k++){const p={};f.formatToParts(new Date(g)).forEach(x=>p[x.type]=x.value);g+=want-Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)}}
+  catch(e){g=want-9*3600e3}return g}
+function eot(ms){const t=new Date(ms),n=(ms-Date.UTC(t.getUTCFullYear(),0,0))/864e5,B=2*Math.PI*(n-81)/364;return 9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B)}
+function solarT(y,mo,d,h,mi,city){const c=CITY[city]||CITY['서울'];const u=wallUtc(c[1],y,mo,d,h,mi);return new Date(u+c[0]*4*60e3+eot(u)*60e3)}
+function solarOf(v){try{let y,mo,d;if(v.cal==='lunar'){const tmp=iztro.astro.byLunar(v.date,0,v.sex,v.leap,true,'ko-KR');[y,mo,d]=tmp.solarDate.split('-').map(Number)}else[y,mo,d]=v.date.split('-').map(Number);const[h,m]=v.time.split(':').map(Number);const t=solarT(y,mo,d,h,m,v.city);const c=CITY[v.city]||CITY['서울'];const off=c[1]===KZ?(Date.UTC(y,mo-1,d,h,m)-wallUtc(KZ,y,mo,d,h,m))/6e4:540;return{t,dd:t.getUTCDate()!==d,off}}catch(e){return null}}
 function build(v){
   let y,mo,d;
   if(v.cal==='lunar'){const tmp=iztro.astro.byLunar(v.date.replace(/-0?/g,'-'),0,v.sex,v.leap,true,'ko-KR');[y,mo,d]=tmp.solarDate.split('-').map(Number)}
   else [y,mo,d]=v.date.split('-').map(Number);
   let [h,m]=v.time.split(':').map(Number);
-  const dt=new Date(y,mo-1,d,h,m-(v.kst?30:0));
-  const ds=dt.getFullYear()+'-'+(dt.getMonth()+1)+'-'+dt.getDate();
-  return {a:iztro.astro.bySolar(ds,hourIdx(dt.getHours(),dt.getMinutes()),v.sex,true,'ko-KR'),ds};
+  const t=v.kst?solarT(y,mo,d,h,m,v.city):new Date(Date.UTC(y,mo-1,d,h,m));
+  const ds=t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();
+  return {a:iztro.astro.bySolar(ds,hourIdx(t.getUTCHours(),t.getUTCMinutes()),v.sex,true,'ko-KR'),ds,t};
 }
 let A=null,sel=null;
 function cellHTML(p,i){
@@ -669,7 +681,7 @@ function drawMy(){const el=$('mylist');if(!el)return;
   $('myhead').innerHTML=(av?'<img class="myav" src="'+esc(av)+'" alt="">':'')+'<div><h2>'+esc(n)+'님의 별자리 기록</h2><p class="note">지금까지 칠성님께 비춰 본 명반 '+ROWS.length+'개</p></div>';
   if(!ROWS.length){el.innerHTML='<p class="note">아직 저장된 기록이 없어요. 칠성님께 생년월일을 일러 드리면 여기에 차곡차곡 쌓여요.</p>';return}
   el.innerHTML=ROWS.map((o,i)=>{const d=new Date(o.at);return '<div class="myrow"><div><b>'+esc(hlabel(o.v))+'</b><small>'+d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' 저장'+(o.n>1?' · '+o.n+'번 봄':'')+'</small></div><div class="myact"><button type="button" class="see" data-i="'+i+'">풀이 보기</button><button type="button" class="del" data-i="'+i+'">삭제</button></div></div>'}).join('');
-  el.querySelectorAll('.see').forEach(b=>b.onclick=()=>{const o=ROWS[+b.dataset.i];cur={cal:o.v.cal,date:o.v.date,time:o.v.time,sex:o.v.sex,leap:!!o.v.leap,kst:o.v.kst!==false};if(run(cur,false)){st=5;location.hash='read'}});
+  el.querySelectorAll('.see').forEach(b=>b.onclick=()=>{const o=ROWS[+b.dataset.i];cur={cal:o.v.cal,date:o.v.date,time:o.v.time,sex:o.v.sex,leap:!!o.v.leap,kst:o.v.kst!==false,city:o.v.city||''};if(run(cur,false)){st=5;location.hash='read'}});
   el.querySelectorAll('.del').forEach(b=>b.onclick=async()=>{const o=ROWS[+b.dataset.i];if(!confirm('「'+hlabel(o.v)+'」 기록을 지울까요?'))return;const {error}=await SB.from('readings').delete().in('id',o.ids);if(error){alert('지우지 못했어요. 잠시 뒤 다시 해 주세요.');console.error(error);return}await loadCloud();drawAcct();drawMy()})}
 function myView(){document.body.classList.remove('reading');document.body.classList.add('mine');$('out').hidden=true;$('mypage').hidden=false;drawMy();scrollTo(0,0)}
 async function saveCloud(v){if(!SB||!ME)return;const input={cal:v.cal,date:v.date,time:v.time,sex:v.sex,leap:!!v.leap,kst:!!v.kst};
@@ -680,7 +692,7 @@ async function initAuth(){if(!SB){drawAcct();return}
 // ===== 복채(토스페이먼츠 결제위젯) =====
 const TOSS_CK='test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm';
 let PRICE=1000,WG=null,BOOT=null;const PK='zwds-pending';
-const inpOf=v=>({cal:v.cal,date:v.date,time:v.time,sex:v.sex,leap:!!v.leap,kst:v.kst!==false});
+const inpOf=v=>({cal:v.cal,date:v.date,time:v.time,sex:v.sex,leap:!!v.leap,kst:v.kst!==false,city:v.city||''});
 const paid=v=>CLOUD.some(x=>hlabel(x)===hlabel(v));
 const kakaoLogin=()=>SB.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname}});
 function savePend(){try{sessionStorage.setItem(PK,JSON.stringify(inpOf(cur)))}catch(x){}}
@@ -712,7 +724,7 @@ async function resume(){const q=new URLSearchParams(location.search),pay=q.get('
 $('paybtn').onclick=payNow;$('paycancel').onclick=()=>{$('paybox').hidden=true};
 const KEYH='zwds-history';
 const hist=()=>{if(ME)return CLOUD;try{return JSON.parse(localStorage.getItem(KEYH)||'[]')}catch(x){return[]}};
-const hlabel=v=>v.date.replace(/-/g,'.')+' '+(v.cal==='lunar'?'음력':'양력')+' '+v.time.replace(/:(\d)$/,':0$1')+' '+(v.sex==='女'?'여자':'남자');
+const hlabel=v=>v.date.replace(/-/g,'.')+' '+(v.cal==='lunar'?'음력':'양력')+' '+v.time.replace(/:(\d)$/,':0$1')+' '+(v.sex==='女'?'여자':'남자')+(v.city&&v.city!=='서울'?' '+v.city:'');
 function addHist(v){try{const h=hist().filter(x=>hlabel(x)!==hlabel(v));h.unshift({...v,at:Date.now()});localStorage.setItem(KEYH,JSON.stringify(h.slice(0,20)))}catch(x){}}
 function setv(v){$('kst').checked=v.kst!==false}
 function run(v,sample){
@@ -730,8 +742,9 @@ function pTime(t){t=t.replace(/\s/g,'');if(/모르|몰라/.test(t))return 'x';le
 const EX='2000.01.01 양력 12:34 여자';
 async function start(again){log.innerHTML='';st=0;cur={};chatView.said=0;if(location.hash==='#read')history.replaceState(null,'',location.pathname);document.body.classList.remove('reading');$('out').hidden=true;
   await bot(again?'또 왔구나. 오늘은 누구의 별자리를 비춰 볼까?':'정화수 한 그릇 떠 놓고 왔느냐. 북두의 일곱 별이 너를 굽어보고 있단다.',[],300);
-  await bot('네가 세상에 온 날을 한 번에 일러 주렴.\n생년월일, 양력인지 음력인지, 태어난 시각, 아들인지 딸인지.\n예: '+EX+'\n(음력 윤달이면 "윤달"이라고 적어 주렴)'+(hist().length?'\n\n전에 비춰 본 별자리는 아래에서 다시 펼쳐 볼 수 있단다.':''),hist().slice(0,6).map(hlabel))}
+  await bot('네가 세상에 온 날을 한 번에 일러 주렴.\n생년월일, 양력인지 음력인지, 태어난 시각, 아들인지 딸인지.\n예: '+EX+'\n(음력 윤달이면 "윤달", 태어난 도시도 적어 주면 그곳 해에 맞춰 더 정확히 본단다)'+(hist().length?'\n\n전에 비춰 본 별자리는 아래에서 다시 펼쳐 볼 수 있단다.':''),hist().slice(0,6).map(hlabel))}
 function parseAll(t){const o={};let r=' '+t+' ';
+  {const cm=r.match(CITYRE);if(cm){o.city=cm[1];r=r.replace(cm[0],' ')}}
   const dm=r.match(/(\d{4})[.\-\/년\s]+(\d{1,2})[.\-\/월\s]+(\d{1,2})일?/)||r.match(/(?:^|\s)(\d{2})[.\-\/년]\s*(\d{1,2})[.\-\/월]\s*(\d{1,2})일?/)||r.match(/(?:^|\s)(\d{8})(?=\s)/);
   if(dm){const d=dm.length>2?pDate(dm[1]+'.'+dm[2]+'.'+dm[3]):pDate(dm[1]);if(d)o.date=d;r=r.replace(dm[0],' ')}
   if(/윤/.test(r)){o.cal='lunar';o.leap=true}else if(/음력/.test(r)){o.cal='lunar';o.leap=false}else if(/양력/.test(r)){o.cal='solar';o.leap=false}
@@ -745,9 +758,10 @@ async function answer(t){t=String(t).trim();if(!t)return;say(t,'me');$('ci').val
   if(/처음부터|다시 시작/.test(t)){$('paybox').hidden=true;return start(true)}
   if(st===6&&/로그인|카카오/.test(t)){kakaoLogin();return}
   if(st===7&&/복채|결제|낼게|내기|낼래/.test(t)){openPay();return}
-  {const hv=hist().find(x=>hlabel(x)===t);if(hv){cur={cal:hv.cal,date:hv.date,time:hv.time,sex:hv.sex,leap:!!hv.leap};return proceed()}}
+  {const hv=hist().find(x=>hlabel(x)===t);if(hv){cur={cal:hv.cal,date:hv.date,time:hv.time,sex:hv.sex,leap:!!hv.leap,city:hv.city||''};return proceed()}}
   if(st===5&&/봐|볼래|볼게|명반|보러|보여|응|네|ㅇㅇ|좋아/.test(t)){reveal();return}
-  if(st===3){if(/^(맞아요|맞아|맞습니다|응|네|예|ㅇㅇ|ㅇ|그래|맞음)/.test(t))return proceed();
+  if(st===3){{const cm=t.match(CITYRE);if(cm&&t.replace(cm[0],'').trim().length<=3&&!/\d/.test(t)){cur.city=cm[1];return confirmQ()}}
+    if(/^(맞아요|맞아|맞습니다|응|네|예|ㅇㅇ|ㅇ|그래|맞음)/.test(t))return proceed();
     if(/^(아니에요|아니|아뇨|ㄴㄴ|틀려)/.test(t)){cur={};st=0;return bot('그럼 다시 한 번 일러 주렴.\n예: '+EX)}
     cur={};st=0}
   if(st===5){cur={};st=0}
@@ -756,8 +770,10 @@ async function answer(t){t=String(t).trim();if(!t)return;say(t,'me');$('ci').val
   const miss=[];if(!cur.date)miss.push('생년월일 (예: 2000.01.01)');if(!cur.cal)miss.push('양력인지 음력인지');if(!cur.time)miss.push('태어난 시각 (예: 12:34)');if(!cur.sex)miss.push('성별 (남자/여자)');
   if(miss.length===4){cur={};return bot('별빛에 글자가 흐려 잘 읽히지 않는구나. 이렇게 적어 주겠니?\n예: '+EX)}
   if(miss.length)return bot('옳지, 조금만 더 일러 주렴.\n빠진 것: '+miss.join(', '),!cur.cal?['양력','음력']:!cur.sex?['남자','여자']:[]);
-  st=3;return bot((cur.cal==='lunar'?(cur.leap?'음력(윤달) ':'음력 '):'양력 ')+cur.date.replace(/^(\d+)-(\d+)-(\d+)$/,'$1년 $2월 $3일')+' '+cur.time.replace(/^(\d+):(\d+)$/,(m,h,mi)=>h+'시 '+mi+'분')+'에 태어난 '+(cur.sex==='女'?'딸':'아들')+'이로구나.\n이게 맞느냐?',['맞아요','아니에요'])}
-async function proceed(){cur.kst=$('kst').checked;
+  return confirmQ()}
+function confirmQ(){st=3;const c=cur.city||'서울';const so=$('kst').checked?solarOf({...cur,city:c}):null;
+  const sx=so?'\n태어난 곳: '+c+(cur.city?'':' (따로 안 일러 줘서 서울로 셈했단다. 다른 곳이면 "부산"처럼 적어 주렴)')+'\n그곳 하늘의 해 기준으로는 '+(so.dd?(so.t.getUTCMonth()+1)+'월 '+so.t.getUTCDate()+'일 ':'')+so.t.getUTCHours()+'시 '+so.t.getUTCMinutes()+'분이란다.'+(so.off>540?'\n(그해 그날은 서머타임이라 시계가 한 시간 앞서 있었단다)':so.off<540?'\n(그때 우리나라 시계는 지금보다 30분 늦게 맞춰져 있었단다)':''):'';
+  return bot((cur.cal==='lunar'?(cur.leap?'음력(윤달) ':'음력 '):'양력 ')+cur.date.replace(/^(\d+)-(\d+)-(\d+)$/,'$1년 $2월 $3일')+' '+cur.time.replace(/^(\d+):(\d+)$/,(m,h,mi)=>h+'시 '+mi+'분')+'에 태어난 '+(cur.sex==='女'?'딸':'아들')+'이로구나.'+sx+'\n이게 맞느냐?',['맞아요','아니에요'])}async function proceed(){cur.kst=$('kst').checked;
   if(ME&&paid(cur))return showResult();
   if(!SB)return bot('오늘은 복채 상을 차릴 수가 없구나. 잠시 뒤 다시 오렴.');
   if(!ME){savePend();st=6;return bot('별자리를 비추려면 먼저 네가 누구인지 알아야 한단다.\n카카오로 로그인하고 오렴. 일러 준 생년월일은 기억해 두마.',['카카오로 로그인'])}
