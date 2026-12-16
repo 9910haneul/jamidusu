@@ -106,7 +106,7 @@ main .grid{border:1px solid #3a4b6e;box-shadow:0 0 0 6px #0f1a2e,0 0 40px #1d356
 .fc b,.myf{color:#ffb59f}
 .err{color:#ffb59f}
 #chat{max-width:720px;margin-top:22px;background:#0f1a2ecc;border:1px solid #2f3f60;border-radius:16px;padding:14px}
-#log{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto;padding:4px}
+#log{display:flex;flex-direction:column;gap:10px;min-height:min(46vh,420px);max-height:min(72vh,680px);overflow-y:auto;padding:4px}
 .bot,.me{max-width:85%;padding:10px 14px;border-radius:14px;line-height:1.55;white-space:pre-line}
 .bot{background:#1a2a48;border-top-left-radius:4px;align-self:flex-start}
 .bot::before{content:"✦ 칠성님";display:block;font-size:12px;color:#ffb59f;margin-bottom:2px}
@@ -187,7 +187,7 @@ main .grid{border:1px solid #3a4b6e;box-shadow:0 0 0 6px #0f1a2e,0 0 40px #1d356
 <div class="err" id="err" role="status"></div>
 </div></header>
 
-<main class="band"><div class="wrap">
+<main class="band" id="out" hidden><div class="wrap">
 <div id="src" hidden>
 <p class="note" id="sample">아래는 예시 생년월일(2000년 1월 1일 낮 12시, 남자)로 그린 명반이에요.</p>
 <div class="grid" id="grid" aria-label="명반"></div>
@@ -650,7 +650,7 @@ function pDate(t){t=t.replace(/\s/g,'');let m=t.match(/^(\d{4})(\d{2})(\d{2})$/)
 function pTime(t){t=t.replace(/\s/g,'');if(/모르|몰라/.test(t))return 'x';let m=t.match(/(\d{1,2})(?::|시)(\d{1,2})?/)||t.match(/^(\d{1,2})(\d{2})$/)||t.match(/^(\d{1,2})$/);if(!m)return null;let h=+m[1],mi=+(m[2]||0);
  if(/오후|저녁|밤/.test(t)&&h<12)h+=12;if(/(오전|새벽|아침)/.test(t)&&h===12)h=0;if(/밤/.test(t)&&h===24)h=0;if(h>23||mi>59)return null;return h+':'+mi}
 const EX='2000.01.01 양력 12:34 여자';
-async function start(again){log.innerHTML='';st=0;cur={};
+async function start(again){log.innerHTML='';st=0;cur={};$('out').hidden=true;
   await bot(again?'또 왔구나. 오늘은 누구의 별자리를 비춰 볼까?':'정화수 한 그릇 떠 놓고 왔느냐. 북두의 일곱 별이 너를 굽어보고 있단다.',[],300);
   await bot('네가 세상에 온 날을 한 번에 일러 주렴.\n생년월일, 양력인지 음력인지, 태어난 시각, 아들인지 딸인지.\n예: '+EX+'\n(음력 윤달이면 "윤달"이라고 적어 주렴)'+(hist().length?'\n\n전에 비춰 본 별자리는 아래에서 다시 펼쳐 볼 수 있단다.':''),hist().slice(0,6).map(hlabel))}
 function parseAll(t){const o={};let r=' '+t+' ';
@@ -666,7 +666,7 @@ function parseAll(t){const o={};let r=' '+t+' ';
 async function answer(t){t=String(t).trim();if(!t)return;say(t,'me');$('ci').value='';
   if(/처음부터|다시 시작/.test(t))return start(true);
   {const hv=hist().find(x=>hlabel(x)===t);if(hv){cur={cal:hv.cal,date:hv.date,time:hv.time,sex:hv.sex,leap:!!hv.leap};return proceed()}}
-  if(st===5&&/명반|보러/.test(t)){show(0);return}
+  if(st===5&&/봐|볼래|볼게|명반|보러|보여|응|네|ㅇㅇ|좋아/.test(t)){reveal();return}
   if(st===3){if(/^(맞아요|맞아|맞습니다|응|네|예|ㅇㅇ|ㅇ|그래|맞음)/.test(t))return proceed();
     if(/^(아니에요|아니|아뇨|ㄴㄴ|틀려)/.test(t)){cur={};st=0;return bot('그럼 다시 한 번 일러 주렴.\n예: '+EX)}
     cur={};st=0}
@@ -688,7 +688,8 @@ async function proceed(){
   {const sp=special().find(x=>!/^신궁/.test(x[0]));if(sp)await bot('네 명반에서 가장 눈에 띄는 건 「'+sp[0]+'」이란다. '+sp[1],[],900)}
   if(gj.length)await bot('네 격은 「'+gj[0][0]+'」이란다. '+gj[0][1],[],900);
   if(fw)await bot('너는 「'+fw[3]+'」'+jo(fw[3],'을','를').slice(fw[3].length)+' 닮은 아이란다. 꽃말은 "'+fw[4]+'". '+fw[5],[],900);
-  show(0,true);st=5;return bot('나머지는 아래 책에 차례로 적어 두었단다. 한 쪽씩 넘겨 가며 읽어 보렴. 일곱 별이 늘 네 길을 비춰 줄 게다.')}
+  st=5;return bot('네 이야기를 책 한 권에 차례로 적어 두었단다. 맨 앞에는 네 명반을 그려 두었지.\n한번 볼래?',['봐볼래'])}
+function reveal(){$('out').hidden=false;layout();show(0,true);setTimeout(()=>$('book').scrollIntoView({behavior:'smooth',block:'start'}),60);bot('자, 네 명반이란다. 한 쪽씩 넘겨 가며 천천히 읽어 보렴. 일곱 별이 늘 네 길을 비춰 줄 게다.')}
 
 let CH=[],BP=[],pgI=0;
 const CHT=['나의 명반','한눈에 보기','인생 그래프','시기별 흐름','분야별 운','열두 궁 이야기','60성계 꽃 도감','읽을 때 참고할 점'];
