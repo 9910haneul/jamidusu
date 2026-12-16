@@ -171,6 +171,12 @@ main .grid{border:1px solid #3a4b6e;box-shadow:0 0 0 6px #0f1a2e,0 0 40px #1d356
 .pb .grid .mid h2{font-size:17px;margin-bottom:2px}
 .pb .grid .cell.now::after{font-size:9px;padding:2px 3px}
 }
+
+body.reading header.band{display:none}
+#rbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 12px}
+#rbar #back{background:transparent;color:#ffd27a;border:1px solid #3a4b6e;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700;cursor:pointer}
+#rbar #back:hover{background:#1b2947}
+#rtitle{color:#93a1b8;font-size:14px}
 </style>
 </head>
 <body>
@@ -188,6 +194,7 @@ main .grid{border:1px solid #3a4b6e;box-shadow:0 0 0 6px #0f1a2e,0 0 40px #1d356
 </div></header>
 
 <main class="band" id="out" hidden><div class="wrap">
+<div id="rbar"><button type="button" id="back">‹ 칠성님께 돌아가기</button><span id="rtitle"></span></div>
 <div id="src" hidden>
 <p class="note" id="sample">아래는 예시 생년월일(2000년 1월 1일 낮 12시, 남자)로 그린 명반이에요.</p>
 <div class="grid" id="grid" aria-label="명반"></div>
@@ -650,7 +657,7 @@ function pDate(t){t=t.replace(/\s/g,'');let m=t.match(/^(\d{4})(\d{2})(\d{2})$/)
 function pTime(t){t=t.replace(/\s/g,'');if(/모르|몰라/.test(t))return 'x';let m=t.match(/(\d{1,2})(?::|시)(\d{1,2})?/)||t.match(/^(\d{1,2})(\d{2})$/)||t.match(/^(\d{1,2})$/);if(!m)return null;let h=+m[1],mi=+(m[2]||0);
  if(/오후|저녁|밤/.test(t)&&h<12)h+=12;if(/(오전|새벽|아침)/.test(t)&&h===12)h=0;if(/밤/.test(t)&&h===24)h=0;if(h>23||mi>59)return null;return h+':'+mi}
 const EX='2000.01.01 양력 12:34 여자';
-async function start(again){log.innerHTML='';st=0;cur={};$('out').hidden=true;
+async function start(again){log.innerHTML='';st=0;cur={};chatView.said=0;if(location.hash==='#read')history.replaceState(null,'',location.pathname);document.body.classList.remove('reading');$('out').hidden=true;
   await bot(again?'또 왔구나. 오늘은 누구의 별자리를 비춰 볼까?':'정화수 한 그릇 떠 놓고 왔느냐. 북두의 일곱 별이 너를 굽어보고 있단다.',[],300);
   await bot('네가 세상에 온 날을 한 번에 일러 주렴.\n생년월일, 양력인지 음력인지, 태어난 시각, 아들인지 딸인지.\n예: '+EX+'\n(음력 윤달이면 "윤달"이라고 적어 주렴)'+(hist().length?'\n\n전에 비춰 본 별자리는 아래에서 다시 펼쳐 볼 수 있단다.':''),hist().slice(0,6).map(hlabel))}
 function parseAll(t){const o={};let r=' '+t+' ';
@@ -689,7 +696,16 @@ async function proceed(){
   if(gj.length)await bot('네 격은 「'+gj[0][0]+'」이란다. '+gj[0][1],[],900);
   if(fw)await bot('너는 「'+fw[3]+'」'+jo(fw[3],'을','를').slice(fw[3].length)+' 닮은 아이란다. 꽃말은 "'+fw[4]+'". '+fw[5],[],900);
   st=5;return bot('네 이야기를 책 한 권에 차례로 적어 두었단다. 맨 앞에는 네 명반을 그려 두었지.\n한번 볼래?',['봐볼래'])}
-function reveal(){$('out').hidden=false;layout();show(0,true);setTimeout(()=>$('book').scrollIntoView({behavior:'smooth',block:'start'}),60);bot('자, 네 명반이란다. 한 쪽씩 넘겨 가며 천천히 읽어 보렴. 일곱 별이 늘 네 길을 비춰 줄 게다.')}
+function reveal(){if(location.hash!=='#read')location.hash='read';else readView()}
+function readView(){if(!CH.length){history.replaceState(null,'',location.pathname);return}
+  document.body.classList.add('reading');$('out').hidden=false;
+  $('rtitle').textContent=A?(A.solarDate.replace(/-/g,'.')+' · '+A.time+' 의 명반'):'';
+  layout();show(0,true);scrollTo(0,0)}
+function chatView(){document.body.classList.remove('reading');$('out').hidden=true;
+  if(st===5&&!chatView.said){chatView.said=1;bot('다시 보고 싶으면 언제든 "봐볼래"라고 하렴.',['봐볼래'])}}
+addEventListener('hashchange',()=>location.hash==='#read'?readView():chatView());
+$('back').onclick=()=>{history.pushState(null,'',location.pathname);chatView();scrollTo(0,0)};
+if(location.hash==='#read')history.replaceState(null,'',location.pathname);
 
 let CH=[],BP=[],pgI=0;
 const CHT=['나의 명반','한눈에 보기','인생 그래프','시기별 흐름','분야별 운','열두 궁 이야기','60성계 꽃 도감','읽을 때 참고할 점'];
