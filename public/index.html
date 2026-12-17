@@ -70,7 +70,7 @@ section h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
 .fc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--cell)}
 .fc.mine{border:2px solid var(--red);background:var(--hi)}
 .fc b{font-family:"Noto Serif KR",serif;font-size:20px;color:var(--red)}
-.fc .k{font-size:14px;color:var(--mute)}.fc .m{font-weight:700;margin:4px 0}.fc p{margin:0;font-size:15px}
+.fc .k,.fr .k{font-size:14px;color:var(--mute)}.fr{display:flex;gap:12px;align-items:center;border-top:1px dashed var(--line);padding:8px 0}.fr b{font-family:"Noto Serif KR",serif;font-size:18px;color:#ffb59f}.fr .m{font-weight:700;font-size:14px}.fr .fic img{height:56px!important}.fc .m{font-weight:700;margin:4px 0}.fc p{margin:0;font-size:15px}
 .myf{font-size:22px;font-family:"Noto Serif KR",serif;color:var(--red)}
 .note{font-size:14px;color:var(--mute);max-width:80ch}
 footer{border-top:1px solid var(--line);margin-top:40px}
@@ -181,7 +181,7 @@ body.reading header.band{display:none}
 .restart{background:transparent;color:#93a1b8;border:1px solid #3a4b6e;border-radius:999px;padding:6px 14px;min-height:36px;font-size:13px;cursor:pointer;margin-top:8px}
 #rbar .restart{margin-top:0}
 #ntbar{margin:0 0 12px;padding:10px 14px;border:1px solid #ff8a6b;border-radius:12px;color:#ffd1c2;font-size:14px}
-.gloss table,.nt table{border-collapse:collapse;width:100%;font-size:14px}.gloss td,.gloss th,.nt td,.nt th{border-bottom:1px dashed #2f3f60;padding:5px 6px;text-align:left;vertical-align:top}.gloss th,.nt th{color:#ffd1c2;white-space:nowrap;font-weight:700}
+.gloss table,.nt table{border-collapse:collapse;width:100%;font-size:14px}.gloss td,.gloss th,.nt td,.nt th{border-bottom:1px dashed #2f3f60;padding:5px 6px;text-align:left;vertical-align:top}.gloss th,.nt th{color:#ffd1c2;white-space:nowrap!important;word-break:keep-all;font-weight:700}
 .gl small{font-size:.86em;color:#93a1b8}
 #rtitle{color:#93a1b8;font-size:14px}
 
@@ -238,9 +238,8 @@ body.mine header.band{display:none}
 <section><h2>시기별 흐름</h2><div class="cards2" id="ages"></div></section>
 <section><h2>분야별 운</h2><div class="cards2" id="fields"></div></section>
 <section><h2>열두 궁 자세히</h2><div class="cards" id="cards"></div></section>
-<section><h2>60성계 꽃 도감</h2>
-<p class="note">명궁 주성의 조합과 자리로 나눈 60가지 성계에 각 별의 성격과 어울리는 꽃을 하나씩 붙였어요. 명궁이 비어 있으면 맞은편 궁의 성계를 따라요. 꽃말은 나라와 출처마다 조금씩 달라요.</p>
-<label class="fl">꽃이나 별 이름으로 찾기<input id="q" type="search" placeholder="예: 태양, 장미"></label>
+<section><h2>나와 맞는 꽃</h2>
+<p class="note">명궁 주성의 조합과 자리로 나눈 60가지 성계마다 어울리는 꽃을 하나씩 붙였어요. 명궁이 비어 있으면 맞은편 궁의 성계를 따라요. 잘 맞는 꽃과 잘 안 맞는 꽃은 태어난 해의 사화로 쉽게 가려 본 것이라, 실제 궁합은 두 사람의 명반을 함께 봐야 해요. 꽃말은 나라와 출처마다 조금씩 달라요.</p>
 <div id="flow"></div></section>
 <section><h2>읽을 때 참고할 점</h2>
 <p class="note">명반 계산은 공개 라이브러리 iztro(삼합파 기준)를 썼어요. 별의 밝기와 일부 잡성의 자리는 학파마다 조금씩 달라요.</p>
@@ -365,11 +364,11 @@ function renderNT(){const c0=NT.cs[0];
     NT.cs.map(a=>{const mi=a.palaces.findIndex(p=>p.name==='명궁'),m=a.palaces[mi],own=m.majorStars.length,ms=(own?m.majorStars:a.palaces[(mi+6)%12].majorStars).map(x=>x.name).join('·');const fw=sysOf(a);
       return '<tr><th>'+esc(a.time)+'<br><small>'+esc(a.timeRange)+'</small></th><td>'+esc(own?ms:'공궁 ('+ms+' 차성)')+'</td><td>'+esc(fw?fw[3]:'-')+'</td></tr>'}).join('')+
     '</table><p>시간대는 시계가 아니라 그곳 해의 시각 기준이에요. 서울이면 시계로 30분쯤 늦게 잡으면 돼요 (예: 오시는 시계로 11:30~13:30쯤). 짐작 가는 시각이 있으면 그 시각을 넣어 다시 보세요.</p></div>';
-  s+='<div><h3>시각이 있어야 볼 수 있어요</h3><p>아래 풀이는 모두 명궁 자리에서 출발해서, 시각을 모르면 맞게 계산할 수 없어요. 그래서 이번에는 보여 드리지 않아요.</p><ul><li>명반 그림과 열두 궁 풀이</li><li>명궁·신궁과 격국</li><li>대한과 올해 유년의 흐름, 인생 그래프</li><li>분야별 운과 60성계 꽃</li></ul></div>';
+  s+='<div><h3>시각이 있어야 볼 수 있어요</h3><p>아래 풀이는 모두 명궁 자리에서 출발해서, 시각을 모르면 맞게 계산할 수 없어요. 그래서 이번에는 보여 드리지 않아요.</p><ul><li>명반 그림과 열두 궁 풀이</li><li>명궁·신궁과 격국</li><li>대한과 올해 유년의 흐름, 인생 그래프</li><li>분야별 운과 나와 맞는 꽃</li></ul></div>';
   $('nt').innerHTML=s}
 function paginateNT(){const sec=t=>[...$('src').querySelectorAll('section')].find(x=>x.querySelector('h2').textContent===t);
-  if(!window._fx)window._fx={fn:sec('60성계 꽃 도감').querySelector('p.note'),refs:[...sec('읽을 때 참고할 점').querySelectorAll('p')]};
-  ['sample','grid','life','flow','nt'].forEach(id=>$('src').appendChild($(id)));[document.querySelector('.legend'),document.querySelector('label.fl')].forEach(e=>e&&$('src').appendChild(e));$('nt').hidden=false;
+  if(!window._fx)window._fx={fn:sec('나와 맞는 꽃').querySelector('p.note'),refs:[...sec('읽을 때 참고할 점').querySelectorAll('p')]};
+  ['sample','grid','life','flow','nt'].forEach(id=>$('src').appendChild($(id)));[document.querySelector('.legend')].forEach(e=>e&&$('src').appendChild(e));$('nt').hidden=false;
   CH=[{t:'시각 모름으로 본 명반',intro:'여기서는 시각 없이도 맞게 계산되는 것만 보여 드리고, 시각이 있어야 하는 풀이는 숨겨 두었어요.',b:units($('nt')),free:true},
       {t:'읽을 때 참고할 점',intro:'이 책을 덮기 전에, 몇 가지만 기억해 주세요.',b:_fx.refs.map(x=>[x])}];
   finishCH();layout()}
@@ -431,10 +430,19 @@ function render(){
 
 function sysOf(a){a=a||A;if(!a)return null;const mi=a.palaces.findIndex(p=>p.name==='명궁');const m=a.palaces[mi];const st=(m.majorStars.length?m.majorStars:a.palaces[(mi+6)%12].majorStars).map(x=>x.name).sort().join('·');
   const pr=['자오','축미','인신','묘유','진술','사해']['자축인묘진사오미신유술해'.indexOf(m.earthlyBranch)%6];return FLOW.find(f=>f[0].split('·').sort().join('·')===st&&f[1]===pr)}
-function drawFlow(){const q=($('q').value||'').trim();const mine=sysOf();const groups={};
-  FLOW.forEach(f=>{const g=f[0].split('·')[0];(groups[g]=groups[g]||[]).push(f)});
-  $('flow').innerHTML=Object.entries(groups).map(([g,list])=>{const L=list.filter(f=>!q||f.join(' ').includes(q));if(!L.length)return'';return '<div class="fg"><h3>'+esc(g)+' 계열</h3><div class="fgrid">'+L.map(f=>'<div class="fc'+(f===mine?' mine':'')+'"><div class="k">'+esc(f[0])+' · '+esc(f[1])+' 자리 · 대궁 '+esc(f[2])+(f===mine?' · <b style="font-size:14px">이 명반</b>':'')+'</div><span class="fic">'+flowerSVG(f[3],f===mine?72:48)+'</span><b>'+esc(f[3])+'</b><div class="m">'+esc(f[4])+'</div><p>'+esc(f[5])+'</p></div>').join('')+'</div></div>'}).join('')||'<p class="note">찾는 꽃이나 별이 없어요.</p>'}
-$('q').addEventListener('input',drawFlow);
+// 7장: 나의 꽃 + 나와 잘 맞는 꽃 / 잘 안 맞는 꽃
+// 기준: 내 생년 화록(없으면 화권·화과) 별이 명궁 주성인 성계 = 잘 맞음, 생년 화기 별이 명궁 주성인 성계 = 잘 안 맞음
+function flowMatch(){const mine=sysOf();const sh=sihuaOf(A);const has=(f,n)=>!!n&&f[0].split('·').includes(n);
+  const gk=[0,1,2].find(k=>STAR[sh[k]]),good=gk==null?null:sh[gk],bad=STAR[sh[3]]?sh[3]:null;
+  const ok=f=>f!==mine&&!(has(f,good)&&has(f,bad));
+  return {mine,good,gk,bad,badRaw:sh[3],goodL:FLOW.filter(f=>ok(f)&&has(f,good)),badL:FLOW.filter(f=>ok(f)&&has(f,bad))}}
+function flowRow(f){return '<div class="fr"><span class="fic">'+flowerSVG(f[3],44)+'</span><div><b>'+esc(f[3])+'</b> <span class="m">'+esc(f[4])+'</span><div class="k">'+esc(f[0])+' · '+esc(f[1])+' 자리</div></div></div>'}
+function drawFlow(){if(!A){$('flow').innerHTML='';return}const o=flowMatch(),HN=['화록','화권','화과'];let h='';
+  if(o.mine)h+='<div class="fg"><h3>나의 꽃</h3><div class="myfw"><div class="fimg">'+flowerSVG(o.mine[3],76)+'</div><p class="myf">'+esc(o.mine[3])+'</p><p><b>'+esc(o.mine[4])+'</b></p><p>'+esc(o.mine[0])+' · '+esc(o.mine[1])+' 성계. '+esc(o.mine[5])+'</p></div></div>';
+  h+='<div class="fg"><h3>나와 잘 맞는 꽃</h3>'+(o.good?'<p>내 생년 '+HN[o.gk]+' 별인 '+esc(jo(o.good,'이','가'))+' 명궁에 있는 사람의 꽃이에요. 만나면 서로 기회와 도움을 주고받기 쉬운 인연으로 봐요.</p>'+o.goodL.map(flowRow).join(''):'<p>이 해의 사화는 주성에 붙지 않아 잘 맞는 꽃을 따로 고르지 않았어요.</p>')+'</div>';
+  h+='<div class="fg"><h3>나와 잘 안 맞는 꽃</h3>'+(o.bad?'<p>내 생년 화기 별인 '+esc(jo(o.bad,'이','가'))+' 명궁에 있는 사람의 꽃이에요. 마음이 많이 쓰이고 부딪히기 쉬운 인연이라, 서로 한 번 더 배려하면 좋아요.</p>'+o.badL.map(flowRow).join(''):'<p>이 해의 화기는 '+esc(o.badRaw)+'에 붙어서, 명궁 주성으로 가리는 잘 안 맞는 꽃은 없어요.</p>')+'</div>';
+  h+='<div class="fg"><p class="note">잘 맞는 꽃과 잘 안 맞는 꽃은 태어난 해의 사화로 쉽게 가려 본 것이라, 실제 궁합은 두 사람의 명반을 함께 봐야 해요. 꽃말은 나라와 출처마다 조금씩 달라요.</p></div>';
+  $('flow').innerHTML=h}
 
 const JOB={'자미':'관리자·경영·리더 자리','천기':'기획·연구·IT·참모 역할','태양':'공직·교육·방송처럼 드러나는 일','무곡':'금융·재무·기술·실무','천동':'서비스·복지·예술, 분위기 좋은 조직','염정':'조직·공무·법·정치 쪽','천부':'관리·재무·부동산, 안정적인 큰 조직','태음':'부동산·재무·디자인, 섬세한 일','탐랑':'영업·예술·엔터테인먼트·외식','거문':'교육·법률·상담·연구처럼 말과 분석을 쓰는 일','천상':'비서·인사·중재·패션·서비스','천량':'의료·교육·공익·감사·보험','칠살':'창업·군경·스포츠·현장 지휘','파군':'창업·개척, 변화가 많은 일'};
 const LOVE={'자미':'자존심 있고 듬직한 상대와 인연이 있어요. 대접받는 연애를 원해요.','천기':'똑똑하고 섬세한 상대와 잘 맞아요. 생각이 많아 마음이 자주 흔들릴 수 있어요.','태양':'밝고 활동적인 상대와 인연이 있어요. 베푸는 연애를 해요.','무곡':'감정 표현이 서툴러 연애가 늦게 풀리는 편이에요. 늦게 하는 결혼이 좋다고 봐요.','천동':'다정하고 편안한 연애를 해요. 나이 차가 있는 인연도 있어요.','염정':'감정이 강렬해 사랑과 미움이 함께 오기 쉬워요.','천부':'안정적이고 현실적인 배우자를 만나요.','태음':'섬세하고 다정한 인연이에요. 외모가 고운 상대와 연이 있어요.','탐랑':'매력과 인기가 많아 이성 인연이 많아요. 고르는 눈이 중요해요.','거문':'말다툼과 의심을 조심해야 해요. 대화로 풀면 오래가요.','천상':'상냥하고 공정한 파트너를 만나요.','천량':'나이 차가 있거나 보살펴 주는 상대와 인연이 있어요.','칠살':'강한 상대와 부딪히기 쉬워요. 서로 영역을 지켜 주면 좋아요.','파군':'연애에 변화가 많아요. 서두르지 않는 것이 좋아요.'};
@@ -871,7 +879,7 @@ if(location.hash==='#read')history.replaceState(null,'',location.pathname);
 if(location.hash==='#my')setTimeout(route,0);
 
 let CH=[],BP=[],pgI=0;
-const CHT=['나의 명반','한눈에 보기','인생 그래프','시기별 흐름','분야별 운','열두 궁 이야기','60성계 꽃 도감','읽을 때 참고할 점'];
+const CHT=['나의 명반','한눈에 보기','인생 그래프','시기별 흐름','분야별 운','열두 궁 이야기','나와 맞는 꽃','읽을 때 참고할 점'];
 function mk(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 const FCOL={"모란":"#e86a92","목련":"#f3e4ec","군자란":"#f08a3c","글라디올러스":"#e0457b","라넌큘러스":"#f59ab0","프로테아":"#e7869a","로즈마리":"#8fa6e0","싸리꽃":"#c58bd0","코스모스":"#f29bc0","달맞이꽃":"#f7e36b","붓꽃":"#6f63c9","캐모마일":"#ffffff","해바라기":"#f6c431","능소화":"#f2863d","나팔꽃":"#6b78e0","수국":"#8fb3ef","카네이션":"#e8536e","월계수":"#e9e3a0","금계국":"#f5c518","석류꽃":"#e2412e","제비꽃":"#7d5bc4","선인장꽃":"#f0609a","금잔화":"#f5a623","부겐빌레아":"#d63b8f","데이지":"#ffffff","패랭이꽃":"#ec6f9c","수련":"#f7c6d6","은방울꽃":"#ffffff","시클라멘":"#e86fa8","네잎클로버":"#6dbb6d","무궁화":"#d98bc6","흰 국화":"#fbfbf4","스타티스":"#8c7fd6","매화":"#f7c9d4","맨드라미":"#d7263d","봉선화":"#f04b78","접시꽃":"#f39ab8","연꽃":"#f5a3c0","산수유":"#f2cf3a","안개꽃":"#ffffff","구절초":"#f4eef6","백합":"#ffffff","장미":"#d7263d","다알리아":"#e8563f","거베라":"#f7764c","아마릴리스":"#d93040","용담":"#4a5cc4","히아신스":"#9b7be0","꽃잔디":"#f08bc8","피튜니아":"#b55ad6","해당화":"#e8508a","천일홍":"#c2307a","도라지꽃":"#8a7be6","민들레":"#f5d020","칸나":"#ef5a2a","엉겅퀴":"#a35bc7","동백":"#c8102e","프리지아":"#f7d13c","벚꽃":"#f9c6d3","개나리":"#f6d02f"};
 // [type, n, shape, layers, center]
@@ -948,17 +956,17 @@ function intros(){const mi=A.palaces.findIndex(p=>p.name==='명궁');const m=A.p
   '이제 어린 시절부터 노년까지, 한 시기씩 천천히 걸어가 볼게요. 열 해마다 머무는 방과 그때 찾아오는 별들의 이야기예요.',
   '이번에는 시간 대신 삶의 갈래를 따라가 볼게요. 성격과 일, 돈, 사랑, 가족, 자녀, 그리고 몸의 이야기예요.',
   '마지막으로 열두 개의 방을 하나씩 열어 볼게요. 방마다 어떤 별이 머물고 있는지, 그 별이 무슨 이야기를 하는지 들어 보세요.',
-  '명궁에 모이는 별의 조합은 모두 60가지예요. 별마다 성격에 어울리는 꽃을 하나씩 골라 두었어요.'+(fw?' 이 사람의 꽃은 「'+fw[3]+'」, 꽃말은 "'+fw[4]+'"예요.':''),
+  '명궁에 모인 별마다 성격에 어울리는 꽃을 하나씩 골라 두었어요.'+(fw?' 이 사람의 꽃은 「'+fw[3]+'」, 꽃말은 "'+fw[4]+'"예요.':'')+' 태어난 해의 사화로 나와 잘 맞는 꽃과 잘 안 맞는 꽃도 찾아봤어요.',
   '이 책을 덮기 전에, 몇 가지만 기억해 주세요.']}
 function paginate(){
   const keep=['sample','grid','life','flow'];keep.forEach(id=>$('src').appendChild($(id)));
   const lg=document.querySelector('.legend'),fl=document.querySelector('label.fl');[lg,fl].forEach(e=>e&&$('src').appendChild(e));
   const g=id=>units($(id));const sec=t=>[...$('src').querySelectorAll('section')].find(x=>x.querySelector('h2').textContent===t);
   const IN=intros();const sub=t=>{const h=mk('h3',null);h.textContent=t;return h};
-  if(!window._fx)window._fx={fn:sec('60성계 꽃 도감').querySelector('p.note'),refs:[...sec('읽을 때 참고할 점').querySelectorAll('p')]};const flowNote=_fx.fn,refs=_fx.refs;
+  if(!window._fx)window._fx={fn:sec('나와 맞는 꽃').querySelector('p.note'),refs:[...sec('읽을 때 참고할 점').querySelectorAll('p')]};const flowNote=_fx.fn,refs=_fx.refs;
   const sp=g('special');if(sp.length)sp[0].unshift(sub('이 명반만의 특징'));
   $('grid').hidden=false;$('nt').hidden=true;
-  CH=[[[$('sample'),$('grid'),lg]],[...g('sum'),...sp],[[$('life')]],g('ages'),g('fields'),g('cards'),[[flowNote,fl,$('flow')]],refs.map(x=>[x])].map((b,k)=>({t:CHT[k],intro:IN[k],b:b.map(u=>u.filter(Boolean)).filter(u=>u.length),scroll:k===6,free:k===0||k===2}));
+  CH=[[[$('sample'),$('grid'),lg]],[...g('sum'),...sp],[[$('life')]],g('ages'),g('fields'),g('cards'),g('flow'),refs.map(x=>[x])].map((b,k)=>({t:CHT[k],intro:IN[k],b:b.map(u=>u.filter(Boolean)).filter(u=>u.length),scroll:false,free:k===0||k===2}));
   finishCH();layout();if(document.fonts&&!window._fr){window._fr=1;document.fonts.ready.then(()=>CH.length&&layout())}}
 function finishCH(){CH.forEach(ch=>{ch.introEl=mk('p','intro');ch.introEl.textContent=ch.intro});
   glossify(CH.flatMap(ch=>[ch.introEl,...ch.b.flat()]))}
@@ -976,11 +984,11 @@ function layout1(){USED=new Set();
     const turn=()=>{fill();BP[BP.length-1].classList.remove('on');pb=newPage(ch,k,false)};
     ch.b.forEach(u=>{let w=mk('div','unit');w._more=moreFor(u,k);u.forEach(x=>w.appendChild(x));pb.appendChild(w);if(ch.scroll||ch.free)return;
       if(!over())return;
-      if(pb.querySelectorAll('.unit').length>1){w.remove();turn();pb.appendChild(w)}
+      if(pb.querySelectorAll('.unit').length>1||w.querySelector('.gloss,table')||(w.children.length===1&&pb.children.length>1&&w.firstElementChild.tagName==='P')){w.remove();turn();pb.appendChild(w)}
       if(!over())return;
-      let nodes=[...w.children];if(nodes.length===1&&nodes[0].classList.contains('card')){const c=nodes[0];nodes=[c,...c.children]}w.innerHTML='';nodes.forEach(b=>{w.appendChild(b);
-        if(over()&&w.children.length>1){const mv=[b];let prev=b.previousElementSibling;while(prev&&isHead(prev)&&prev.previousElementSibling){mv.unshift(prev);prev=prev.previousElementSibling}
-          mv.forEach(x=>x.remove());turn();const w2=mk('div','unit');w2._more=w._more;w._more=null;pb.appendChild(w2);mv.forEach(x=>w2.appendChild(x));w=w2}})});
+      let nodes=[...w.children];if(nodes.length===1&&nodes[0].classList.contains('card')){const c=nodes[0].cloneNode(true);nodes=[...c.children]}w.innerHTML='';nodes.forEach(b=>{w.appendChild(b);
+        if(over()&&w.children.length>1){const mv=[b];let prev=b.previousElementSibling;while(prev&&isHead(prev)){mv.unshift(prev);prev=prev.previousElementSibling}
+          mv.forEach(x=>x.remove());if(!w.children.length)w.remove();turn();const w2=mk('div','unit');w2._more=w._more;w._more=null;pb.appendChild(w2);mv.forEach(x=>w2.appendChild(x));w=w2}})});
     fill();BP[BP.length-1].classList.remove('on')});
   BP.forEach((p,i)=>p.querySelector(':scope>.pn').textContent='— '+(i+1)+' —');
   pgI=Math.max(0,BP.findIndex(p=>+p.dataset.ch===cur));$('toc').innerHTML=CH.map((c,k)=>'<button type="button" data-k="'+k+'">'+(k+1)+'. '+c.t+'</button>').join('');show(pgI,true)}
