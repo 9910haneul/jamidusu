@@ -796,7 +796,7 @@ function pTime(t){t=t.replace(/\s/g,'');if(/모르|모름|몰라/.test(t))return
 const EX='2000.01.01 양력 12:34 여자 서울';
 async function start(again){log.innerHTML='';st=0;cur={};chatView.said=0;if(location.hash==='#read')history.replaceState(null,'',location.pathname);document.body.classList.remove('reading');$('out').hidden=true;
   await bot(again?'또 왔구나. 오늘은 누구의 별자리를 비춰 볼까?':'정화수 한 그릇 떠 놓고 왔느냐. 북두의 일곱 별이 너를 굽어보고 있단다.',[],300);
-  await bot('네가 세상에 온 날을 한 번에 일러 주렴.\n생년월일, 양력인지 음력인지, 태어난 시각, 아들인지 딸인지.\n예: '+EX+'\n(시각은 그때 시계에 적힌 그대로 일러 주렴. 서머타임은 내가 알아서 빼 주마)\n(음력 윤달이면 "윤달", 태어난 도시도 적어 주면 그곳 해에 맞춰 더 정확히 본단다)\n시각을 모르면 아래 「시각 모름으로 보기」를 누르렴.'+(hist().length?'\n\n전에 비춰 본 별자리는 아래에서 다시 펼쳐 볼 수 있단다.':''),['시각 모름으로 보기',...hist().slice(0,6).map(hlabel)])}
+  await bot('네가 세상에 온 날을 한 번에 일러 주렴.\n생년월일, 양력인지 음력인지, 태어난 시각, 아들인지 딸인지.\n예: '+EX+'\n(시각은 그때 시계에 적힌 그대로 일러 주렴. 서머타임은 내가 알아서 빼 주마)\n(음력 윤달이면 "윤달", 태어난 도시도 적어 주면 그곳 해에 맞춰 더 정확히 본단다)\n시각을 모르면 시각 자리에 "모름"이라고 적어 주렴.'+(hist().length?'\n\n전에 비춰 본 별자리는 아래에서 다시 펼쳐 볼 수 있단다.':''),hist().slice(0,6).map(hlabel))}
 function parseAll(t){const o={};let r=' '+t+' ';
   {const ms=[...r.matchAll(CITYRE)];const cm=findCity(r);if(cm){o.city=cm[1];ms.forEach(m=>{r=r.replace(m[0],' ')})}}
   const dm=r.match(/(\d{4})[.\-\/년\s]+(\d{1,2})[.\-\/월\s]+(\d{1,2})일?/)||r.match(/(?:^|\s)(\d{2})[.\-\/년]\s*(\d{1,2})[.\-\/월]\s*(\d{1,2})일?/)||r.match(/(?:^|\s)(\d{8})(?=\s)/);
@@ -820,11 +820,14 @@ async function answer(t){t=String(t).trim();if(!t)return;say(t,'me');$('ci').val
     if(/^(아니에요|아니|아뇨|ㄴㄴ|틀려)/.test(t)){cur={};st=0;return bot('그럼 다시 한 번 일러 주렴.\n예: '+EX)}
     cur={};st=0}
   if(st===5){cur={};st=0}
-  if(t==='시각 모름으로 보기'){cur.notime=true;delete cur.time}else{const o=parseAll(t);if(o.time==='x'){delete o.time;cur.notime=true;delete cur.time}else if(o.time)delete cur.notime;Object.assign(cur,o)}
+  // 시각이 빠졌을 때 "모르느냐" 물은 뒤의 대답
+  if(st===8){st=0;if(/다시/.test(t))return bot('그래, 태어난 시각을 일러 주렴. 시계에 적힌 그대로면 된단다.\n예: 12:34');if(/^(몰라|모르|모름|응|네|예|ㅇ)/.test(t)){cur.notime=true;delete cur.time;t=''}}
+  if(!t){}else{const o=parseAll(t);if(o.time==='x'){delete o.time;cur.notime=true;delete cur.time}else if(o.time)delete cur.notime;Object.assign(cur,o)}
   const miss=[];if(!cur.date)miss.push('생년월일 (예: 2000.01.01)');if(!cur.cal)miss.push('양력인지 음력인지');if(!cur.time&&!cur.notime)miss.push('태어난 시각 (예: 12:34)');if(!cur.sex)miss.push('성별 (남자/여자)');
   if(cur.notime&&miss.length===3)return bot('그래, 시각 없이 보자꾸나. 태어난 시각을 모르면 명궁과 시주 관련 풀이는 참고용으로만 봐 주렴.\n생년월일, 양력인지 음력인지, 아들인지 딸인지만 일러 주렴.\n예: 2000.01.01 양력 여자',['양력','음력']);
-  if(miss.length===4){cur={};return bot('별빛에 글자가 흐려 잘 읽히지 않는구나. 이렇게 적어 주겠니?\n예: '+EX,['시각 모름으로 보기'])}
-  if(miss.length)return bot('옳지, 조금만 더 일러 주렴.\n빠진 것: '+miss.join(', ')+(miss.length===1&&!cur.time&&!cur.notime?'\n시각을 모르면 「시각 모름으로 보기」를 누르렴.':''),!cur.cal?['양력','음력']:!cur.sex?['남자','여자']:!cur.time&&!cur.notime?['시각 모름으로 보기']:[]);
+  if(miss.length===1&&!cur.time&&!cur.notime){st=8;return bot('태어난 시각이 빠졌구나. 시각을 모르느냐?',['몰라요','다시 입력할게요'])}
+  if(miss.length===4){cur={};return bot('별빛에 글자가 흐려 잘 읽히지 않는구나. 이렇게 적어 주겠니?\n예: '+EX)}
+  if(miss.length)return bot('옳지, 조금만 더 일러 주렴.\n빠진 것: '+miss.join(', '),!cur.cal?['양력','음력']:!cur.sex?['남자','여자']:[]);
   return confirmQ()}
 function confirmQ(){st=3;const c=cur.city||'서울';const kst=$('kst').checked;
   const who=(cur.cal==='lunar'?(cur.leap?'음력(윤달) ':'음력 '):'양력 ')+cur.date.replace(/^(\d+)-(\d+)-(\d+)$/,'$1년 $2월 $3일');
