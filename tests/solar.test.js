@@ -22,3 +22,13 @@ test('1955~1960년 서머타임(+9:30)도 한 시간으로 본다',()=>{
   assert.strictEqual(S.dstMin(TZ,1958,7,15,13,0),60);
   assert.strictEqual(S.dstMin(TZ,1958,1,15,13,0),0); // 그해 겨울은 +8:30 표준시
 });
+test('한국 1954·1961년 표준시 변경(30분)은 서머타임으로 보지 않는다',()=>{
+  assert.strictEqual(S.dstMin(TZ,1961,9,15,13,0),0);
+  assert.strictEqual(S.dstMin(TZ,1954,1,15,13,0),0);
+});
+test('외국 도시도 그곳 서머타임을 뺀다 (런던·뉴욕 여름, 시드니 1월)',()=>{
+  assert.strictEqual(hm(S.clockNoDst('Europe/London',2000,7,15,13,0)),'12:00');
+  assert.strictEqual(hm(S.clockNoDst('America/New_York',2000,7,15,13,0)),'12:00');
+  assert.strictEqual(hm(S.clockNoDst('America/New_York',2000,1,15,13,0)),'13:00');
+  assert.strictEqual(hm(S.clockNoDst('Australia/Sydney',2000,1,15,13,0)),'12:00');
+});

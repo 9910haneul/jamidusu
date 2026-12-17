@@ -333,7 +333,7 @@ const CITYRE=new RegExp('('+Object.keys(CITY).sort((a,b)=>b.length-a.length).joi
 function findCity(t){const ms=[...t.matchAll(CITYRE)];if(!ms.length)return null;return ms.find(m=>!PROV.has(m[1]))||ms[0]}
 const {wallUtc,eot}=SOLAR;
 function solarT(y,mo,d,h,mi,city){const c=CITY[city]||CITY['서울'];return SOLAR.solarTime(c[0],c[1],y,mo,d,h,mi)}
-function solarOf(v){try{let y,mo,d;if(v.cal==='lunar'){const tmp=iztro.astro.byLunar(v.date,0,v.sex,v.leap,true,'ko-KR');[y,mo,d]=tmp.solarDate.split('-').map(Number)}else[y,mo,d]=v.date.split('-').map(Number);const[h,m]=v.time.split(':').map(Number);const c=CITY[v.city]||CITY['서울'];const t=v.kst===false?SOLAR.clockNoDst(c[1],y,mo,d,h,m):solarT(y,mo,d,h,m,v.city);const off=SOLAR.offsetMin(c[1],y,mo,d,h,m);return{t,dd:t.getUTCDate()!==d,off,dst:SOLAR.dstMin(c[1],y,mo,d,h,m)>0}}catch(e){return null}}
+function solarOf(v){try{let y,mo,d;if(v.cal==='lunar'){const tmp=iztro.astro.byLunar(v.date,0,v.sex,v.leap,true,'ko-KR');[y,mo,d]=tmp.solarDate.split('-').map(Number)}else[y,mo,d]=v.date.split('-').map(Number);const[h,m]=v.time.split(':').map(Number);const c=CITY[v.city]||CITY['서울'];const t=v.kst===false?SOLAR.clockNoDst(c[1],y,mo,d,h,m):solarT(y,mo,d,h,m,v.city);const off=c[1]===KZ?SOLAR.offsetMin(c[1],y,mo,d,h,m):540;return{t,dd:t.getUTCDate()!==d,off,dst:SOLAR.dstMin(c[1],y,mo,d,h,m)>0}}catch(e){return null}}
 function build(v){
   let y,mo,d;
   if(v.cal==='lunar'){const tmp=iztro.astro.byLunar(v.date.replace(/-0?/g,'-'),0,v.sex,v.leap,true,'ko-KR');[y,mo,d]=tmp.solarDate.split('-').map(Number)}
