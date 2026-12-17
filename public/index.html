@@ -177,6 +177,12 @@ body.reading header.band{display:none}
 #rbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 12px}
 #rbar #back{background:transparent;color:#ffd27a;border:1px solid #3a4b6e;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700;cursor:pointer}
 #rbar #back:hover{background:#1b2947}
+.chatfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.restart{background:transparent;color:#93a1b8;border:1px solid #3a4b6e;border-radius:999px;padding:6px 14px;min-height:36px;font-size:13px;cursor:pointer;margin-top:8px}
+#rbar .restart{margin-top:0}
+#ntbar{margin:0 0 12px;padding:10px 14px;border:1px solid #ff8a6b;border-radius:12px;color:#ffd1c2;font-size:14px}
+.gloss table,.nt table{border-collapse:collapse;width:100%;font-size:14px}.gloss td,.gloss th,.nt td,.nt th{border-bottom:1px dashed #2f3f60;padding:5px 6px;text-align:left;vertical-align:top}.gloss th,.nt th{color:#ffd1c2;white-space:nowrap;font-weight:700}
+.gl small{font-size:.86em;color:#93a1b8}
 #rtitle{color:#93a1b8;font-size:14px}
 
 body.mine header.band{display:none}
@@ -206,16 +212,18 @@ body.mine header.band{display:none}
 <div id="chips"></div>
 <div id="paybox" hidden><div id="paytop"><b>복채 <span id="price"></span>원</b><button type="button" id="paycancel">닫기</button></div><div id="payment-method"></div><div id="agreement"></div><button type="button" id="paybtn">복채 내기</button><p class="paynote">지금은 테스트 결제라 실제로 돈이 나가지 않아요.</p></div>
 <form id="cf" autocomplete="off"><input id="ci" aria-label="답하기" placeholder="예: 2000.01.01 양력 12:34 여자 서울"><button type="submit">보내기</button></form>
-<label class="chk sm"><input id="kst" type="checkbox" checked> 태어난 곳 기준 진태양시 보정 (경도·서머타임·균시차)</label>
+<div class="chatfoot"><label class="chk sm"><input id="kst" type="checkbox" checked> 태어난 곳 기준 진태양시 보정 (경도·균시차)</label><button type="button" class="restart" id="restart">처음부터</button></div>
 </div>
 <div class="err" id="err" role="status"></div>
 </div></header>
 
 <main class="band" id="out" hidden><div class="wrap">
-<div id="rbar"><button type="button" id="back">‹ 칠성님께 돌아가기</button><span id="rtitle"></span></div>
+<div id="rbar"><button type="button" id="back">‹ 칠성님께 돌아가기</button><span id="rtitle"></span><button type="button" class="restart" id="restart2">처음부터</button></div>
+<p id="ntbar" hidden>태어난 시각을 모르면 명궁과 시주 관련 풀이는 참고용으로만 봐 주세요.</p>
 <div id="src" hidden>
 <p class="note" id="sample">아래는 예시 생년월일(2000년 1월 1일 낮 12시, 남자)로 그린 명반이에요.</p>
 <div class="grid" id="grid" aria-label="명반"></div>
+<div id="nt" hidden></div>
 <div class="legend">
 <span>밝기 <span class="dots" id="lg"></span> 묘 · 왕 · 득 · 리 · 평 · 불 · 함</span>
 <span><i class="sw" style="background:var(--hi)"></i>명궁</span>
@@ -235,7 +243,10 @@ body.mine header.band{display:none}
 <label class="fl">꽃이나 별 이름으로 찾기<input id="q" type="search" placeholder="예: 태양, 장미"></label>
 <div id="flow"></div></section>
 <section><h2>읽을 때 참고할 점</h2>
-<p class="note">명반 계산은 공개 라이브러리 iztro(삼합파 기준)를 썼어요. 별의 밝기와 일부 잡성의 자리는 학파마다 조금씩 달라요. 한국은 표준시가 실제 태양시보다 약 30분 빨라서, 보정을 켜면 입력한 시각에서 30분을 빼고 시진을 정해요. 1948~1961년, 1987~1988년의 서머타임 기간에 태어났다면 한 시간을 더 빼서 넣어 주세요. 풀이는 공부용으로 정리한 일반적인 해석이고, 운명을 단정하지 않아요.</p>
+<p class="note">명반 계산은 공개 라이브러리 iztro(삼합파 기준)를 썼어요. 별의 밝기와 일부 잡성의 자리는 학파마다 조금씩 달라요.</p>
+<p class="note">태어난 시각은 당시 시계에 적혀 있던 그대로 입력해 주세요. 서머타임은 사이트가 자동으로 보정합니다. 1948~1951년, 1955~1960년, 1987~1988년 여름처럼 시계를 한 시간 앞당겼던 날이면 사이트가 그 한 시간을 빼고 계산해요.</p>
+<p class="note">진태양시 보정을 켜 두면 여기에 더해 태어난 도시의 경도와 균시차로 그곳 해의 시각을 구해 시진을 정해요. 서울은 표준시보다 약 30분 늦어요.</p>
+<p class="note">풀이는 공부용으로 정리한 일반적인 해석이고, 운명을 단정하지 않아요.</p>
 </section>
 </div>
 <div id="book"><nav id="toc" aria-label="목차"></nav><div id="stage"></div><div id="pager"><button type="button" id="prev">‹ 이전</button><span id="pinfo"></span><button type="button" id="next">다음 ›</button></div></div>
@@ -247,6 +258,7 @@ body.mine header.band{display:none}
 <footer class="band"><div class="wrap note">자미두수 명반 풀이 · 입력한 내용은 이 브라우저에만 저장돼요.</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/iztro@2.6.5/dist/iztro.min.js"></script>
+<script src="solar.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="https://js.tosspayments.com/v2/standard"></script>
 <script>
@@ -293,6 +305,20 @@ const STARK={
 const MINOR={'좌보':'g','우필':'g','문창':'g','문곡':'g','천괴':'g','천월':'g','록존':'g','천마':'g','경양':'b','타라':'b','화성':'b','영성':'b','지공':'b','지겁':'b'};
 const MINTXT={'좌보':'좌보(돕는 사람)','우필':'우필(돕는 사람)','문창':'문창(학문·문서)','문곡':'문곡(재능·말솜씨)','천괴':'천괴(귀인)','천월':'천월(귀인)','록존':'록존(안정된 재물)','천마':'천마(이동·활동)','경양':'경양(다툼·부상)','타라':'타라(지연)','화성':'화성(급한 폭발)','영성':'영성(은근한 압박)','지공':'지공(공허·손실)','지겁':'지겁(물질 손실)'};
 const PAL={'명궁':'나 자신의 성격, 기질, 외모예요. 모든 판단의 기준이 되는 궁이에요.','형제':'형제와 동료, 친구 같은 같은 세대의 관계예요. 어머니로도 봐요.','부처':'배우자와 연애, 결혼, 이성을 대하는 태도예요.','자녀':'자녀와 후배, 제자, 아랫세대와의 인연이에요.','재백':'현금과 돈을 버는 방식, 버는 규모예요.','질액':'몸과 건강, 질병과 사고예요.','천이':'바깥 활동과 이동, 여행, 사회에서의 모습이에요.','노복':'친구, 동료, 아랫사람, 거래처와의 관계예요.','관록':'일과 직업, 학업, 일하는 방식이에요.','전택':'집과 부동산, 사는 환경이에요.','복덕':'정신세계와 즐거움, 마음의 여유, 재물을 쌓는 창고예요.','부모':'부모와 윗사람, 문서와 공부의 인연이에요.'};
+// 용어 풀이: 책에서 처음 나오는 자리에만 괄호로 붙이고, 한눈에 보기 맨 앞에 표로 모아 둔다
+const GLOSS=[['명궁','인생의 기본 자리, 가장 먼저 보는 궁'],['생년사화','태어난 해의 천간에 따라 네 별에 붙는 화록·화권·화과·화기'],['대한','10년 단위로 바뀌는 큰 운의 구간'],['유년','해마다 보는 한 해의 운'],['삼방사정','한 궁과 맞은편 궁, 네 칸씩 떨어진 두 궁을 함께 보는 묶음']];
+const glossTable=()=>'<div class="gloss"><h3>먼저 알아 두면 좋은 말</h3><table>'+GLOSS.map(g=>'<tr><th>'+g[0]+'</th><td>'+g[1]+'</td></tr>').join('')+'</table></div>';
+function glossify(roots){
+  roots.forEach(r=>r.querySelectorAll&&r.querySelectorAll('.gl').forEach(x=>x.replaceWith(x.dataset.t)));
+  roots.forEach(r=>r.normalize&&r.normalize());
+  const left=new Map(GLOSS);
+  for(const r of roots){if(!left.size)break;
+    const skip=n=>{for(let e=n.parentElement;e&&e!==r.parentElement;e=e.parentElement){if(/^(H2|H3|TH|TD|BUTTON)$/.test(e.tagName)||e.matches('.grid,.legend,.gloss,.gl,.dots,.hua,.chap'))return true}return false};
+    const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode())){if(!left.size)break;if(skip(n))continue;
+      const hits=[];left.forEach((d,t)=>{const k=n.data.search(new RegExp(t+'(?!사화)'));if(k>=0)hits.push([k,t])});
+      hits.sort((a,b)=>b[0]-a[0]).forEach(([k,t])=>{left.delete(t);const after=n.splitText(k);after.data=after.data.slice(t.length);const sp=document.createElement('span');sp.className='gl';sp.dataset.t=t;sp.innerHTML=t+'<small>('+left_d(t)+')</small>';n.parentNode.insertBefore(sp,after)})}}}
+const left_d=t=>GLOSS.find(g=>g[0]===t)[1];
 const HUA={'록':'기회와 재물이 들어오는 자리예요.','권':'주도권을 쥐고 성과를 내는 자리예요.','과':'좋은 평판과 귀인의 도움이 있는 자리예요.','기':'집착하거나 막히기 쉬워 신경 써야 할 자리예요.'};
 const lvTxt=b=>{const v=(LV[b]||[])[0];if(v==='묘'||v==='왕')return'밝아서 장점이 잘 드러나요';if(v==='득'||v==='리')return'밝기가 무난해요';if(v==='평')return'힘이 보통이라 장점이 반쯤 나와요';if(v)return'어두워서 단점이 먼저 드러나기 쉬워요';return''};
 const jo=(w,a,b)=>{const c=(w||'').charCodeAt(w.length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b)};
@@ -305,23 +331,48 @@ const CITY={'서울':[126.98,KZ],'인천':[126.71,KZ],'수원':[127.03,KZ],'성�
 const PROV=new Set(["경기도", "경기", "강원도", "강원", "충청북도", "충북", "충청남도", "충남", "전라북도", "전북", "전라남도", "전남", "경상북도", "경북", "경상남도", "경남"]);
 const CITYRE=new RegExp('('+Object.keys(CITY).sort((a,b)=>b.length-a.length).join('|')+')(?:특별자치도|특별시|광역시|특별자치시|시|군|구|읍|에서|생|출생)?','g');
 function findCity(t){const ms=[...t.matchAll(CITYRE)];if(!ms.length)return null;return ms.find(m=>!PROV.has(m[1]))||ms[0]}
-function wallUtc(tz,y,mo,d,h,mi){const want=Date.UTC(y,mo-1,d,h,mi);let g=want;
-  try{const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
-    for(let k=0;k<3;k++){const p={};f.formatToParts(new Date(g)).forEach(x=>p[x.type]=x.value);g+=want-Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)}}
-  catch(e){g=want-9*3600e3}return g}
-function eot(ms){const t=new Date(ms),n=(ms-Date.UTC(t.getUTCFullYear(),0,0))/864e5,B=2*Math.PI*(n-81)/364;return 9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B)}
-function solarT(y,mo,d,h,mi,city){const c=CITY[city]||CITY['서울'];const u=wallUtc(c[1],y,mo,d,h,mi);return new Date(u+c[0]*4*60e3+eot(u)*60e3)}
-function solarOf(v){try{let y,mo,d;if(v.cal==='lunar'){const tmp=iztro.astro.byLunar(v.date,0,v.sex,v.leap,true,'ko-KR');[y,mo,d]=tmp.solarDate.split('-').map(Number)}else[y,mo,d]=v.date.split('-').map(Number);const[h,m]=v.time.split(':').map(Number);const t=solarT(y,mo,d,h,m,v.city);const c=CITY[v.city]||CITY['서울'];const off=c[1]===KZ?(Date.UTC(y,mo-1,d,h,m)-wallUtc(KZ,y,mo,d,h,m))/6e4:540;return{t,dd:t.getUTCDate()!==d,off}}catch(e){return null}}
+const {wallUtc,eot}=SOLAR;
+function solarT(y,mo,d,h,mi,city){const c=CITY[city]||CITY['서울'];return SOLAR.solarTime(c[0],c[1],y,mo,d,h,mi)}
+function solarOf(v){try{let y,mo,d;if(v.cal==='lunar'){const tmp=iztro.astro.byLunar(v.date,0,v.sex,v.leap,true,'ko-KR');[y,mo,d]=tmp.solarDate.split('-').map(Number)}else[y,mo,d]=v.date.split('-').map(Number);const[h,m]=v.time.split(':').map(Number);const c=CITY[v.city]||CITY['서울'];const t=v.kst===false?SOLAR.clockNoDst(c[1],y,mo,d,h,m):solarT(y,mo,d,h,m,v.city);const off=SOLAR.offsetMin(c[1],y,mo,d,h,m);return{t,dd:t.getUTCDate()!==d,off,dst:SOLAR.dstMin(c[1],y,mo,d,h,m)>0}}catch(e){return null}}
 function build(v){
   let y,mo,d;
   if(v.cal==='lunar'){const tmp=iztro.astro.byLunar(v.date.replace(/-0?/g,'-'),0,v.sex,v.leap,true,'ko-KR');[y,mo,d]=tmp.solarDate.split('-').map(Number)}
   else [y,mo,d]=v.date.split('-').map(Number);
   let [h,m]=v.time.split(':').map(Number);
-  const t=v.kst?solarT(y,mo,d,h,m,v.city):new Date(Date.UTC(y,mo-1,d,h,m));
+  // 서머타임은 여기서 한 번만 뺀다 (보정을 꺼도 서머타임은 빠짐)
+  const t=v.kst?solarT(y,mo,d,h,m,v.city):SOLAR.clockNoDst((CITY[v.city]||CITY['서울'])[1],y,mo,d,h,m);
   const ds=t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();
   return {a:iztro.astro.bySolar(ds,hourIdx(t.getUTCHours(),t.getUTCMinutes()),v.sex,true,'ko-KR'),ds,t};
 }
-let A=null,sel=null;
+let A=null,sel=null,NT=null;
+function buildNT(v){let y,mo,d;
+  if(v.cal==='lunar'){const tmp=iztro.astro.byLunar(v.date.replace(/-0?/g,'-'),0,v.sex,v.leap,true,'ko-KR');[y,mo,d]=tmp.solarDate.split('-').map(Number)}
+  else [y,mo,d]=v.date.split('-').map(Number);
+  const ds=y+'-'+mo+'-'+d;return {ds,cs:[...Array(13)].map((_,i)=>iztro.astro.bySolar(ds,i,v.sex,true,'ko-KR'))}}
+const sihuaOf=a=>['록','권','과','기'].map(h=>{for(const p of a.palaces)for(const s of [...p.majorStars,...p.minorStars])if(s.mutagen===h)return s.name;return''});
+const HUAW={'록':'재물과 기회가 붙는 별','권':'힘과 주도권이 붙는 별','과':'이름과 평판이 붙는 별','기':'막힘과 집착이 붙는 별'};
+// 값이 시진마다 같으면 하나, 다르면 시간대별로 묶어 돌려준다
+function byHour(f){const out=[];NT.cs.forEach(a=>{const v=f(a),o=out.find(x=>x.v===v);if(o)o.t.push(a.timeRange);else out.push({v,t:[a.timeRange]})});return out}
+function renderNT(){const c0=NT.cs[0];
+  const yr=byHour(a=>a.chineseDate.split(' ')[0]+'년 · '+a.zodiac+'띠'),lu=byHour(a=>a.lunarDate),sh=byHour(a=>sihuaOf(a).join('|'));
+  const many=(arr,fmt)=>arr.length===1?fmt(arr[0].v):arr.map(x=>'<p><b>'+esc(x.t.length===1&&x.t[0]==='23:00~00:00'?'밤 11시~자정에 태어났다면':x.t.length===12&&!x.t.includes('23:00~00:00')?'자정~밤 11시에 태어났다면':x.t.join(', ')+'에 태어났다면')+'</b></p>'+fmt(x.v)).join('');
+  let s='<div><h3>시각을 몰라도 정해지는 것</h3>';
+  s+='<p>양력 '+esc(NT.ds.replace(/-/g,'.'))+'</p>'+many(lu,v=>'<p>'+esc(v)+'</p>')+many(yr,v=>'<p>'+esc(v)+'</p>');
+  s+='<p><b>생년사화</b>: 태어난 해로 정해지는 네 별이에요.</p>'+many(sh,v=>'<ul>'+v.split('|').map((n,k)=>'<li>'+esc(n)+' 화'+'록권과기'[k]+': '+HUAW['록권과기'[k]]+'</li>').join('')+'</ul>');
+  if(lu.length>1||yr.length>1||sh.length>1)s+='<p>이날은 밤 11시를 넘으면 음력으로 날이 바뀌어 위 내용이 달라져요.</p>';
+  s+='<p>이 네 별이 어느 궁에 들어가는지는 시각이 있어야 볼 수 있어요.</p></div>';
+  s+='<div class="nt"><h3>태어난 시각에 따라 달라지는 명궁</h3><p>명궁은 태어난 시진으로 정해져요. 시진마다 명궁의 주성이 이렇게 바뀌어요.</p><table><tr><th>시진</th><th>명궁 주성</th><th>꽃</th></tr>'+
+    NT.cs.map(a=>{const mi=a.palaces.findIndex(p=>p.name==='명궁'),m=a.palaces[mi],own=m.majorStars.length,ms=(own?m.majorStars:a.palaces[(mi+6)%12].majorStars).map(x=>x.name).join('·');const fw=sysOf(a);
+      return '<tr><th>'+esc(a.time)+'<br><small>'+esc(a.timeRange)+'</small></th><td>'+esc(own?ms:'공궁 ('+ms+' 차성)')+'</td><td>'+esc(fw?fw[3]:'-')+'</td></tr>'}).join('')+
+    '</table><p>시간대는 시계가 아니라 그곳 해의 시각 기준이에요. 서울이면 시계로 30분쯤 늦게 잡으면 돼요 (예: 오시는 시계로 11:30~13:30쯤). 짐작 가는 시각이 있으면 그 시각을 넣어 다시 보세요.</p></div>';
+  s+='<div><h3>시각이 있어야 볼 수 있어요</h3><p>아래 풀이는 모두 명궁 자리에서 출발해서, 시각을 모르면 맞게 계산할 수 없어요. 그래서 이번에는 보여 드리지 않아요.</p><ul><li>명반 그림과 열두 궁 풀이</li><li>명궁·신궁과 격국</li><li>대한과 올해 유년의 흐름, 인생 그래프</li><li>분야별 운과 60성계 꽃</li></ul></div>';
+  $('nt').innerHTML=s}
+function paginateNT(){const sec=t=>[...$('src').querySelectorAll('section')].find(x=>x.querySelector('h2').textContent===t);
+  if(!window._fx)window._fx={fn:sec('60성계 꽃 도감').querySelector('p.note'),refs:[...sec('읽을 때 참고할 점').querySelectorAll('p')]};
+  ['sample','grid','life','flow','nt'].forEach(id=>$('src').appendChild($(id)));[document.querySelector('.legend'),document.querySelector('label.fl')].forEach(e=>e&&$('src').appendChild(e));$('nt').hidden=false;
+  CH=[{t:'시각 모름으로 본 명반',intro:'여기서는 시각 없이도 맞게 계산되는 것만 보여 드리고, 시각이 있어야 하는 풀이는 숨겨 두었어요.',b:units($('nt')),free:true},
+      {t:'읽을 때 참고할 점',intro:'이 책을 덮기 전에, 몇 가지만 기억해 주세요.',b:_fx.refs.map(x=>[x])}];
+  finishCH();layout()}
 function cellHTML(p,i){
   const ms=p.majorStars.map(s=>'<span>'+esc(s.name)+'</span>'+(s.mutagen?'<span class="hua h'+esc(s.mutagen)+'">'+esc(s.mutagen)+'</span>':'')+dots(s.brightness)).map(x=>'<div class="st">'+x+'</div>').join('')||'<div class="mi b">(공궁)</div>';
   const mn=p.minorStars.map(s=>'<span class="'+(MINOR[s.name]||'g')+'">'+esc(s.name)+'</span>'+(s.mutagen?' <span class="hua h'+esc(s.mutagen)+'">'+esc(s.mutagen)+'</span>':'')).join(' · ');
@@ -364,7 +415,7 @@ function render(){
   $('mid').innerHTML='<h2>'+esc(A.fiveElementsClass)+'</h2><div>양력 '+esc(A.solarDate)+' · '+esc(A.time)+'</div><div>'+esc(A.lunarDate)+'</div><div>'+esc(A.chineseDate)+'</div><div>명주 '+esc(A.soul)+' · 신주 '+esc(A.body)+'</div><div><b>생년사화</b> '+esc(sihua.join(' · '))+'</div>';
   const m=A.palaces[mi];const mainM=m.majorStars.length?m.majorStars:A.palaces[(mi+6)%12].majorStars;
   const gj=geju();
-  let s='<div><h3>명궁: '+esc(m.majorStars.length?mainM.map(x=>x.name).join('·'):'공궁 ('+(mainM.map(x=>x.name).join('·')||'-')+' 차성)')+'</h3>'+readPalace(mi)+'</div>';
+  let s=glossTable()+'<div><h3>명궁: '+esc(m.majorStars.length?mainM.map(x=>x.name).join('·'):'공궁 ('+(mainM.map(x=>x.name).join('·')||'-')+' 차성)')+'</h3>'+readPalace(mi)+'</div>';
   s+='<div><h3>신궁: '+esc(pname(A.palaces[bi]))+'</h3><p>인생 후반에 힘을 싣는 자리예요. '+esc(PAL[A.palaces[bi].name.replace('궁','')]||'')+' 이 영역이 삶의 무게중심이 돼요.</p><p>오행국은 '+esc(A.fiveElementsClass)+'이고, 첫 대한은 '+esc(m.decadal.range[0])+'세에 시작해요.</p></div>';
   s+='<div><h3>격국</h3>'+(gj.length?gj.map(x=>'<p><b>'+esc(x[0])+'</b>: '+esc(x[1])+'</p>').join(''):'<p>뚜렷한 대표 격국은 없어요. 각 궁의 별을 하나씩 읽어 보세요.</p>')+'</div>';
   if(H){const dp=A.palaces[H.decadal.index],yp=A.palaces[H.yearly.index];
@@ -378,7 +429,7 @@ function render(){
   sel=null;
 }
 
-function sysOf(){const mi=A.palaces.findIndex(p=>p.name==='명궁');const m=A.palaces[mi];const st=(m.majorStars.length?m.majorStars:A.palaces[(mi+6)%12].majorStars).map(x=>x.name).sort().join('·');
+function sysOf(a){a=a||A;if(!a)return null;const mi=a.palaces.findIndex(p=>p.name==='명궁');const m=a.palaces[mi];const st=(m.majorStars.length?m.majorStars:a.palaces[(mi+6)%12].majorStars).map(x=>x.name).sort().join('·');
   const pr=['자오','축미','인신','묘유','진술','사해']['자축인묘진사오미신유술해'.indexOf(m.earthlyBranch)%6];return FLOW.find(f=>f[0].split('·').sort().join('·')===st&&f[1]===pr)}
 function drawFlow(){const q=($('q').value||'').trim();const mine=sysOf();const groups={};
   FLOW.forEach(f=>{const g=f[0].split('·')[0];(groups[g]=groups[g]||[]).push(f)});
@@ -682,7 +733,7 @@ function drawMy(){const el=$('mylist');if(!el)return;
   $('myhead').innerHTML=(av?'<img class="myav" src="'+esc(av)+'" alt="">':'')+'<div><h2>'+esc(n)+'님의 별자리 기록</h2><p class="note">지금까지 칠성님께 비춰 본 명반 '+ROWS.length+'개</p></div>';
   if(!ROWS.length){el.innerHTML='<p class="note">아직 저장된 기록이 없어요. 칠성님께 생년월일을 일러 드리면 여기에 차곡차곡 쌓여요.</p>';return}
   el.innerHTML=ROWS.map((o,i)=>{const d=new Date(o.at);return '<div class="myrow"><div><b>'+esc(hlabel(o.v))+'</b><small>'+d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' 저장'+(o.n>1?' · '+o.n+'번 봄':'')+'</small></div><div class="myact"><button type="button" class="see" data-i="'+i+'">풀이 보기</button><button type="button" class="del" data-i="'+i+'">삭제</button></div></div>'}).join('');
-  el.querySelectorAll('.see').forEach(b=>b.onclick=()=>{const o=ROWS[+b.dataset.i];cur={cal:o.v.cal,date:o.v.date,time:o.v.time,sex:o.v.sex,leap:!!o.v.leap,kst:o.v.kst!==false,city:o.v.city||''};if(run(cur,false)){st=5;location.hash='read'}});
+  el.querySelectorAll('.see').forEach(b=>b.onclick=()=>{const o=ROWS[+b.dataset.i];cur={cal:o.v.cal,date:o.v.date,time:o.v.time,sex:o.v.sex,leap:!!o.v.leap,kst:o.v.kst!==false,city:o.v.city||'',notime:!!o.v.notime};if(run(cur,false)){st=5;location.hash='read'}});
   el.querySelectorAll('.del').forEach(b=>b.onclick=async()=>{const o=ROWS[+b.dataset.i];if(!confirm('「'+hlabel(o.v)+'」 기록을 지울까요?'))return;const {error}=await SB.from('readings').delete().in('id',o.ids);if(error){alert('지우지 못했어요. 잠시 뒤 다시 해 주세요.');console.error(error);return}await loadCloud();drawAcct();drawMy()})}
 function myView(){document.body.classList.remove('reading');document.body.classList.add('mine');$('out').hidden=true;$('mypage').hidden=false;drawMy();scrollTo(0,0)}
 async function saveCloud(v){if(!SB||!ME)return;const input=inpOf(v);
@@ -693,7 +744,7 @@ async function initAuth(){if(!SB){drawAcct();return}
 // ===== 복채(토스페이먼츠 결제위젯) =====
 const TOSS_CK='test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm';
 let PRICE=3900,WG=null,BOOT=null;const PK='zwds-pending';
-const inpOf=v=>({cal:v.cal,date:v.date,time:v.time,sex:v.sex,leap:!!v.leap,kst:v.kst!==false,city:v.city||''});
+const inpOf=v=>({cal:v.cal,date:v.date,time:v.notime?'':v.time,sex:v.sex,leap:!!v.leap,kst:v.kst!==false,city:v.city||'',notime:!!v.notime});
 const paid=v=>CLOUD.some(x=>hlabel(x)===hlabel(v));
 const kakaoLogin=()=>SB.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname}});
 function savePend(){try{sessionStorage.setItem(PK,JSON.stringify(inpOf(cur)))}catch(x){}}
@@ -722,14 +773,16 @@ async function resume(){const q=new URLSearchParams(location.search),pay=q.get('
       try{sessionStorage.removeItem(PK)}catch(x){}await loadCloud();drawAcct();cur=inpOf(data.input);setv(cur);return showResult()}
     if(pend){cur=pend;st=7;return bot('복채 놓기를 멈췄구나. 마음이 정해지면 다시 하렴.',['복채 내기'])}return}
   cur=pend;try{sessionStorage.removeItem(PK)}catch(x){}setv(cur);return showResult()}
-$('paybtn').onclick=payNow;$('paycancel').onclick=()=>{$('paybox').hidden=true};
+$('paybtn').onclick=payNow;$('restart').onclick=()=>answer('처음부터');$('restart2').onclick=()=>{history.pushState(null,'',location.pathname);chatView();scrollTo(0,0);answer('처음부터')};$('paycancel').onclick=()=>{$('paybox').hidden=true};
 const KEYH='zwds-history';
 const hist=()=>{if(ME)return CLOUD;try{return JSON.parse(localStorage.getItem(KEYH)||'[]')}catch(x){return[]}};
-const hlabel=v=>v.date.replace(/-/g,'.')+' '+(v.cal==='lunar'?'음력':'양력')+' '+v.time.replace(/:(\d)$/,':0$1')+' '+(v.sex==='女'?'여자':'남자')+(v.city&&v.city!=='서울'?' '+v.city:'');
+const hlabel=v=>v.date.replace(/-/g,'.')+' '+(v.cal==='lunar'?'음력':'양력')+' '+(v.notime||!v.time?'시각 모름':v.time.replace(/:(\d)$/,':0$1'))+' '+(v.sex==='女'?'여자':'남자')+(v.city&&v.city!=='서울'?' '+v.city:'');
 function addHist(v){try{const h=hist().filter(x=>hlabel(x)!==hlabel(v));h.unshift({...v,at:Date.now()});localStorage.setItem(KEYH,JSON.stringify(h.slice(0,20)))}catch(x){}}
 function setv(v){$('kst').checked=v.kst!==false}
 function run(v,sample){
   $('err').textContent='';
+  if(v.notime){try{NT=buildNT(v);A=null;renderNT();paginateNT();$('sample').hidden=true;return true}catch(e){console.error(e);return false}}
+  NT=null;
   try{A=build(v).a;render();$('sample').hidden=!sample;paginate();return true}catch(e){console.error(e);return false}
 }
 
@@ -738,12 +791,12 @@ const say=(t,who)=>{const d=document.createElement('div');d.className=who||'bot'
 const bot=(t,opts,ms)=>new Promise(r=>{chips.innerHTML='';const w=say('…');w.classList.add('typing');setTimeout(()=>{w.classList.remove('typing');w.textContent=t;log.scrollTop=log.scrollHeight;setChips(opts||[]);r()},ms??600)});
 function setChips(o){chips.innerHTML='';o.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>answer(x);chips.appendChild(b)})}
 function pDate(t){t=t.replace(/\s/g,'');let m=t.match(/^(\d{4})(\d{2})(\d{2})$/)||t.match(/(\d{2,4})\D+(\d{1,2})\D+(\d{1,2})/);if(!m)return null;let y=+m[1];const yy=new Date().getFullYear()%100;if(y<100)y+=y<=yy?2000:1900;const mo=+m[2],d=+m[3];if(y<1900||y>2100||mo<1||mo>12||d<1||d>31)return null;return y+'-'+mo+'-'+d}
-function pTime(t){t=t.replace(/\s/g,'');if(/모르|몰라/.test(t))return 'x';let m=t.match(/(\d{1,2})(?::|시)(\d{1,2})?/)||t.match(/^(\d{1,2})(\d{2})$/)||t.match(/^(\d{1,2})$/);if(!m)return null;let h=+m[1],mi=+(m[2]||0);
+function pTime(t){t=t.replace(/\s/g,'');if(/모르|모름|몰라/.test(t))return 'x';let m=t.match(/(\d{1,2})(?::|시)(\d{1,2})?/)||t.match(/^(\d{1,2})(\d{2})$/)||t.match(/^(\d{1,2})$/);if(!m)return null;let h=+m[1],mi=+(m[2]||0);
  if(/오후|저녁|밤/.test(t)&&h<12)h+=12;if(/(오전|새벽|아침)/.test(t)&&h===12)h=0;if(/밤/.test(t)&&h===24)h=0;if(h>23||mi>59)return null;return h+':'+mi}
 const EX='2000.01.01 양력 12:34 여자 서울';
 async function start(again){log.innerHTML='';st=0;cur={};chatView.said=0;if(location.hash==='#read')history.replaceState(null,'',location.pathname);document.body.classList.remove('reading');$('out').hidden=true;
   await bot(again?'또 왔구나. 오늘은 누구의 별자리를 비춰 볼까?':'정화수 한 그릇 떠 놓고 왔느냐. 북두의 일곱 별이 너를 굽어보고 있단다.',[],300);
-  await bot('네가 세상에 온 날을 한 번에 일러 주렴.\n생년월일, 양력인지 음력인지, 태어난 시각, 아들인지 딸인지.\n예: '+EX+'\n(음력 윤달이면 "윤달", 태어난 도시도 적어 주면 그곳 해에 맞춰 더 정확히 본단다)'+(hist().length?'\n\n전에 비춰 본 별자리는 아래에서 다시 펼쳐 볼 수 있단다.':''),hist().slice(0,6).map(hlabel))}
+  await bot('네가 세상에 온 날을 한 번에 일러 주렴.\n생년월일, 양력인지 음력인지, 태어난 시각, 아들인지 딸인지.\n예: '+EX+'\n(시각은 그때 시계에 적힌 그대로 일러 주렴. 서머타임은 내가 알아서 빼 주마)\n(음력 윤달이면 "윤달", 태어난 도시도 적어 주면 그곳 해에 맞춰 더 정확히 본단다)\n시각을 모르면 아래 「시각 모름으로 보기」를 누르렴.'+(hist().length?'\n\n전에 비춰 본 별자리는 아래에서 다시 펼쳐 볼 수 있단다.':''),['시각 모름으로 보기',...hist().slice(0,6).map(hlabel)])}
 function parseAll(t){const o={};let r=' '+t+' ';
   {const ms=[...r.matchAll(CITYRE)];const cm=findCity(r);if(cm){o.city=cm[1];ms.forEach(m=>{r=r.replace(m[0],' ')})}}
   const dm=r.match(/(\d{4})[.\-\/년\s]+(\d{1,2})[.\-\/월\s]+(\d{1,2})일?/)||r.match(/(?:^|\s)(\d{2})[.\-\/년]\s*(\d{1,2})[.\-\/월]\s*(\d{1,2})일?/)||r.match(/(?:^|\s)(\d{8})(?=\s)/);
@@ -753,13 +806,13 @@ function parseAll(t){const o={};let r=' '+t+' ';
   const tr=r.replace(/양력|음력|윤달|여자|여성|남자|남성/g,' ');
   const tm=tr.match(/(오전|오후|새벽|아침|낮|저녁|밤)?\s*(\d{1,2})\s*(?::|시)\s*(\d{1,2})?\s*분?/);
   if(tm){const x=pTime((tm[1]||'')+tm[2]+':'+(tm[3]||'0'));if(x&&x!=='x')o.time=x}
-  else if(/모르|몰라/.test(tr))o.time='x';
+  else if(/모르|모름|몰라/.test(tr))o.time='x';
   return o}
 async function answer(t){t=String(t).trim();if(!t)return;say(t,'me');$('ci').value='';
   if(/처음부터|다시 시작/.test(t)){$('paybox').hidden=true;return start(true)}
   if(st===6&&/로그인|카카오/.test(t)){kakaoLogin();return}
   if(st===7&&/복채|결제|낼게|내기|낼래/.test(t)){return showResult()}
-  {const hv=hist().find(x=>hlabel(x)===t);if(hv){cur={cal:hv.cal,date:hv.date,time:hv.time,sex:hv.sex,leap:!!hv.leap,city:hv.city||''};return proceed()}}
+  {const hv=hist().find(x=>hlabel(x)===t);if(hv){cur={cal:hv.cal,date:hv.date,time:hv.time,sex:hv.sex,leap:!!hv.leap,city:hv.city||'',notime:!!hv.notime};return proceed()}}
   if(st===5&&/봐|볼래|볼게|명반|보러|보여|응|네|ㅇㅇ|좋아/.test(t)){reveal();return}
   if(st===3){{const cm=findCity(t);if(cm&&!/\d/.test(t)&&!/^(맞|아니|응|네|예|ㅇ|ㄴ)/.test(t)){cur.city=cm[1];return confirmQ()}}
     if(!/\d/.test(t)&&!/^(맞|아니|아뇨|응|네|예|ㅇ|ㄴ|그래|틀려|처음)/.test(t)&&t.length<=12)return bot('「'+t+'」, 그곳은 내가 처음 듣는 곳이구나. 가까운 시나 군 이름으로 일러 주렴.\n예: 완도, 순천, 춘천',['맞아요','아니에요']);
@@ -767,15 +820,20 @@ async function answer(t){t=String(t).trim();if(!t)return;say(t,'me');$('ci').val
     if(/^(아니에요|아니|아뇨|ㄴㄴ|틀려)/.test(t)){cur={};st=0;return bot('그럼 다시 한 번 일러 주렴.\n예: '+EX)}
     cur={};st=0}
   if(st===5){cur={};st=0}
-  Object.assign(cur,parseAll(t));
-  if(cur.time==='x'){delete cur.time;return bot('태어난 시각을 모르면 명궁 자리를 비출 수가 없단다. 부모님께 여쭈어 대략이라도 일러 주렴.\n예: 12:34')}
-  const miss=[];if(!cur.date)miss.push('생년월일 (예: 2000.01.01)');if(!cur.cal)miss.push('양력인지 음력인지');if(!cur.time)miss.push('태어난 시각 (예: 12:34)');if(!cur.sex)miss.push('성별 (남자/여자)');
-  if(miss.length===4){cur={};return bot('별빛에 글자가 흐려 잘 읽히지 않는구나. 이렇게 적어 주겠니?\n예: '+EX)}
-  if(miss.length)return bot('옳지, 조금만 더 일러 주렴.\n빠진 것: '+miss.join(', '),!cur.cal?['양력','음력']:!cur.sex?['남자','여자']:[]);
+  if(t==='시각 모름으로 보기'){cur.notime=true;delete cur.time}else{const o=parseAll(t);if(o.time==='x'){delete o.time;cur.notime=true;delete cur.time}else if(o.time)delete cur.notime;Object.assign(cur,o)}
+  const miss=[];if(!cur.date)miss.push('생년월일 (예: 2000.01.01)');if(!cur.cal)miss.push('양력인지 음력인지');if(!cur.time&&!cur.notime)miss.push('태어난 시각 (예: 12:34)');if(!cur.sex)miss.push('성별 (남자/여자)');
+  if(cur.notime&&miss.length===3)return bot('그래, 시각 없이 보자꾸나. 태어난 시각을 모르면 명궁과 시주 관련 풀이는 참고용으로만 봐 주렴.\n생년월일, 양력인지 음력인지, 아들인지 딸인지만 일러 주렴.\n예: 2000.01.01 양력 여자',['양력','음력']);
+  if(miss.length===4){cur={};return bot('별빛에 글자가 흐려 잘 읽히지 않는구나. 이렇게 적어 주겠니?\n예: '+EX,['시각 모름으로 보기'])}
+  if(miss.length)return bot('옳지, 조금만 더 일러 주렴.\n빠진 것: '+miss.join(', ')+(miss.length===1&&!cur.time&&!cur.notime?'\n시각을 모르면 「시각 모름으로 보기」를 누르렴.':''),!cur.cal?['양력','음력']:!cur.sex?['남자','여자']:!cur.time&&!cur.notime?['시각 모름으로 보기']:[]);
   return confirmQ()}
-function confirmQ(){st=3;const c=cur.city||'서울';const so=$('kst').checked?solarOf({...cur,city:c}):null;
-  const sx=so?'\n태어난 곳: '+c+(cur.city?'':' (따로 안 일러 줘서 서울로 셈했단다. 다른 곳이면 "부산"처럼 적어 주렴)')+'\n그곳 하늘의 해 기준으로는 '+(so.dd?(so.t.getUTCMonth()+1)+'월 '+so.t.getUTCDate()+'일 ':'')+so.t.getUTCHours()+'시 '+so.t.getUTCMinutes()+'분이란다.'+(so.off>540?'\n(그해 그날은 서머타임이라 시계가 한 시간 앞서 있었단다)':so.off<540?'\n(그때 우리나라 시계는 지금보다 30분 늦게 맞춰져 있었단다)':''):'';
-  return bot((cur.cal==='lunar'?(cur.leap?'음력(윤달) ':'음력 '):'양력 ')+cur.date.replace(/^(\d+)-(\d+)-(\d+)$/,'$1년 $2월 $3일')+' '+cur.time.replace(/^(\d+):(\d+)$/,(m,h,mi)=>h+'시 '+mi+'분')+'에 태어난 '+(cur.sex==='女'?'딸':'아들')+'이로구나.'+sx+'\n이게 맞느냐?',['맞아요','아니에요'])}async function proceed(){cur.kst=$('kst').checked;
+function confirmQ(){st=3;const c=cur.city||'서울';const kst=$('kst').checked;
+  const who=(cur.cal==='lunar'?(cur.leap?'음력(윤달) ':'음력 '):'양력 ')+cur.date.replace(/^(\d+)-(\d+)-(\d+)$/,'$1년 $2월 $3일');
+  if(cur.notime)return bot(who+'에 태어난 '+(cur.sex==='女'?'딸':'아들')+'이로구나.\n태어난 시각은 모르니, 시각 없이도 정해지는 것만 비춰 보마.\n이게 맞느냐?',['맞아요','아니에요']);
+  const so=solarOf({...cur,city:c,kst});const hm=t=>(so.dd?(t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일 ':'')+t.getUTCHours()+'시 '+t.getUTCMinutes()+'분';
+  const dstTxt='그해 그날은 서머타임이라 시계가 한 시간 앞서 있었단다. 그 한 시간은 내가 빼서 셈하마';
+  const sx=!so?'':kst?'\n태어난 곳: '+c+(cur.city?'':' (따로 안 일러 줘서 서울로 셈했단다. 다른 곳이면 "부산"처럼 적어 주렴)')+'\n그곳 하늘의 해 기준으로는 '+hm(so.t)+'이란다.'+(so.dst?'\n('+dstTxt+')':so.off<540?'\n(그때 우리나라 시계는 지금보다 30분 늦게 맞춰져 있었단다)':'')
+    :(so.dst?'\n('+dstTxt+'. 그래서 '+hm(so.t)+'으로 본단다)':'');
+  return bot(who+' '+cur.time.replace(/^(\d+):(\d+)$/,(m,h,mi)=>h+'시 '+mi+'분')+'에 태어난 '+(cur.sex==='女'?'딸':'아들')+'이로구나.'+sx+'\n이게 맞느냐?',['맞아요','아니에요'])}async function proceed(){cur.kst=$('kst').checked;if(cur.notime)cur.time='';
   return showResult()}  // 복채(결제) 단계는 잠시 꺼 둠: askPay()로 되돌리면 다시 켜짐
 async function askPay(){st=7;await loadPrice();await bot('좋다. 복채 '+PRICE.toLocaleString()+'원을 놓으면 네 별자리를 펼쳐 보이마.',['복채 내기']);openPay()}
 async function showResult(){
@@ -783,9 +841,14 @@ async function showResult(){
   if(!run(cur,false)){cur={};st=0;return bot('이 날로는 별자리가 맞춰지지 않는구나. 다시 한 번 일러 주렴.\n예: '+EX)}
   try{localStorage.setItem(KEY,JSON.stringify(cur))}catch(x){}
   addHist(cur);if(ME&&!paid(cur))saveCloud(cur);
+  if(NT){const sh=byHour(a=>sihuaOf(a).join('|'));
+    await bot('시각을 모르니 명궁 자리는 비출 수가 없구나. 태어난 시각을 모르면 명궁과 시주 관련 풀이는 참고용으로만 봐 주렴.',[],900);
+    if(sh.length===1)await bot('그래도 태어난 해로 정해지는 생년사화는 볼 수 있단다. '+sh[0].v.split('|').map((n,k)=>n+' 화'+'록권과기'[k]).join(', ')+'이란다.',[],900);
+    else await bot('이날은 밤 11시를 넘으면 음력으로 해가 바뀌어 생년사화도 달라진단다. 둘 다 책에 적어 두었지.',[],900);
+    st=5;return bot('시각 없이 볼 수 있는 것과, 시진마다 명궁이 어떻게 바뀌는지를 책에 적어 두었단다. 시각이 있어야 하는 풀이는 빼 두었지.\n한번 볼래?',['봐볼래','처음부터'])}
   const mi=A.palaces.findIndex(p=>p.name==='명궁'),m=A.palaces[mi],ms=(m.majorStars.length?m.majorStars:A.palaces[(mi+6)%12].majorStars).map(x=>x.name);
   const k=STAR[ms[0]];const fw=sysOf();const gj=geju();
-  await bot('네 명궁에는 '+(m.majorStars.length?jo(ms.join('·'),'이','가')+' 자리를 지키고 있구나.':'주성이 없어, 맞은편의 '+jo(ms.join('·'),'을','를')+' 비추어 쓰는 명이란다. 곁의 사람과 환경에서 힘을 얻는 아이지.')+(k?'\n'+jo(ms[0],'은','는')+' '+k[0]+'. '+k[1]:''),[],900);
+  await bot('네 명궁(인생의 기본 자리)에는 '+(m.majorStars.length?jo(ms.join('·'),'이','가')+' 자리를 지키고 있구나.':'주성이 없어, 맞은편의 '+jo(ms.join('·'),'을','를')+' 비추어 쓰는 명이란다. 곁의 사람과 환경에서 힘을 얻는 아이지.')+(k?'\n'+jo(ms[0],'은','는')+' '+k[0]+'. '+k[1]:''),[],900);
   {const sp=special().find(x=>!/^신궁/.test(x[0]));if(sp)await bot('네 명반에서 가장 눈에 띄는 건 「'+sp[0]+'」이란다. '+sp[1],[],900)}
   if(gj.length)await bot('네 격은 「'+gj[0][0]+'」이란다. '+gj[0][1],[],900);
   if(fw)await bot('너는 「'+fw[3]+'」'+jo(fw[3],'을','를').slice(fw[3].length)+' 닮은 아이란다. 꽃말은 "'+fw[4]+'". '+fw[5],[],900);
@@ -793,7 +856,7 @@ async function showResult(){
 function reveal(){if(location.hash!=='#read')location.hash='read';else readView()}
 function readView(){if(!CH.length){history.replaceState(null,'',location.pathname);return}
   document.body.classList.remove('mine');$('mypage').hidden=true;document.body.classList.add('reading');$('out').hidden=false;
-  $('rtitle').textContent=A?(A.solarDate.replace(/-/g,'.')+' · '+A.time+' 의 명반'):'';
+  $('rtitle').textContent=A?(A.solarDate.replace(/-/g,'.')+' · '+A.time+' 의 명반'):NT?(NT.ds.replace(/-/g,'.')+' · 시각 모름'):'';$('ntbar').hidden=!NT;
   layout();show(0,true);scrollTo(0,0)}
 function chatView(){document.body.classList.remove('reading');$('out').hidden=true;
   if(st===5&&!chatView.said){chatView.said=1;bot('다시 보고 싶으면 언제든 "봐볼래"라고 하렴.',['봐볼래'])}}
@@ -861,7 +924,7 @@ const FMORE={'성격':['명궁은 나를 비추는 거울이에요. 다만 명�
 '자식운':['자녀궁은 자녀와의 인연뿐 아니라 후배, 제자, 그리고 내가 만들어 내는 작품과 프로젝트도 보여 줘요.','자녀가 없더라도 이 궁의 기운은 아랫사람을 대하는 방식과 무언가를 길러 내는 힘으로 나타나요.'],
 '건강운':['질액궁은 몸의 약한 곳과 병을 대하는 태도를 보여 줘요. 명궁과 신궁이 튼튼하면 회복력이 좋다고 봐요.','건강운은 생활 습관으로 가장 많이 바뀌는 운이에요. 잘 자고 잘 먹고 꾸준히 움직이는 것만으로도 별의 약점을 많이 덮을 수 있어요.']};
 const PTIP={'명궁':'이 궁을 잘 쓰려면 나 자신을 믿고, 내 기질이 빛나는 자리를 찾아가면 돼요.','형제':'이 궁을 잘 쓰려면 가까운 사람과 돈과 정의 선을 분명히 하는 게 좋아요.','부처':'이 궁을 잘 쓰려면 상대에게 바라는 만큼 나도 표현하는 연습이 필요해요.','자녀':'이 궁을 잘 쓰려면 아랫사람과 작품에 시간과 정성을 들이면 돼요.','재백':'이 궁을 잘 쓰려면 버는 길과 모으는 길을 따로 만들어 두세요.','질액':'이 궁을 잘 쓰려면 약한 곳을 미리 알고 꾸준히 관리하면 돼요.','천이':'이 궁을 잘 쓰려면 낯선 곳과 새로운 사람을 두려워하지 않는 게 좋아요.','노복':'이 궁을 잘 쓰려면 넓게 사귀되 믿을 사람은 천천히 고르세요.','관록':'이 궁을 잘 쓰려면 한 분야를 깊이 파서 나만의 전문성을 만드세요.','전택':'이 궁을 잘 쓰려면 사는 곳을 편안하고 단정하게 가꾸세요.','복덕':'이 궁을 잘 쓰려면 마음을 쉬게 하는 나만의 취미를 가지세요.','부모':'이 궁을 잘 쓰려면 윗사람과의 관계와 문서를 꼼꼼히 챙기세요.'};
-const SUMMORE={'명궁':['명궁은 열두 궁 가운데 가장 먼저 보는 자리예요. 타고난 성격과 기질, 삶을 대하는 태도가 여기에 담겨 있어요.'],'신궁':['신궁은 명궁과 함께 나를 이루는 또 하나의 자리예요. 명궁이 타고난 나라면, 신궁은 살아가며 만들어 가는 나에 가까워요.'],'격국':['격국은 별들이 특정한 모양으로 모였을 때 붙이는 이름이에요. 격이 있다고 반드시 좋거나 나쁜 것은 아니고, 삶의 큰 방향을 알려 주는 표지판에 가까워요.'],'지금의 운':['대한은 10년 단위의 큰 흐름이고, 유년은 한 해의 작은 흐름이에요. 큰 흐름 위에 작은 물결이 얹혀 있다고 생각하면 돼요.'],'나의 성계 꽃':['꽃은 별의 성격을 쉽게 떠올리도록 붙인 비유예요. 꽃말처럼 살아가라는 뜻이라기보다, 내 안의 결을 한 송이로 그려 본 것이에요.']};
+const SUMMORE={'먼저 알아 두면 좋은 말':[],'명궁':['명궁은 열두 궁 가운데 가장 먼저 보는 자리예요. 타고난 성격과 기질, 삶을 대하는 태도가 여기에 담겨 있어요.'],'신궁':['신궁은 명궁과 함께 나를 이루는 또 하나의 자리예요. 명궁이 타고난 나라면, 신궁은 살아가며 만들어 가는 나에 가까워요.'],'격국':['격국은 별들이 특정한 모양으로 모였을 때 붙이는 이름이에요. 격이 있다고 반드시 좋거나 나쁜 것은 아니고, 삶의 큰 방향을 알려 주는 표지판에 가까워요.'],'지금의 운':['대한은 10년 단위의 큰 흐름이고, 유년은 한 해의 작은 흐름이에요. 큰 흐름 위에 작은 물결이 얹혀 있다고 생각하면 돼요.'],'나의 성계 꽃':['꽃은 별의 성격을 쉽게 떠올리도록 붙인 비유예요. 꽃말처럼 살아가라는 뜻이라기보다, 내 안의 결을 한 송이로 그려 본 것이에요.']};
 const SPMORE='이런 특징은 명반 전체에서 보면 작은 무늬 하나예요. 다른 궁의 별들과 함께 어우러져야 그 뜻이 온전히 살아나요.';
 
 function moreFor(u,k){const out=[];const t=u.map(x=>x.textContent||'').join(' ');
@@ -876,7 +939,7 @@ function units(el){const out=[];[...el.children].forEach(c=>{
   else out.push([c])});return out}
 function intros(){const mi=A.palaces.findIndex(p=>p.name==='명궁');const m=A.palaces[mi];const ms=(m.majorStars.length?m.majorStars:A.palaces[(mi+6)%12].majorStars).map(x=>x.name).join('·');
   const sd=A.solarDate.split('-');const fw=sysOf();
-  return ['양력 '+sd[0]+'년 '+sd[1]+'월 '+sd[2]+'일, '+A.time+'에 한 사람이 태어났어요. 그 순간 하늘의 별들은 열두 개의 방에 나뉘어 저마다 자리를 잡았지요. 그 별자리를 옮겨 그린 지도가 바로 아래의 명반이에요. 가운데에는 이 사람의 오행국('+A.fiveElementsClass+')과 타고난 사화가 적혀 있고, 둘레의 열두 칸이 열두 궁이에요. 칸을 누르면 그 궁과 함께 읽는 삼방과 맞은편 궁이 빛나요.',
+  return ['양력 '+sd[0]+'년 '+sd[1]+'월 '+sd[2]+'일, '+A.time+'에 한 사람이 태어났어요. 그 순간 하늘의 별들은 열두 개의 방에 나뉘어 저마다 자리를 잡았지요. 그 별자리를 옮겨 그린 지도가 바로 아래의 명반이에요. 가운데에는 이 사람의 오행국('+A.fiveElementsClass+')과 생년사화가 적혀 있고, 둘레의 열두 칸이 열두 궁이에요. 칸을 누르면 그 궁의 삼방사정이 빛나요.',
   '이 사람의 이야기는 명궁에서 시작돼요. 명궁에는 '+(m.majorStars.length?jo(ms,'이','가')+' 자리 잡고 있어요.':'주성이 없어 맞은편의 '+jo(ms,'을','를')+' 빌려 와요.')+' 먼저 큰 줄기부터 살펴보고, 이 명반에서만 보이는 특별한 무늬도 함께 찾아볼게요.',
   '삶은 열 해마다 다른 방을 지나가요. 어떤 방에서는 별이 환하게 빛나고, 어떤 방에서는 구름이 끼지요. 그 흐름을 한 줄로 이어 그리면 이런 모양이 돼요.',
   '이제 어린 시절부터 노년까지, 한 시기씩 천천히 걸어가 볼게요. 열 해마다 머무는 방과 그때 찾아오는 별들의 이야기예요.',
@@ -891,8 +954,11 @@ function paginate(){
   const IN=intros();const sub=t=>{const h=mk('h3',null);h.textContent=t;return h};
   if(!window._fx)window._fx={fn:sec('60성계 꽃 도감').querySelector('p.note'),refs:[...sec('읽을 때 참고할 점').querySelectorAll('p')]};const flowNote=_fx.fn,refs=_fx.refs;
   const sp=g('special');if(sp.length)sp[0].unshift(sub('이 명반만의 특징'));
+  $('grid').hidden=false;$('nt').hidden=true;
   CH=[[[$('sample'),$('grid'),lg]],[...g('sum'),...sp],[[$('life')]],g('ages'),g('fields'),g('cards'),[[flowNote,fl,$('flow')]],refs.map(x=>[x])].map((b,k)=>({t:CHT[k],intro:IN[k],b:b.map(u=>u.filter(Boolean)).filter(u=>u.length),scroll:k===6,free:k===0||k===2}));
-  layout();if(document.fonts&&!window._fr){window._fr=1;document.fonts.ready.then(()=>CH.length&&layout())}}
+  finishCH();layout();if(document.fonts&&!window._fr){window._fr=1;document.fonts.ready.then(()=>CH.length&&layout())}}
+function finishCH(){CH.forEach(ch=>{ch.introEl=mk('p','intro');ch.introEl.textContent=ch.intro});
+  glossify(CH.flatMap(ch=>[ch.introEl,...ch.b.flat()]))}
 function pageH(){return Math.round(Math.max(480,Math.min(innerHeight*.8,780)))}
 function newPage(ch,k,first){const p=mk('div','bp'+(ch.scroll?' scroll':''));if(ch.free)p.style.minHeight=pageH()+'px';else p.style.height=pageH()+'px';p.dataset.ch=k;
   p.appendChild(mk('div','run',first?'':'제'+(k+1)+'장 · '+ch.t));const pb=mk('div','pb');p.appendChild(pb);p.appendChild(mk('div','pn','— '+(BP.length+1)+' —'));$('stage').appendChild(p);p.classList.add('on');BP.push(p);return pb}
@@ -901,7 +967,7 @@ function layout(){const sw=$('stage').clientWidth;layout1();if($('stage').client
 let USED=new Set();
 function layout1(){USED=new Set();
   const cur=BP[pgI]?+BP[pgI].dataset.ch:0;$('stage').innerHTML='';BP=[];
-  CH.forEach((ch,k)=>{let pb=newPage(ch,k,true);pb.appendChild(mk('div','chap','제'+(k+1)+'장'));const h=mk('h2','ct');h.textContent=ch.t;pb.appendChild(h);const it=mk('p','intro');it.textContent=ch.intro;pb.appendChild(it);
+  CH.forEach((ch,k)=>{let pb=newPage(ch,k,true);pb.appendChild(mk('div','chap','제'+(k+1)+'장'));const h=mk('h2','ct');h.textContent=ch.t;pb.appendChild(h);pb.appendChild(ch.introEl);
     const over=()=>{const l=pb.lastElementChild;if(!l)return false;const r=pb.getBoundingClientRect(),q=l.getBoundingClientRect();return q.bottom-r.top>pb.clientHeight-8||pb.scrollHeight>pb.clientHeight+1};
     const fill=()=>{if(ch.scroll||ch.free)return;[...pb.querySelectorAll('.unit')].forEach(w=>{if(!w._more)return;while(w._more.length){const t=w._more[0];if(USED.has(t)){w._more.shift();continue}const p=mk('p','more');p.textContent=t;w.appendChild(p);if(over()){p.remove();break}USED.add(t);w._more.shift()}})};
     const turn=()=>{fill();BP[BP.length-1].classList.remove('on');pb=newPage(ch,k,false)};
