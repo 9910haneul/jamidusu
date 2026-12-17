@@ -685,7 +685,7 @@ function drawMy(){const el=$('mylist');if(!el)return;
   el.querySelectorAll('.see').forEach(b=>b.onclick=()=>{const o=ROWS[+b.dataset.i];cur={cal:o.v.cal,date:o.v.date,time:o.v.time,sex:o.v.sex,leap:!!o.v.leap,kst:o.v.kst!==false,city:o.v.city||''};if(run(cur,false)){st=5;location.hash='read'}});
   el.querySelectorAll('.del').forEach(b=>b.onclick=async()=>{const o=ROWS[+b.dataset.i];if(!confirm('「'+hlabel(o.v)+'」 기록을 지울까요?'))return;const {error}=await SB.from('readings').delete().in('id',o.ids);if(error){alert('지우지 못했어요. 잠시 뒤 다시 해 주세요.');console.error(error);return}await loadCloud();drawAcct();drawMy()})}
 function myView(){document.body.classList.remove('reading');document.body.classList.add('mine');$('out').hidden=true;$('mypage').hidden=false;drawMy();scrollTo(0,0)}
-async function saveCloud(v){if(!SB||!ME)return;const input={cal:v.cal,date:v.date,time:v.time,sex:v.sex,leap:!!v.leap,kst:!!v.kst};
+async function saveCloud(v){if(!SB||!ME)return;const input=inpOf(v);
   const {error}=await SB.from('readings').insert({label:hlabel(input),input});if(error)console.error(error);await loadCloud();drawAcct()}
 async function initAuth(){if(!SB){drawAcct();return}
   const {data}=await SB.auth.getSession();ME=data.session?data.session.user:null;await loadCloud();drawAcct();resume();
@@ -721,7 +721,7 @@ async function resume(){const q=new URLSearchParams(location.search),pay=q.get('
         return bot('복채가 제대로 놓이지 않았구나.'+(m?' ('+m+')':'')+(pend?'\n다시 해 볼까?':''),pend?['복채 내기']:[])}
       try{sessionStorage.removeItem(PK)}catch(x){}await loadCloud();drawAcct();cur=inpOf(data.input);setv(cur);return showResult()}
     if(pend){cur=pend;st=7;return bot('복채 놓기를 멈췄구나. 마음이 정해지면 다시 하렴.',['복채 내기'])}return}
-  cur=pend;try{sessionStorage.removeItem(PK)}catch(x){}setv(cur);return askPay()}
+  cur=pend;try{sessionStorage.removeItem(PK)}catch(x){}setv(cur);return showResult()}
 $('paybtn').onclick=payNow;$('paycancel').onclick=()=>{$('paybox').hidden=true};
 const KEYH='zwds-history';
 const hist=()=>{if(ME)return CLOUD;try{return JSON.parse(localStorage.getItem(KEYH)||'[]')}catch(x){return[]}};
@@ -758,7 +758,7 @@ function parseAll(t){const o={};let r=' '+t+' ';
 async function answer(t){t=String(t).trim();if(!t)return;say(t,'me');$('ci').value='';
   if(/처음부터|다시 시작/.test(t)){$('paybox').hidden=true;return start(true)}
   if(st===6&&/로그인|카카오/.test(t)){kakaoLogin();return}
-  if(st===7&&/복채|결제|낼게|내기|낼래/.test(t)){openPay();return}
+  if(st===7&&/복채|결제|낼게|내기|낼래/.test(t)){return showResult()}
   {const hv=hist().find(x=>hlabel(x)===t);if(hv){cur={cal:hv.cal,date:hv.date,time:hv.time,sex:hv.sex,leap:!!hv.leap,city:hv.city||''};return proceed()}}
   if(st===5&&/봐|볼래|볼게|명반|보러|보여|응|네|ㅇㅇ|좋아/.test(t)){reveal();return}
   if(st===3){{const cm=findCity(t);if(cm&&!/\d/.test(t)&&!/^(맞|아니|응|네|예|ㅇ|ㄴ)/.test(t)){cur.city=cm[1];return confirmQ()}}
@@ -776,16 +776,13 @@ async function answer(t){t=String(t).trim();if(!t)return;say(t,'me');$('ci').val
 function confirmQ(){st=3;const c=cur.city||'서울';const so=$('kst').checked?solarOf({...cur,city:c}):null;
   const sx=so?'\n태어난 곳: '+c+(cur.city?'':' (따로 안 일러 줘서 서울로 셈했단다. 다른 곳이면 "부산"처럼 적어 주렴)')+'\n그곳 하늘의 해 기준으로는 '+(so.dd?(so.t.getUTCMonth()+1)+'월 '+so.t.getUTCDate()+'일 ':'')+so.t.getUTCHours()+'시 '+so.t.getUTCMinutes()+'분이란다.'+(so.off>540?'\n(그해 그날은 서머타임이라 시계가 한 시간 앞서 있었단다)':so.off<540?'\n(그때 우리나라 시계는 지금보다 30분 늦게 맞춰져 있었단다)':''):'';
   return bot((cur.cal==='lunar'?(cur.leap?'음력(윤달) ':'음력 '):'양력 ')+cur.date.replace(/^(\d+)-(\d+)-(\d+)$/,'$1년 $2월 $3일')+' '+cur.time.replace(/^(\d+):(\d+)$/,(m,h,mi)=>h+'시 '+mi+'분')+'에 태어난 '+(cur.sex==='女'?'딸':'아들')+'이로구나.'+sx+'\n이게 맞느냐?',['맞아요','아니에요'])}async function proceed(){cur.kst=$('kst').checked;
-  if(ME&&paid(cur))return showResult();
-  if(!SB)return bot('오늘은 복채 상을 차릴 수가 없구나. 잠시 뒤 다시 오렴.');
-  if(!ME){savePend();st=6;return bot('별자리를 비추려면 먼저 네가 누구인지 알아야 한단다.\n카카오로 로그인하고 오렴. 일러 준 생년월일은 기억해 두마.',['카카오로 로그인'])}
-  return askPay()}
+  return showResult()}  // 복채(결제) 단계는 잠시 꺼 둠: askPay()로 되돌리면 다시 켜짐
 async function askPay(){st=7;await loadPrice();await bot('좋다. 복채 '+PRICE.toLocaleString()+'원을 놓으면 네 별자리를 펼쳐 보이마.',['복채 내기']);openPay()}
 async function showResult(){
   $('paybox').hidden=true;st=4;await bot('네가 태어나던 밤, 일곱 별이 어디를 비추고 있었는지 보자꾸나…',[],900);
   if(!run(cur,false)){cur={};st=0;return bot('이 날로는 별자리가 맞춰지지 않는구나. 다시 한 번 일러 주렴.\n예: '+EX)}
   try{localStorage.setItem(KEY,JSON.stringify(cur))}catch(x){}
-  addHist(cur);
+  addHist(cur);if(ME&&!paid(cur))saveCloud(cur);
   const mi=A.palaces.findIndex(p=>p.name==='명궁'),m=A.palaces[mi],ms=(m.majorStars.length?m.majorStars:A.palaces[(mi+6)%12].majorStars).map(x=>x.name);
   const k=STAR[ms[0]];const fw=sysOf();const gj=geju();
   await bot('네 명궁에는 '+(m.majorStars.length?jo(ms.join('·'),'이','가')+' 자리를 지키고 있구나.':'주성이 없어, 맞은편의 '+jo(ms.join('·'),'을','를')+' 비추어 쓰는 명이란다. 곁의 사람과 환경에서 힘을 얻는 아이지.')+(k?'\n'+jo(ms[0],'은','는')+' '+k[0]+'. '+k[1]:''),[],900);
