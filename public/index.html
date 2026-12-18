@@ -200,9 +200,321 @@ body.mine header.band{display:none}
 .myact{display:flex;gap:8px}.myact button{border-radius:999px;padding:8px 14px;min-height:38px;font-weight:700;cursor:pointer}
 .myact .see{background:#ff8a65;color:#1a1020;border:0}.myact .del{background:transparent;color:#93a1b8;border:1px solid #3a4b6e}
 #acct2 .kakao{background:#FEE500;color:#191919;border:0;border-radius:12px;padding:8px 16px;min-height:40px;font-weight:700;display:inline-flex;align-items:center;gap:6px}#acct2 .kakao svg{width:18px;height:18px}
+#land{--bg:#080d21; --bg2:#0d1430; --card:#141b3a; --card2:#1a2247;
+    --line:rgba(232,196,118,.22); --line2:rgba(255,255,255,.09);
+    --ink:#f4f1e6; --sub:#b9bed6; --dim:#8b92b4;
+    --gold:#e8c476; --gold2:#c99b45; --violet:#9d8cff; --pink:#ff9db8; --mint:#7fe0c3;
+    --radius:20px;}
+#land *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#land{scroll-behavior:smooth}
+#land{margin:0; color:var(--ink);
+    font-family:"Noto Sans KR",system-ui,sans-serif;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 8%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 82% 5%, #ffe9b0 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 64% 16%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 24%, #cfd6ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 92% 30%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 42%, #ffe9b0 50%, transparent 51%),
+      radial-gradient(1px 1px at 45% 55%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 66%, #cfd6ff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 18% 78%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 72% 88%, #ffe9b0 50%, transparent 51%),
+      radial-gradient(900px 520px at 50% -120px, #26306b 0%, transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 420px);
+    background-attachment:fixed;
+    padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+#land .wrap{max-width:560px;margin:0 auto;padding:0 18px}
+@media(min-width:900px){#land .wrap{max-width:600px}
+}
+#land button{font-family:inherit;cursor:pointer;border:0;min-height:44px}
+#land input,#land select{font-family:inherit;min-height:48px}
+#land h1,#land h2,#land .serif{font-family:"Noto Serif KR",serif}
+#land .top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px}
+#land .brand{display:flex;align-items:center;gap:9px;font-family:"Noto Serif KR",serif;font-weight:900;font-size:21px;letter-spacing:.14em}
+#land .brand .star{color:var(--gold);font-size:19px}
+#land .brand small{font-family:"Noto Sans KR";font-weight:500;font-size:11px;letter-spacing:.05em;color:var(--dim)}
+#land .proto{font-size:11px;font-weight:700;color:var(--gold);border:1px dashed var(--gold2);border-radius:999px;padding:6px 10px}
+#land .intent{display:flex;gap:8px;align-items:flex-start;margin:34px 2px 12px}
+#land .intent .no{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#241a04;font-weight:900;font-size:13px;display:grid;place-items:center;margin-top:1px}
+#land .intent b{font-size:15px}
+#land .intent p{margin:2px 0 0;font-size:12.5px;line-height:1.55;color:var(--dim)}
+#land .intent p em{color:var(--gold);font-style:normal;font-weight:700}
+#land .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:var(--radius);padding:22px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#land .hero{text-align:center;padding:26px 4px 4px}
+#land .hero .kicker{font-size:12px;letter-spacing:.32em;color:var(--gold);font-weight:700}
+#land .hero h1{margin:14px 0 12px;font-size:clamp(30px,8.4vw,40px);line-height:1.28;font-weight:900}
+#land .hero h1 .hl{color:var(--gold)}
+#land .hero p{margin:0 auto;max-width:400px;color:var(--sub);font-size:14.5px;line-height:1.65}
+#land .proof{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+#land .proof span{font-size:11.5px;color:var(--sub);border:1px solid var(--line2);border-radius:999px;padding:6px 11px;background:rgba(255,255,255,.03)}
+#land .proof b{color:var(--ink)}
+#land .teaser{margin-top:20px;text-align:left;position:relative;overflow:hidden}
+#land .teaser .t-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#land .teaser .t-head b{font-size:14px}
+#land .teaser .t-head span{font-size:11px;color:var(--dim)}
+#land .graph-wrap{position:relative;margin-top:8px}
+#land .graph-wrap svg{display:block;width:100%;height:auto}
+#land .blur-zone{position:absolute;top:0;right:0;bottom:0;width:44%;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);background:linear-gradient(90deg,transparent,rgba(13,20,48,.55) 30%);border-radius:12px;display:grid;place-items:center;overflow:hidden}
+#land .lock-chip{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:6px}
+#land .lock-chip .lk{width:30px;height:30px;border-radius:50%;background:rgba(232,196,118,.16);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+#land .lock-chip b{font-size:12.5px;color:var(--gold)}
+#land .lock-chip span{font-size:10.5px;color:var(--sub);line-height:1.4}
+#land .months{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);padding:2px 2px 0}
+#land .teaser .q{margin:14px 0 0;font-size:13.5px;line-height:1.6;color:var(--sub)}
+#land .teaser .q b{color:var(--ink)}
+#land .form{margin-top:16px;text-align:left}
+#land .form label{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin:0 0 7px}
+#land .row{display:flex;gap:10px}
+#land .row>*{flex:1;min-width:0}
+#land input[type="date"],#land input[type="time"],#land input[type="text"]{width:100%;background:#0b1130;border:1px solid var(--line2);border-radius:13px;color:var(--ink);
+    padding:0 13px;font-size:15px;color-scheme:dark;outline:none}
+#land input:focus{border-color:var(--gold2)}
+#land input:disabled{opacity:.35}
+#land .seg{display:flex;background:#0b1130;border:1px solid var(--line2);border-radius:13px;padding:4px;gap:4px}
+#land .seg button{flex:1;background:transparent;color:var(--dim);border-radius:9px;font-size:14px;font-weight:700;min-height:40px}
+#land .seg button.on{background:var(--gold);color:#241a04}
+#land .unknown{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:13px;color:var(--sub);cursor:pointer;padding:6px 0}
+#land .unknown input{width:20px;height:20px;accent-color:var(--gold)}
+#land .cta{width:100%;margin-top:16px;background:linear-gradient(180deg,#f2d491,var(--gold) 55%,var(--gold2));color:#241a04;
+    font-size:16.5px;font-weight:900;border-radius:15px;padding:16px;box-shadow:0 10px 26px rgba(201,155,69,.32)}
+#land .cta:active{transform:translateY(1px)}
+#land .cta-sub{text-align:center;font-size:11.5px;color:var(--dim);margin:10px 0 0;line-height:1.55}
+#land .sample{width:100%;margin-top:10px;background:transparent;color:var(--gold);font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#land .hidden{display:none!important}
+#land .result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#land .result-head .who{font-size:12px;color:var(--dim)}
+#land .result-head h2{margin:5px 0 0;font-size:23px;line-height:1.35}
+#land .result-head h2 .hl{color:var(--gold)}
+#land .big-score{flex:0 0 auto;text-align:center;background:rgba(232,196,118,.1);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+#land .big-score b{font-family:"Noto Serif KR",serif;font-size:30px;color:var(--gold);line-height:1}
+#land .big-score span{display:block;font-size:10.5px;color:var(--sub);margin-top:4px}
+#land .keywords{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+#land .keywords span{font-size:12.5px;font-weight:700;color:#0e1430;background:linear-gradient(180deg,#d9d2ff,var(--violet));border-radius:999px;padding:6px 12px}
+#land .keywords span:nth-child(2){background:linear-gradient(180deg,#ffd3df,var(--pink))}
+#land .keywords span:nth-child(3){background:linear-gradient(180deg,#b8f2df,var(--mint))}
+#land .oneline{margin:16px 0 0;font-family:"Noto Serif KR",serif;font-size:16.5px;line-height:1.65}
+#land .bars{margin-top:18px;display:grid;gap:13px}
+#land .bar-row{display:grid;grid-template-columns:52px 1fr 38px;align-items:center;gap:10px;font-size:13px}
+#land .bar-row .nm{color:var(--sub);font-weight:700}
+#land .bar-row .val{text-align:right;font-weight:900}
+#land .track{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+#land .fill{height:100%;width:0;border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+#land .fill.money{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+#land .fill.love{background:linear-gradient(90deg,#e56b8c,var(--pink))}
+#land .fill.work{background:linear-gradient(90deg,#6f5df0,var(--violet))}
+#land .free-note{margin:16px 0 0;font-size:12px;color:var(--dim);line-height:1.6;border-top:1px dashed var(--line2);padding-top:13px}
+#land .chips{display:flex;gap:8px;flex-wrap:wrap}
+#land .chip{flex:1 1 calc(50% - 4px);background:var(--card);border:1px solid var(--line2);color:var(--sub);
+    border-radius:15px;padding:14px 10px;font-size:14.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
+#land .chip small{font-size:11px;font-weight:500;color:var(--dim)}
+#land .chip.on{border-color:var(--gold);color:var(--gold);background:rgba(232,196,118,.09)}
+#land .chip.on small{color:var(--gold2)}
+#land .teaser-line{margin-top:14px;background:rgba(157,140,255,.1);border:1px solid rgba(157,140,255,.3);border-radius:15px;padding:15px 16px;font-size:14px;line-height:1.65}
+#land .teaser-line b{color:var(--violet)}
+#land .locked{position:relative;overflow:hidden}
+#land .locked .blurred{filter:blur(6px);user-select:none;pointer-events:none}
+#land .locked.unlocked .blurred{filter:none;user-select:auto;pointer-events:auto}
+#land .locked h3{margin:0 0 10px;font-size:17px;font-family:"Noto Serif KR",serif}
+#land .locked p{margin:0 0 10px;font-size:14px;line-height:1.75;color:var(--sub)}
+#land .locked p b{color:var(--ink)}
+#land .lock-veil{position:absolute;inset:auto 0 0 0;padding:56px 20px 20px;text-align:center;
+    background:linear-gradient(180deg,transparent,rgba(10,15,38,.88) 45%,#0a0f26)}
+#land .locked.unlocked .lock-veil{display:none}
+#land .lock-veil .lk{width:44px;height:44px;margin:0 auto 9px;border-radius:50%;background:rgba(232,196,118,.16);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+#land .lock-veil b{font-size:16px}
+#land .lock-veil p{font-size:12.5px;color:var(--sub);margin:6px auto 0;max-width:320px;line-height:1.6}
+#land .includes{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px;font-size:13.5px;color:var(--sub)}
+#land .includes li{display:flex;gap:9px;align-items:flex-start;line-height:1.5}
+#land .includes .ck{color:var(--mint);font-weight:900;flex:0 0 auto}
+#land .includes b{color:var(--ink)}
+#land .plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#land .plan{position:relative;text-align:left;background:#0b1130;border:1.5px solid var(--line2);border-radius:16px;padding:16px 14px;color:var(--ink)}
+#land .plan.on{border-color:var(--gold);background:rgba(232,196,118,.07)}
+#land .plan .tag{position:absolute;top:-10px;right:10px;background:var(--gold);color:#241a04;font-size:10.5px;font-weight:900;border-radius:99px;padding:3px 8px}
+#land .plan .nm{font-size:13px;font-weight:700;color:var(--sub)}
+#land .plan .pr{font-family:"Noto Serif KR",serif;font-size:21px;font-weight:900;margin-top:5px;white-space:nowrap;min-height:54px;display:flex;flex-direction:column;justify-content:flex-end}
+#land .plan .pr s{display:block;font-size:12.5px;color:var(--dim);font-family:"Noto Sans KR";font-weight:500;margin-bottom:1px}
+#land .plan .per{font-size:11px;color:var(--dim);margin-top:4px;line-height:1.5}
+#land .trust{display:flex;gap:8px;margin-top:14px}
+#land .trust div{flex:1;text-align:center;font-size:11px;color:var(--dim);line-height:1.5;border:1px solid var(--line2);border-radius:12px;padding:10px 6px}
+#land .trust b{display:block;color:var(--sub);font-size:12px;margin-bottom:2px}
+#land .review{margin-top:16px;font-size:13px;line-height:1.65;color:var(--sub);background:rgba(255,255,255,.03);border-radius:14px;padding:14px 16px}
+#land .review .stars{color:var(--gold);letter-spacing:2px;font-size:12px}
+#land .review small{color:var(--dim)}
+#land .share-card{border-radius:24px;padding:26px 22px;text-align:center;position:relative;overflow:hidden;
+    background:
+      radial-gradient(1.5px 1.5px at 15% 18%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 85% 12%,#ffe9b0 50%,transparent 51%),
+      radial-gradient(1px 1px at 70% 82%,#fff 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 22% 88%,#cfd6ff 50%,transparent 51%),
+      radial-gradient(420px 240px at 50% -60px,#3a2f6e 0%,transparent 65%),
+      linear-gradient(165deg,#1c2450,#0c1230 70%);
+    border:1px solid var(--line)}
+#land .share-card .sc-top{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+#land .share-card .sc-star{font-family:"Noto Serif KR",serif;font-size:26px;font-weight:900;margin-top:12px;line-height:1.4}
+#land .share-card .sc-score{font-family:"Noto Serif KR",serif;font-size:64px;font-weight:900;color:var(--gold);line-height:1.1}
+#land .share-card .sc-score small{font-size:18px;color:var(--sub)}
+#land .share-card .sc-line{font-size:14px;color:var(--sub);line-height:1.65;margin:6px auto 0;max-width:320px}
+#land .share-card .sc-kw{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:15px}
+#land .share-card .sc-kw span{font-size:12px;font-weight:700;border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:5px 11px}
+#land .share-card .sc-foot{margin-top:20px;padding-top:15px;border-top:1px dashed var(--line2);font-size:12px;color:var(--dim)}
+#land .share-card .sc-foot b{color:var(--ink)}
+#land .share-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#land .share-btns button{border-radius:14px;font-size:14px;font-weight:900;padding:15px 8px}
+#land .btn-kakao{background:#fee500;color:#3a1d1d}
+#land .btn-copy{background:var(--card2);color:var(--ink);border:1px solid var(--line2)}
+#land .invite{margin-top:14px;background:rgba(127,224,195,.08);border:1px solid rgba(127,224,195,.3);border-radius:16px;padding:16px}
+#land .invite b{font-size:14.5px}
+#land .invite p{margin:6px 0 0;font-size:12.5px;color:var(--sub);line-height:1.6}
+#land .invite .dots{display:flex;align-items:center;gap:8px;margin-top:13px}
+#land .invite .dot{width:34px;height:34px;border-radius:50%;border:1.5px dashed rgba(127,224,195,.55);display:grid;place-items:center;font-size:15px;color:var(--mint);background:rgba(0,0,0,.2)}
+#land .invite .dot.filled{background:var(--mint);color:#06382a;border-style:solid;font-weight:900}
+#land .invite .dots span{font-size:12px;color:var(--dim)}
+#land .invite button{width:100%;margin-top:13px;background:transparent;border:1.5px solid var(--mint);color:var(--mint);border-radius:13px;font-weight:900;font-size:14px;padding:13px}
+#land .compat{margin-top:14px}
+#land .compat .row button{flex:0 0 118px;background:var(--violet);color:#17103d;font-weight:900;border-radius:13px;font-size:14px}
+#land .compat-result{margin-top:12px;font-size:13.5px;line-height:1.65;color:var(--sub);background:rgba(157,140,255,.1);border-radius:13px;padding:13px 15px}
+#land .compat-result b{color:var(--pink)}
+#land .daily{display:flex;gap:14px;align-items:center}
+#land .daily .moon{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:rgba(232,196,118,.12);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);font-size:24px}
+#land .daily b{font-size:15px}
+#land .daily p{margin:4px 0 0;font-size:12.5px;color:var(--sub);line-height:1.6}
+#land .switch{flex:0 0 auto;width:54px;height:32px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;transition:.2s;min-height:32px}
+#land .switch::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+#land .switch.on{background:var(--gold)}
+#land .switch.on::after{left:26px;background:#241a04}
+#land footer{margin:44px 0 8px;text-align:center;font-size:11.5px;color:var(--dim);line-height:1.7}
+#land .sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;
+    padding:12px 18px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:linear-gradient(180deg,transparent,rgba(8,13,33,.96) 26%);transition:transform .25s,opacity .25s}
+#land .sticky.off{transform:translateY(110%);opacity:0;pointer-events:none}
+#land .tip + label{margin-top:18px}
+#land .sticky .in{max-width:524px;margin:0 auto;display:flex;gap:10px;align-items:center}
+#land .sticky .price-note{flex:0 0 auto;font-size:11px;color:var(--dim);line-height:1.45}
+#land .sticky .price-note b{display:block;font-size:15px;color:var(--ink)}
+#land .sticky button{flex:1;background:linear-gradient(180deg,#f2d491,var(--gold) 55%,var(--gold2));color:#241a04;
+    font-size:15.5px;font-weight:900;border-radius:15px;padding:16px 10px;box-shadow:0 10px 26px rgba(201,155,69,.35)}
+#land .veil{position:fixed;inset:0;background:rgba(3,5,16,.72);z-index:40;display:none}
+#land .veil.open{display:block}
+#land .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);
+    background:#131a3d;border-top:1px solid var(--line);border-radius:24px 24px 0 0;
+    padding:14px 22px calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+#land .sheet.open{transform:translateY(0)}
+#land .sheet .in{max-width:524px;margin:0 auto}
+#land .grab{width:42px;height:5px;border-radius:99px;background:rgba(255,255,255,.22);margin:0 auto 16px}
+#land .sheet h3{margin:0;font-size:19px;font-family:"Noto Serif KR",serif}
+#land .sheet .order{display:flex;justify-content:space-between;align-items:center;margin-top:16px;background:#0b1130;border:1px solid var(--line2);border-radius:14px;padding:15px 16px;font-size:14px}
+#land .sheet .order b{font-size:18px;color:var(--gold)}
+#land .sheet .order small{display:block;color:var(--dim);font-size:11.5px;margin-top:3px}
+#land .pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#land .pay-methods button{background:#0b1130;border:1.5px solid var(--line2);color:var(--sub);border-radius:12px;font-size:13px;font-weight:700;padding:13px 4px}
+#land .pay-methods button.on{border-color:var(--gold);color:var(--gold)}
+#land .sheet .fine{font-size:11.5px;color:var(--dim);line-height:1.65;margin:14px 0 0;text-align:center}
+#land .toast{position:fixed;left:50%;bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));transform:translate(-50%,16px);
+    background:#f4f1e6;color:#171b33;font-size:13.5px;font-weight:700;border-radius:999px;padding:12px 18px;z-index:50;
+    opacity:0;pointer-events:none;transition:.25s;max-width:88vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#land .toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#land *{transition:none!important;scroll-behavior:auto!important}
+}
+/* 첫 화면 (프로토타입 디자인) */
+body:not(.reading):not(.mine){background:#080d21}
+header.band{display:none!important}
+#land{min-height:100vh;background-attachment:scroll;padding-bottom:110px}
+body.reading #land,body.mine #land{display:none}
+body.reading footer.band,body.mine footer.band{background:#080d21}
+#land .top #acct{display:flex;gap:8px;align-items:center}
+#land .top #acct button{min-height:36px;font-size:13px}
+#land label.unknown{display:flex}
+#land .tip,#land .hero .tip{text-indent:0;max-width:none;text-align:left;margin:4px 0 14px;font-size:12px;color:var(--dim);line-height:1.55}
+#land .err{margin:10px 0 0;min-height:1em;font-size:13px;color:var(--pink)}
+#land input[type="text"]{margin-bottom:2px}
+#land .recent{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+#land .recent span{font-size:12px;color:var(--dim);width:100%}
+#land .recent button{background:transparent;color:var(--sub);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;min-height:34px;font-size:12.5px}
+#land .sec-t{font-family:"Noto Serif KR",serif;font-size:18px;margin:34px 2px 12px;color:var(--ink)}
+#land #lSum{margin-top:30px}
+#land .book-card{margin-top:22px}
+#land .book-card h3{margin:0;font-family:"Noto Serif KR",serif;font-size:19px}
+#land .btn-share{background:var(--gold);color:#241a04}
+#land .copied{font-size:12.5px;color:var(--mint);text-align:center;min-height:1em;word-break:break-all}
+#land .foot{text-align:center;font-size:11.5px;color:var(--dim);margin:30px 0 0}
+#land [hidden]{display:none!important}
+#ymon h3{margin:18px 0 6px}#ymon .ymg svg{width:100%;height:auto;display:block;max-width:640px}
+#ymon .ymlist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}#ymon li{border-top:1px dashed #2f3f60;padding-top:6px}
+#ymon .tag-good,#ymon .tag-bad{font-size:12px;border-radius:999px;padding:1px 8px;font-weight:700}#ymon .tag-good{background:#e8c476;color:#241a04}#ymon .tag-bad{border:1px solid #9ab8ff;color:#9ab8ff}
 </style>
 </head>
 <body>
+<div id="land">
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="star">✦</span> 칠성 <small>자미두수 명반 풀이</small></div>
+    <div id="acctSlot"></div>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">자 미 두 수 · 명 반 풀 이</div>
+    <h1>2027년, 내 운이<br><span class="hl">가장 크게 열리는 달은?</span></h1>
+    <p>태어난 순간의 별자리로 그리는 내 명반.<br>2027년 흐름부터 열두 궁 풀이까지 책 한 권처럼 풀어드려요.</p>
+    <div class="proof"><span>무료 요약 <b>30초</b></span><span>회원가입 <b>없음</b></span></div>
+
+    <div class="card teaser" id="lTeaser">
+      <div class="t-head"><b>내 2027년 전체운세 흐름</b><span id="lTeaserTag">미리보기</span></div>
+      <div class="graph-wrap"><div id="lGraph"></div>
+        <div class="blur-zone" id="lBlur"><div class="lock-chip">
+          <span class="lk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="10" width="16" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span>
+          <b>운이 열리는 달은?</b><span id="lBlurTxt">생년월일을 넣으면<br>내 그래프가 열려요</span></div></div>
+      </div>
+      <div class="months"><span>1월</span><span>3월</span><span>5월</span><span>7월</span><span>9월</span><span>11월</span></div>
+      <p class="q" id="lQ">2027년 전체운 점수는 <b>?점</b>이에요. 생년월일을 넣으면 내 점수와 운이 가장 크게 열리는 달이 보여요.</p>
+    </div>
+
+    <div class="card form" id="lForm">
+      <div class="row">
+        <div><label for="lBirth">생년월일</label><input type="date" id="lBirth" min="1900-01-01" max="2100-12-31"></div>
+        <div><label>달력</label><div class="seg" id="lCal"><button type="button" class="on" data-v="solar">양력</button><button type="button" data-v="lunar">음력</button></div></div>
+      </div>
+      <label class="unknown" id="lLeapRow" hidden><input type="checkbox" id="lLeap"> 윤달이에요</label>
+      <div style="height:14px"></div>
+      <div class="row">
+        <div><label for="lTime">태어난 시간</label><input type="time" id="lTime"></div>
+        <div><label>성별</label><div class="seg" id="lSex"><button type="button" class="on" data-v="女">여성</button><button type="button" data-v="男">남성</button></div></div>
+      </div>
+      <label class="unknown"><input type="checkbox" id="lNoTime"> <span>태어난 시간을 몰라요 <span style="color:var(--dim)">(시간 없이 볼 수 있는 것만 보여 드려요)</span></span></label>
+      <p class="tip">시간은 그때 시계에 적힌 그대로 넣어 주세요. 서머타임은 사이트가 자동으로 보정해요.</p>
+      <label for="lCity">태어난 곳 <span style="color:var(--dim);font-weight:500">(선택 · 안 적으면 서울)</span></label>
+      <input type="text" id="lCity" placeholder="예: 부산, 전주, 뉴욕" autocomplete="off">
+      <label class="unknown"><input type="checkbox" id="lKst" checked> <span>태어난 곳의 해 기준으로 시간 보정 <span style="color:var(--dim)">(진태양시)</span></span></label>
+      <p class="err" id="lErr" role="status"></p>
+      <button type="button" class="cta" id="lGo">내 명반 무료로 보기</button>
+      <p class="cta-sub">요약 카드까지 무료 · 결제 정보 입력 없음<br>입력한 정보는 명반 계산에만 쓰이고 이 기기에 저장돼요</p>
+      <button type="button" class="sample" id="lSample">입력 없이 예시 결과 먼저 보기</button>
+      <div class="recent" id="lRecent"></div>
+    </div>
+  </section>
+
+  <div id="lResult" class="hidden">
+    <section class="card" id="lSum"></section>
+    <h3 class="sec-t">지금 제일 궁금한 것부터</h3>
+    <div class="chips" id="lChips">
+      <button type="button" class="chip on" data-t="year">올해 운세<small>2027년 월별 흐름</small></button>
+      <button type="button" class="chip" data-t="money">재물운<small>돈이 도는 달</small></button>
+      <button type="button" class="chip" data-t="love">연애운<small>인연이 오는 때</small></button>
+      <button type="button" class="chip" data-t="work">직업운<small>일이 풀리는 달</small></button>
+    </div>
+    <div class="teaser-line" id="lTaste"></div>
+    <section class="card book-card" id="lBook"></section>
+    <h3 class="sec-t">결과 카드로 자랑하기</h3>
+    <div class="share-card" id="lShare"></div>
+    <div class="share-btns"><button type="button" class="btn-share" id="lShareBtn">공유하기</button><button type="button" class="btn-copy" id="lCopyBtn">초대 문구 복사</button></div>
+    <p class="copied" id="lCopied" role="status"></p>
+  </div>
+  <p class="foot">점수는 명반의 별 배치로 계산한 참고용 값이에요. 운명을 단정하지 않아요.</p>
+</div>
+<div class="sticky" id="lSticky"><div class="in"><div class="price-note"><b>무료</b>요약 카드까지</div><button type="button" id="lStickyBtn">내 명반 무료로 보기</button></div></div>
+</div>
+
 <header class="band"><div class="wrap">
 <div id="acct"></div>
 <h1>자미두수 명반 풀이</h1>
@@ -218,7 +530,7 @@ body.mine header.band{display:none}
 </div></header>
 
 <main class="band" id="out" hidden><div class="wrap">
-<div id="rbar"><button type="button" id="back">‹ 칠성님께 돌아가기</button><span id="rtitle"></span><button type="button" class="restart" id="restart2">처음부터</button></div>
+<div id="rbar"><button type="button" id="back">‹ 요약으로 돌아가기</button><span id="rtitle"></span><button type="button" class="restart" id="restart2">처음부터</button></div>
 <p id="ntbar" hidden>태어난 시각을 모르면 명궁과 시주 관련 풀이는 참고용으로만 봐 주세요.</p>
 <div id="src" hidden>
 <p class="note" id="sample">아래는 예시 생년월일(2000년 1월 1일 낮 12시, 남자)로 그린 명반이에요.</p>
@@ -234,7 +546,7 @@ body.mine header.band{display:none}
 
 <section><h2>한눈에 보기</h2><div class="sum" id="sum"></div></section>
 <section><h2>이 명반만의 특징</h2><div class="cards2" id="special"></div></section>
-<section><h2>인생 그래프</h2><div class="fx" id="life"></div></section>
+<section><h2>인생 그래프</h2><div class="fx" id="life"></div><div id="ymon"></div></section>
 <section><h2>시기별 흐름</h2><div class="cards2" id="ages"></div></section>
 <section><h2>분야별 운</h2><div class="cards2" id="fields"></div></section>
 <section><h2>열두 궁 자세히</h2><div class="cards" id="cards"></div></section>
@@ -251,7 +563,7 @@ body.mine header.band{display:none}
 <div id="book"><nav id="toc" aria-label="목차"></nav><div id="stage"></div><div id="pager"><button type="button" id="prev">‹ 이전</button><span id="pinfo"></span><button type="button" id="next">다음 ›</button></div></div>
 </div></main>
 <section class="band" id="mypage" hidden><div class="wrap">
-<div id="rbar2"><button type="button" class="backbtn" id="myback">‹ 칠성님께 돌아가기</button></div>
+<div id="rbar2"><button type="button" class="backbtn" id="myback">‹ 처음 화면으로</button></div>
 <div id="myhead"></div><div id="mylist"></div>
 </div></section>
 <footer class="band"><div class="wrap note">자미두수 명반 풀이 · 입력한 내용은 이 브라우저에만 저장돼요.</div></footer>
@@ -368,7 +680,7 @@ function renderNT(){const c0=NT.cs[0];
   $('nt').innerHTML=s}
 function paginateNT(){const sec=t=>[...$('src').querySelectorAll('section')].find(x=>x.querySelector('h2').textContent===t);
   if(!window._fx)window._fx={fn:sec('나와 맞는 꽃').querySelector('p.note'),refs:[...sec('읽을 때 참고할 점').querySelectorAll('p')]};
-  ['sample','grid','life','flow','nt'].forEach(id=>$('src').appendChild($(id)));[document.querySelector('.legend')].forEach(e=>e&&$('src').appendChild(e));$('nt').hidden=false;
+  ['sample','grid','life','ymon','flow','nt'].forEach(id=>$('src').appendChild($(id)));[document.querySelector('.legend')].forEach(e=>e&&$('src').appendChild(e));$('nt').hidden=false;
   CH=[{t:'시각 모름으로 본 명반',intro:'여기서는 시각 없이도 맞게 계산되는 것만 보여 드리고, 시각이 있어야 하는 풀이는 숨겨 두었어요.',b:units($('nt')),free:true},
       {t:'읽을 때 참고할 점',intro:'이 책을 덮기 전에, 몇 가지만 기억해 주세요.',b:_fx.refs.map(x=>[x])}];
   finishCH();layout()}
@@ -422,7 +734,7 @@ function render(){
     s+='<div><h3>지금의 운</h3><p><b>대한</b> '+esc(dp.decadal.range.join('–'))+'세: '+esc(pname(dp))+'에 들어와 있어요. '+esc(PAL[dp.name.replace('궁','')]||'')+'</p><p>대한사화: '+esc(H.decadal.mutagen.map((n,k)=>where(n)+' 화'+'록권과기'[k]).join(', '))+'</p><p><b>올해 유년</b> ('+esc(H.yearly.heavenlyStem+H.yearly.earthlyBranch)+'년, '+esc(H.age.nominalAge)+'세): '+esc(pname(yp))+' 자리예요. 유년사화: '+esc(H.yearly.mutagen.map((n,k)=>where(n)+' 화'+'록권과기'[k]).join(', '))+'</p></div>';
     g.querySelector('[data-i="'+H.decadal.index+'"]').classList.add('now');}
   const fw=sysOf();if(fw)s+='<div><h3>나의 성계 꽃</h3><div class="myfw"><div class="fimg">'+flowerSVG(fw[3],76)+'</div><p class="myf">'+esc(fw[3])+'</p><p><b>'+esc(fw[4])+'</b></p><p>'+esc(fw[0])+' · '+esc(fw[1])+' 성계'+(m.majorStars.length?'':' (명궁이 비어 맞은편 성계를 따름)')+'. '+esc(fw[5])+'</p></div></div>';
-  $('sum').innerHTML=s;drawFlow();drawSpecial();drawLife();drawAges();drawFields();
+  $('sum').innerHTML=s;drawFlow();drawSpecial();drawLife();try{YD=yearData()}catch(e){console.error(e);YD=null}drawYMon();drawAges();drawFields();
   const order=[...Array(12)].map((_,k)=>(mi-k+12)%12);
   $('cards').innerHTML=order.map(i=>{const p=A.palaces[i];return '<div class="card" id="c'+i+'"><h3>'+esc(pname(p))+(p.isBodyPalace?' · 신궁':'')+' <small>'+esc(p.heavenlyStem+p.earthlyBranch)+' · 대한 '+esc(p.decadal.range.join('–'))+'</small></h3><p class="what">'+esc(PAL[p.name.replace('궁','')]||PAL[p.name]||'')+'</p>'+readPalace(i)+'</div>'}).join('');
   sel=null;
@@ -781,7 +1093,7 @@ async function resume(){const q=new URLSearchParams(location.search),pay=q.get('
       try{sessionStorage.removeItem(PK)}catch(x){}await loadCloud();drawAcct();cur=inpOf(data.input);setv(cur);return showResult()}
     if(pend){cur=pend;st=7;return bot('복채 놓기를 멈췄구나. 마음이 정해지면 다시 하렴.',['복채 내기'])}return}
   cur=pend;try{sessionStorage.removeItem(PK)}catch(x){}setv(cur);return showResult()}
-$('paybtn').onclick=payNow;$('restart').onclick=()=>answer('처음부터');$('restart2').onclick=()=>{history.pushState(null,'',location.pathname);chatView();scrollTo(0,0);answer('처음부터')};$('paycancel').onclick=()=>{$('paybox').hidden=true};
+$('paybtn').onclick=payNow;$('restart').onclick=()=>answer('처음부터');$('restart2').onclick=()=>{history.pushState(null,'',location.pathname);chatView();setTimeout(()=>$('lForm').scrollIntoView({block:'start'}),30)};$('paycancel').onclick=()=>{$('paybox').hidden=true};
 const KEYH='zwds-history';
 const hist=()=>{if(ME)return CLOUD;try{return JSON.parse(localStorage.getItem(KEYH)||'[]')}catch(x){return[]}};
 const hlabel=v=>v.date.replace(/-/g,'.')+' '+(v.cal==='lunar'?'음력':'양력')+' '+(v.notime||!v.time?'시각 모름':v.time.replace(/:(\d)$/,':0$1'))+' '+(v.sex==='女'?'여자':'남자')+(v.city&&v.city!=='서울'?' '+v.city:'');
@@ -789,7 +1101,7 @@ function addHist(v){try{const h=hist().filter(x=>hlabel(x)!==hlabel(v));h.unshif
 function setv(v){$('kst').checked=v.kst!==false}
 function run(v,sample){
   $('err').textContent='';
-  if(v.notime){try{NT=buildNT(v);A=null;renderNT();paginateNT();$('sample').hidden=true;return true}catch(e){console.error(e);return false}}
+  if(v.notime){try{NT=buildNT(v);A=null;YD=null;renderNT();paginateNT();$('sample').hidden=true;return true}catch(e){console.error(e);return false}}
   NT=null;
   try{A=build(v).a;render();$('sample').hidden=!sample;paginate();return true}catch(e){console.error(e);return false}
 }
@@ -959,14 +1271,14 @@ function intros(){const mi=A.palaces.findIndex(p=>p.name==='명궁');const m=A.p
   '명궁에 모인 별마다 성격에 어울리는 꽃을 하나씩 골라 두었어요.'+(fw?' 이 사람의 꽃은 「'+fw[3]+'」, 꽃말은 "'+fw[4]+'"예요.':'')+' 태어난 해의 사화로 나와 잘 맞는 꽃과 잘 안 맞는 꽃도 찾아봤어요.',
   '이 책을 덮기 전에, 몇 가지만 기억해 주세요.']}
 function paginate(){
-  const keep=['sample','grid','life','flow'];keep.forEach(id=>$('src').appendChild($(id)));
+  const keep=['sample','grid','life','ymon','flow'];keep.forEach(id=>$('src').appendChild($(id)));
   const lg=document.querySelector('.legend'),fl=document.querySelector('label.fl');[lg,fl].forEach(e=>e&&$('src').appendChild(e));
   const g=id=>units($(id));const sec=t=>[...$('src').querySelectorAll('section')].find(x=>x.querySelector('h2').textContent===t);
   const IN=intros();const sub=t=>{const h=mk('h3',null);h.textContent=t;return h};
   if(!window._fx)window._fx={fn:sec('나와 맞는 꽃').querySelector('p.note'),refs:[...sec('읽을 때 참고할 점').querySelectorAll('p')]};const flowNote=_fx.fn,refs=_fx.refs;
   const sp=g('special');if(sp.length)sp[0].unshift(sub('이 명반만의 특징'));
   $('grid').hidden=false;$('nt').hidden=true;
-  CH=[[[$('sample'),$('grid'),lg]],[...g('sum'),...sp],[[$('life')]],g('ages'),g('fields'),g('cards'),g('flow'),refs.map(x=>[x])].map((b,k)=>({t:CHT[k],intro:IN[k],b:b.map(u=>u.filter(Boolean)).filter(u=>u.length),scroll:false,free:k===0||k===2}));
+  CH=[[[$('sample'),$('grid'),lg]],[...g('sum'),...sp],[[$('life')],[$('ymon')]],g('ages'),g('fields'),g('cards'),g('flow'),refs.map(x=>[x])].map((b,k)=>({t:CHT[k],intro:IN[k],b:b.map(u=>u.filter(Boolean)).filter(u=>u.length),scroll:false,free:k===0||k===2}));
   finishCH();layout();if(document.fonts&&!window._fr){window._fr=1;document.fonts.ready.then(()=>CH.length&&layout())}}
 function finishCH(){CH.forEach(ch=>{ch.introEl=mk('p','intro');ch.introEl.textContent=ch.intro});
   glossify(CH.flatMap(ch=>[ch.introEl,...ch.b.flat()]))}
@@ -1006,9 +1318,114 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document
 setTimeout(()=>initAuth(),0);
 $('cf').addEventListener('submit',e=>{e.preventDefault();answer($('ci').value)});
 
-if(!window.iztro){$('err').textContent='계산 라이브러리를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';say('오늘은 구름이 짙어 별이 보이지 않는구나. 조금 있다 다시 오렴.')}
+// ===== 첫 화면: 2027년 흐름 + 무료 요약 카드 + 질문 칩 + 공유 카드 =====
+const LY=2027;
+const HANJA={'자미':'紫微','천기':'天機','태양':'太陽','무곡':'武曲','천동':'天同','염정':'廉貞','천부':'天府','태음':'太陰','탐랑':'貪狼','거문':'巨門','천상':'天相','천량':'天梁','칠살':'七殺','파군':'破軍'};
+const KW={'자미':'타고난리더','천기':'아이디어뱅크','태양':'베푸는사람','무곡':'돈감각좋은타입','천동':'복이따르는타입','염정':'원칙파','천부':'돈이모이는타입','태음':'섬세한감성','탐랑':'다재다능','거문':'말로풀어내는타입','천상':'믿음직한조력자','천량':'든든한어른','칠살':'돌파형','파군':'개척자'};
+const setOf=i=>[i,(i+4)%12,(i+8)%12,(i+6)%12];
+const whereStar=n=>{for(let q=0;q<12;q++)if([...A.palaces[q].majorStars,...A.palaces[q].minorStars].some(s=>s.name===n))return q;return -1};
+// 한 궁의 점수: 삼방사정의 돕는 별·살성, 주성 밝기, 생년사화, 그리고 그 해·달의 사화(muts: [[별 4개, 가중치]])
+function palScore(i,muts){const set=setOf(i);let sc=50;
+  [...new Set(set.flatMap(k=>A.palaces[k].minorStars.map(s=>s.name)))].forEach(n=>{if(MINOR[n]==='g')sc+=4;else if(MINOR[n]==='b')sc-=5});
+  A.palaces[i].majorStars.forEach(s=>{const v=(LV[s.brightness]||[])[1]||4;if(v>=6)sc+=5;else if(v<=2)sc-=5});
+  set.forEach((k,j)=>[...A.palaces[k].majorStars,...A.palaces[k].minorStars].forEach(s=>{const w=j===0?1:.6;if(s.mutagen==='록')sc+=5*w;else if(s.mutagen==='권'||s.mutagen==='과')sc+=3*w;else if(s.mutagen==='기')sc-=6*w}));
+  (muts||[]).forEach(([list,wt])=>(list||[]).forEach((n,h)=>{const j=set.indexOf(whereStar(n));if(j<0)return;sc+=[8,5,5,-9][h]*(j===0?1:.6)*wt}));
+  return Math.round(Math.max(12,Math.min(97,sc)))}
+let YD=null;
+function yearData(){const Y=A.horoscope(LY+'-7-1');const yrM=[[Y.yearly.mutagen,1],[Y.decadal.mutagen,.6]];
+  const months=[...Array(12)].map((_,k)=>{let H=Y;try{H=A.horoscope(LY+'-'+(k+1)+'-15')}catch(e){}const mm=[...yrM,[H.monthly.mutagen,.8]];return {m:k+1,i:H.monthly.index,mm,v:palScore(H.monthly.index,mm)}});
+  const fld=n=>{const p=palBy(n);return p?palScore(idxOf(p),yrM):50};
+  const yearV=palScore(Y.yearly.index,yrM),avg=months.reduce((a,o)=>a+o.v,0)/12;
+  const by=f=>[...months].sort(f)[0];
+  const fm=n=>{const p=palBy(n);if(!p)return null;const i=idxOf(p);return months.map(o=>({m:o.m,v:palScore(i,o.mm)})).sort((a,b)=>b.v-a.v)[0]};
+  return {Y,months,yearV,total:Math.round(yearV*.6+avg*.4),money:fld('재백'),love:fld('부처'),work:fld('관록'),best:by((a,b)=>b.v-a.v),worst:by((a,b)=>a.v-b.v),fm}}
+function monthSVG(months){const W=480,H=150,X=m=>8+(W-16)*(m-1)/11,Y=v=>140-(v-10)/90*128;
+  const vs=months?months.map(o=>o.v):[38,42,36,52,60,55,66,72,64,80,88,84];
+  const P=vs.map((v,k)=>[X(k+1),Y(v)]);let d='M'+P[0][0]+','+P[0][1];
+  for(let k=0;k<P.length-1;k++){const p0=P[k-1]||P[k],p1=P[k],p2=P[k+1],p3=P[k+2]||p2;d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1)}
+  const hi=Math.max(...vs),lo=Math.min(...vs);
+  let g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+LY+'년 월별 운세 흐름"><defs><linearGradient id="lgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c476" stop-opacity=".38"/><stop offset="1" stop-color="#e8c476" stop-opacity="0"/></linearGradient></defs>'+
+    '<path d="'+d+' L'+X(12)+',146 L'+X(1)+',146Z" fill="url(#lgg)"/><path d="'+d+'" fill="none" stroke="#e8c476" stroke-width="3" stroke-linecap="round"/>';
+  if(months)P.forEach((p,k)=>{const v=vs[k];if(v===hi)g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#e8c476"/><text x="'+Math.min(452,Math.max(28,p[0]))+'" y="'+Math.max(12,p[1]-12)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#f2d491">'+(k+1)+'월 '+v+'</text>';else if(v===lo)g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#0d1430" stroke="#9ab8ff" stroke-width="2.5"/>';else g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#0d1430" stroke="#e8c476" stroke-width="2"/>'});
+  return g+'</svg>'}
+function centerOf(){const mi=A.palaces.findIndex(p=>p.name==='명궁'),m=A.palaces[mi],own=m.majorStars.length,ms=(own?m.majorStars:A.palaces[(mi+6)%12].majorStars).map(s=>s.name);
+  return {ms,own,label:ms.join('·')+'성',han:ms.map(n=>HANJA[n]).filter(Boolean).join('·')}}
+const firstSent=t=>(String(t||'').match(/^[^.]*\./)||[t||''])[0];
+const mainStarOf=n=>{const p=palBy(n);if(!p)return null;const m=mainOf(idxOf(p));return m.st.length?m.st[0].name:null};
+const vLabel=v=>v.date.replace(/-/g,'.')+' · '+(v.cal==='lunar'?(v.leap?'음력(윤달)':'음력'):'양력')+' · '+(v.notime||!v.time?'시간 모름':v.time.replace(/:(\d)$/,':0$1'))+' · '+(v.sex==='女'?'여성':'남성');
+let LAND=null;
+function renderLanding(v,sample){LAND={v,sample};$('lResult').classList.remove('hidden');const who=esc(vLabel(v))+(sample?' · 예시 결과':'');
+  if(v.notime||NT){YD=null;$('lGraph').innerHTML=monthSVG(null);$('lBlur').hidden=false;$('lBlurTxt').innerHTML='태어난 시간을 넣으면<br>그래프가 열려요';$('lTeaserTag').textContent='시간 모름';
+    $('lQ').innerHTML='월별 흐름과 점수는 명궁 자리에서 나와서, <b>태어난 시간</b>이 있어야 계산할 수 있어요.';
+    const sh=NT?byHour(a=>sihuaOf(a).join('|')):[];
+    $('lSum').innerHTML='<div class="result-head"><div><div class="who">'+who+'</div><h2>태어난 시간을 몰라<br><span class="hl">중심별은 비워 두었어요</span></h2></div></div>'+
+      '<p class="oneline">태어난 시각을 모르면 명궁과 시주 관련 풀이는 참고용으로만 봐 주세요.</p>'+
+      (sh.length===1?'<p class="free-note">시간이 없어도 정해지는 생년사화: <b style="color:var(--ink)">'+esc(sh[0].v.split('|').map((n,k)=>n+' 화'+'록권과기'[k]).join(' · '))+'</b><br>시진마다 명궁이 어떻게 바뀌는지는 아래 풀이에 표로 적어 두었어요.</p>':'<p class="free-note">이날은 밤 11시를 넘으면 음력으로 해가 바뀌어 생년사화도 달라져요. 두 경우 모두 아래 풀이에 적어 두었어요.</p>');
+    ['lChips','lTaste','lShare','lShareBtn','lCopyBtn'].forEach(id=>$(id).classList.add('hidden'));document.querySelectorAll('#lResult .sec-t').forEach(e=>e.classList.add('hidden'));
+    $('lBook').innerHTML='<h3>시간 없이 볼 수 있는 풀이</h3><ul class="includes"><li><span class="ck">✓</span><span><b>생년사화</b> — 태어난 해로 정해지는 네 별</span></li><li><span class="ck">✓</span><span><b>시진별 명궁 표</b> — 태어난 시간에 따라 바뀌는 중심별</span></li></ul><button type="button" class="cta" data-read>풀이 펼치기</button>';
+    stickyFor();return}
+  ['lChips','lTaste','lShare','lShareBtn','lCopyBtn'].forEach(id=>$(id).classList.remove('hidden'));document.querySelectorAll('#lResult .sec-t').forEach(e=>e.classList.remove('hidden'));
+  YD=yearData();const c=centerOf(),bm=YD.best.m;
+  $('lGraph').innerHTML=monthSVG(YD.months);$('lBlur').hidden=true;$('lTeaserTag').textContent=sample?'예시 결과':'내 결과';
+  $('lQ').innerHTML=LY+'년 전체운 점수는 <b>'+YD.total+'점</b>, 운이 가장 크게 열리는 달은 <b>'+bm+'월</b>이에요. 조심할 달은 '+YD.worst.m+'월이에요.';
+  const F=[['재물운',YD.money,'money'],['연애운',YD.love,'love'],['직업운',YD.work,'work']],top=[...F].sort((a,b)=>b[1]-a[1])[0];
+  const kws=[KW[c.ms[0]]||'나만의별자리',top[1]>=60?top[0].replace('운','')+'운강함':'고르게무난',bm+'월에열림'];
+  const line=firstSent((STAR[c.ms[0]]||[])[1])+' '+LY+'년은 '+(bm<=6?'상반기':'하반기')+', 특히 '+bm+'월에 흐름이 열리는 해예요.';
+  $('lSum').innerHTML='<div class="result-head"><div><div class="who">'+who+'</div><h2>당신의 명반 중심별은<br><span class="hl">'+esc(c.label)+(c.han?'('+c.han+')':'')+'</span></h2>'+(c.own?'':'<div class="who">명궁이 비어 맞은편 궁의 별을 빌려 써요</div>')+'</div><div class="big-score"><b>'+YD.total+'</b><span>'+LY+' 총운 점수</span></div></div>'+
+    '<div class="keywords">'+kws.map(k=>'<span>#'+esc(k)+'</span>').join('')+'</div><p class="oneline">“'+esc(line)+'”</p>'+
+    '<div class="bars">'+F.map(f=>'<div class="bar-row"><span class="nm">'+f[0]+'</span><div class="track"><div class="fill '+f[2]+'" style="width:'+f[1]+'%"></div></div><span class="val">'+f[1]+'</span></div>').join('')+'</div>'+
+    '<p class="free-note">여기까지가 무료 요약이에요. <b style="color:var(--ink)">왜 이런 점수가 나왔는지, 달마다 무엇을 조심하면 좋은지</b>는 아래 전체 풀이에 있어요.</p>';
+  taste('year');
+  $('lBook').innerHTML='<h3>책처럼 긴 전체 풀이</h3><ul class="includes"><li><span class="ck">✓</span><span><b>명반 그림과 열두 궁 풀이</b> — 궁마다 별과 뜻을 하나씩</span></li><li><span class="ck">✓</span><span><b>'+LY+'년 월별 흐름</b> — 달마다 머무는 궁과 점수</span></li><li><span class="ck">✓</span><span><b>인생 그래프</b> — 10년 단위 대한 흐름</span></li><li><span class="ck">✓</span><span><b>분야별 운과 나와 맞는 꽃</b></span></li></ul><button type="button" class="cta" data-read>전체 풀이 펼치기</button><p class="cta-sub">지금은 무료로 열려요</p>';
+  $('lShare').innerHTML='<div class="sc-top">✦ 칠 성 · 자 미 두 수 ✦</div><div class="sc-star">'+esc(c.label)+'의 사람</div><div class="sc-score">'+YD.total+'<small>점</small></div><p class="sc-line">'+LY+'년 '+top[0]+' '+top[1]+'점, 운이 가장 크게 열리는 달은 '+bm+'월.<br>당신 명반 중심별은 뭐예요?</p><div class="sc-kw">'+kws.map(k=>'<span>#'+esc(k)+'</span>').join('')+'</div><div class="sc-foot">무료로 내 명반 보기 → <b>chilseong.pages.dev</b></div>';
+  LAND.share='[칠성] 내 명반 중심별은 '+c.label+', '+LY+'년 총운 '+YD.total+'점! 운이 가장 크게 열리는 달은 '+bm+'월이래. 너도 무료로 봐 봐 → https://chilseong.pages.dev';
+  stickyFor()}
+function taste(t){[...$('lChips').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(!YD)return;let s='';
+  const pn=i=>pname(A.palaces[i]);
+  if(t==='year')s='가장 크게 열리는 달은 <b>'+YD.best.m+'월</b>('+esc(pn(YD.best.i))+'의 달), 조심할 달은 <b>'+YD.worst.m+'월</b>이에요. 달마다 무엇이 움직이는지는 전체 풀이의 '+LY+'년 월별 흐름에 있어요.';
+  else{const G={money:['재백',MONEY,'재물운'],love:['부처',LOVE,'연애운'],work:['관록',JOB,'직업운']}[t];const b=YD.fm(G[0]),st=mainStarOf(G[0]);
+    s=G[2]+'이 가장 좋은 달은 <b>'+(b?b.m:'?')+'월</b>이에요. '+(st?(t==='work'?'어울리는 일은 '+esc(G[1][st]||'')+'.':esc(firstSent(G[1][st]))):'')+' 자세한 풀이는 전체 풀이의 분야별 운에 있어요.'}
+  $('lTaste').innerHTML='<b>맛보기</b> · '+s}
+function stickyFor(){const b=$('lStickyBtn'),n=document.querySelector('#lSticky .price-note');if(LAND){b.textContent='전체 풀이 펼치기';n.innerHTML='<b>무료</b>지금은 전부'}else{b.textContent='내 명반 무료로 보기';n.innerHTML='<b>무료</b>요약 카드까지'}}
+// 2027년 월별 흐름 (책 3장에 들어감)
+function drawYMon(){if(!A){$('ymon').innerHTML='';return}const D=YD||yearData();
+  $('ymon').innerHTML='<h3>'+LY+'년 월별 흐름</h3><div class="ymg">'+monthSVG(D.months)+'</div><ul class="ymlist">'+D.months.map(o=>{const p=A.palaces[o.i];return '<li><b>'+o.m+'월</b> · '+esc(pname(p))+'의 달 · '+o.v+'점'+(o===D.best?' <span class="tag-good">가장 열리는 달</span>':o===D.worst?' <span class="tag-bad">조심할 달</span>':'')+'<br><span class="lg">'+esc(firstSent(PAL[p.name.replace('궁','')]||PAL[p.name]||''))+'</span></li>'}).join('')+'</ul><p class="lg">달은 양력 15일 무렵을 기준으로 그 달에 머무는 궁(유월)을 본 거예요. 점수는 그 궁의 삼방사정 별과 '+LY+'년·그 달의 사화로 계산한 참고 값이에요.</p>'}
+// 입력 폼
+function segVal(id){return (($(id).querySelector('.on'))||{}).dataset.v}
+function segSet(id,v){[...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+['lCal','lSex'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;segSet(id,b.dataset.v);if(id==='lCal')$('lLeapRow').hidden=b.dataset.v!=='lunar'}));
+$('lNoTime').addEventListener('change',()=>{$('lTime').disabled=$('lNoTime').checked});
+function setForm(v){if(!v)return;const [y,mo,d]=v.date.split('-');$('lBirth').value=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0');segSet('lCal',v.cal||'solar');$('lLeapRow').hidden=v.cal!=='lunar';$('lLeap').checked=!!v.leap;
+  $('lNoTime').checked=!!v.notime;$('lTime').disabled=!!v.notime;if(v.time){const [h,m]=v.time.split(':');$('lTime').value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+  segSet('lSex',v.sex||'女');$('lCity').value=v.city&&v.city!=='서울'?v.city:'';$('lKst').checked=v.kst!==false}
+function drawRecent(){const h=hist().slice(0,4);$('lRecent').innerHTML=h.length?'<span>최근 본 명반</span>'+h.map((x,i)=>'<button type="button" data-i="'+i+'">'+esc(hlabel(x))+'</button>').join(''):''}
+$('lRecent').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=hist()[+b.dataset.i];if(!x)return;setForm(x);landGo({cal:x.cal,date:x.date,time:x.time||'',sex:x.sex,leap:!!x.leap,kst:x.kst!==false,city:x.city||'',notime:!!x.notime})});
+function landRead(){const e=$('lErr');e.textContent='';const bd=$('lBirth').value;if(!bd){e.textContent='생년월일을 넣어 주세요.';return null}
+  const [y,mo,d]=bd.split('-').map(Number);if(y<1900||y>2100){e.textContent='1900년부터 2100년 사이로 넣어 주세요.';return null}
+  const notime=$('lNoTime').checked,tm=$('lTime').value;if(!notime&&!tm){e.textContent='태어난 시간을 넣거나 "시간을 몰라요"에 체크해 주세요.';return null}
+  let city='';const ct=$('lCity').value.trim();if(ct){const m=findCity(' '+ct+' ');if(!m){e.textContent='「'+ct+'」은(는) 아직 모르는 곳이에요. 가까운 시·군 이름으로 적어 주세요.';return null}city=m[1]}
+  const cal=segVal('lCal')||'solar';
+  return {cal,date:y+'-'+mo+'-'+d,time:notime?'':tm.split(':').map(Number).join(':'),sex:segVal('lSex')||'女',leap:cal==='lunar'&&$('lLeap').checked,kst:$('lKst').checked,city,notime}}
+function landGo(v,sample){if(!run(v,!!sample&&false)){$('lErr').textContent='이 날짜로는 명반을 그리지 못했어요. 날짜를 다시 확인해 주세요.';return}
+  cur=v;$('kst').checked=v.kst!==false;
+  if(!sample){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(x){}addHist(v);if(ME&&!paid(v))saveCloud(v);drawRecent()}
+  renderLanding(v,sample);setTimeout(()=>$('lResult').scrollIntoView({behavior:'smooth',block:'start'}),60)}
+$('lGo').onclick=()=>{const v=landRead();if(v)landGo(v)};
+$('lSample').onclick=()=>landGo({cal:'solar',date:'1997-6-14',time:'9:30',sex:'女',leap:false,kst:true,city:''},true);
+$('lChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)taste(b.dataset.t)});
+$('lResult').addEventListener('click',e=>{if(e.target.closest('[data-read]'))reveal()});
+(function(){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target)});$('lSticky').classList.toggle('off',seen.size>0)},{threshold:0});['lForm','lResult','lShare'].forEach(id=>{const el=$(id);if(el)io.observe(el)})})();
+$('lStickyBtn').onclick=()=>{if(LAND)reveal();else $('lForm').scrollIntoView({behavior:'smooth',block:'start'})};
+async function shareText(copyOnly){const t=LAND&&LAND.share;if(!t)return;
+  if(!copyOnly&&navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(t);$('lCopied').textContent='문구를 복사했어요. 친구에게 붙여 넣어 보내세요.'}catch(e){$('lCopied').textContent=t}}
+$('lShareBtn').onclick=()=>shareText(false);$('lCopyBtn').onclick=()=>shareText(true);
+$('acctSlot').appendChild($('acct'));
+$('lGraph').innerHTML=monthSVG(null);drawRecent();
+
+if(!window.iztro){$('lErr').textContent='계산 라이브러리를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';$('err').textContent='계산 라이브러리를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';say('오늘은 구름이 짙어 별이 보이지 않는구나. 조금 있다 다시 오렴.')}
 else{let v=null;try{v=JSON.parse(localStorage.getItem(KEY)||'null')}catch(x){}
-  if(v&&v.date){setv(v);run(v,false);BOOT=start(true)}else{v={cal:'solar',date:'2000-01-01',time:'12:00',sex:'男',leap:false,kst:true};setv(v);run(v,true);BOOT=start(false)}}
+  if(v&&v.date){setv(v);run(v,false);BOOT=start(true);setForm(v);try{renderLanding(v,false)}catch(e){console.error(e)}}else{v={cal:'solar',date:'2000-01-01',time:'12:00',sex:'男',leap:false,kst:true};setv(v);run(v,true);BOOT=start(false)}}
 }
 </script>
 </body>
