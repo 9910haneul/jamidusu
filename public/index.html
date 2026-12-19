@@ -1458,7 +1458,7 @@ function renderLanding(v,sample){LAND={v,sample};OPEN=isOpen(v,sample);payMsg(''
   if(v.band&&BANDS[v.band]){$('lBandNote').innerHTML=bandHTML(v,true);$('lBandNote').hidden=false}document.querySelectorAll('#lResult .sec-t').forEach(e=>e.classList.remove('hidden'));
   YD=yearData();const c=centerOf(),bm=YD.best.m;
   $('lMyG').innerHTML=monthSVG(YD.months,true);$('lMyTag').textContent=sample?'예시 결과':'내 결과';
-  $('lMyQ').innerHTML=LY+'년 전체운 점수는 <b>'+YD.total+'점</b>, 운이 가장 크게 열리는 달은 <b>'+bm+'월</b>이에요. 조심할 달은 '+YD.worst.m+'월이에요.';
+  $('lMyQ').innerHTML=LY+'년 전체운 점수는 <b>'+YD.total+'점</b>, 운이 가장 크게 열리는 달은 <b>'+bm+'월</b>이에요. 조심할 달은 '+YD.worst.m+'월이에요.'+'<br><span style="font-size:12px;color:var(--dim)">총운 '+YD.total+'점 = 올해의 자리(유년 명궁, '+esc(pname(A.palaces[YD.Y.yearly.index]))+') '+YD.yearV+'점 × 0.6 + 열두 달 평균 '+Math.round(YD.months.reduce((a,o)=>a+o.v,0)/12)+'점 × 0.4</span>';
   const F=[['재물운',YD.money,'money'],['연애운',YD.love,'love'],['직업운',YD.work,'work']],top=[...F].sort((a,b)=>b[1]-a[1])[0];
   const kws=[KW[c.ms[0]]||'나만의별자리',top[1]>=60?top[0].replace('운','')+'운강함':'고르게무난',bm+'월에열림'];
   const line=firstSent((STAR[c.ms[0]]||[])[1])+' '+LY+'년은 '+(bm<=6?'상반기':'하반기')+', 특히 '+bm+'월에 흐름이 열리는 해예요.';
