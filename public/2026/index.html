@@ -435,7 +435,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 #land .recent button{background:transparent;color:var(--sub);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;min-height:34px;font-size:12.5px}
 #land .sec-t{font-family:"Noto Serif KR",serif;font-size:18px;margin:34px 2px 12px;color:var(--ink)}
 #land #lSum{margin-top:30px}
-#land .book-card{margin-top:22px}.pb .fbk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.pb .fbk span{font-size:13px;border:1px solid #e8c476;color:#e8c476;border-radius:999px;padding:2px 10px}.pb p.decl{margin:.3em 0 .7em;line-height:1.55}.menu-card{margin-top:22px}.menu-card h3{margin:0 0 4px;font-family:"Noto Serif KR",serif;font-size:19px}.menu-card .mn-sub{font-size:13px;color:var(--dim);margin:0 0 10px}.mn-row{display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding:11px 0}.mn-row .mn-i{font-size:22px;width:30px;text-align:center}.mn-row .mn-x{flex:1;min-width:0}.mn-row .mn-x b{display:block;font-size:15px}.mn-row .mn-x small{display:block;font-size:12.5px;color:var(--dim)}.mn-row .mn-p{font-size:11.5px;color:var(--dim);text-align:right;white-space:nowrap}.mn-row .mn-p s{opacity:.7}.mn-row button{margin:4px 0 0}.mn-row.on{background:rgba(232,196,118,.07)}#lMenuView{margin-top:4px}#lMenuView .mn-mon{list-style:none;padding:0;margin:8px 0}#lMenuView .mn-mon li{border-top:1px dashed var(--line);padding:6px 0;font-size:13.5px}#lMenuView .mn-mon li small{display:block;color:var(--dim);font-size:12.5px}
+#land .book-card{margin-top:22px}.pb p.fbl{line-height:1.75;margin:6px 0}@media(min-width:601px){.pb .ymg svg{max-height:38vh;display:block;margin:0 auto}}@media(min-width:601px) and (max-height:820px){.ymon.half li{padding:4px 0 3px}.pb p.fbl{line-height:1.6}}.pb .fbk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.pb .fbk span{font-size:13px;border:1px solid #e8c476;color:#e8c476;border-radius:999px;padding:2px 10px}.pb p.decl{margin:.3em 0 .7em;line-height:1.55}.menu-card{margin-top:22px}.menu-card h3{margin:0 0 4px;font-family:"Noto Serif KR",serif;font-size:19px}.menu-card .mn-sub{font-size:13px;color:var(--dim);margin:0 0 10px}.mn-row{display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding:11px 0}.mn-row .mn-i{font-size:22px;width:30px;text-align:center}.mn-row .mn-x{flex:1;min-width:0}.mn-row .mn-x b{display:block;font-size:15px}.mn-row .mn-x small{display:block;font-size:12.5px;color:var(--dim)}.mn-row .mn-p{font-size:11.5px;color:var(--dim);text-align:right;white-space:nowrap}.mn-row .mn-p s{opacity:.7}.mn-row button{margin:4px 0 0}.mn-row.on{background:rgba(232,196,118,.07)}#lMenuView{margin-top:4px}#lMenuView .mn-mon{list-style:none;padding:0;margin:8px 0}#lMenuView .mn-mon li{border-top:1px dashed var(--line);padding:6px 0;font-size:13.5px}#lMenuView .mn-mon li small{display:block;color:var(--dim);font-size:12.5px}
 #land .book-card h3{margin:0;font-family:"Noto Serif KR",serif;font-size:19px}
 #land .btn-share{background:var(--gold);color:#241a04}
 #land .copied{font-size:12.5px;color:var(--mint);text-align:center;min-height:1em;word-break:break-all}
@@ -1537,10 +1537,10 @@ function taste(t){[...$('lChips').children].forEach(b=>b.classList.toggle('on',b
 
 
 // ===== 운세 메뉴 책 (분야별 평생운 / 올해 운세) =====
-const FBC={work:{g:'관록',nm:'직업운',dec:['일에서 크게 인정받고 자리가 올라가는 10년이에요.','맡은 일을 꾸준히 쌓아 가는 10년이에요.','일이 자주 바뀌거나 막히기 쉬운 10년이에요. 무리한 이직·창업은 조심해요.'],mon:['일이 잘 풀려요. 중요한 일은 이달에','평소처럼 차근차근 쌓아 가요','일이 꼬이기 쉬워요. 실수 점검하기'],tips:['잘 맞는 일을 오래 하면 운이 커져요. 자주 옮기기보다 한 분야에서 이름을 쌓으세요.','점수가 낮은 10년에는 새로 벌이기보다 실력을 다지는 데 힘을 쓰세요.','점수가 높은 달에 면접·제안·계약처럼 중요한 일을 잡으면 좋아요.'],from:0},
-love:{g:'부처',nm:'연애운',dec:['좋은 인연을 만나거나 관계가 깊어지는 10년이에요.','연애·결혼 생활이 잔잔하게 이어지는 10년이에요.','연인·배우자와 부딪히거나 인연이 엇갈리기 쉬운 10년이에요.'],mon:['인연이 와요. 만남을 미루지 마세요','관계가 잔잔한 달이에요','다투기 쉬워요. 한 번 더 들어 주기'],tips:['좋은 10년에 만난 인연은 오래가기 쉬워요. 그때는 적극적으로 나서 보세요.','어려운 10년에는 큰 결정(결혼·이별)을 서두르지 말고 대화를 늘려요.','점수가 높은 달에 소개팅·고백·기념일 계획을 잡아 보세요.'],from:13},
-child:{g:'자녀',nm:'자식운',dec:['자녀 복이 커지고 자녀 일로 기쁨이 많은 10년이에요.','자녀와 무난하게 지내는 10년이에요.','자녀 일로 마음 쓸 일이 많은 10년이에요. 대화를 늘려 보세요.'],mon:['자녀·후배 일로 기쁜 소식','자녀와 함께할 시간을 내 보세요','자녀 일로 속 쓰기 쉬워요. 기다려 주기'],tips:['자녀궁은 후배·제자·아랫사람으로도 읽어요. 자녀가 없어도 아랫사람 운으로 보세요.','어려운 10년에는 잔소리보다 믿고 기다려 주는 쪽이 관계를 지켜요.','점수가 높은 달에 가족 여행이나 자녀와의 큰 계획을 잡아 보세요.'],from:13},
-study:{g:'부모',nm:'학업운',dec:['공부·시험·자격증에서 성과가 나는 10년이에요.','배움을 꾸준히 이어 가는 10년이에요.','공부가 손에 잘 안 잡히거나 시험운이 약한 10년이에요. 기초를 다져요.'],mon:['시험·공부에 좋은 달','꾸준히 진도 나가기','집중이 흐트러지기 쉬워요. 컨디션 관리'],tips:['학업운은 공부·시험·자격증과 문서 운을 함께 봐요(부모궁·관록궁).','점수가 높은 10년에 시험·자격증·진학 같은 큰 공부를 잡으면 좋아요.','점수가 낮은 달에는 새 진도보다 복습과 실전 연습에 힘을 쓰세요.'],from:0}};
+const FBC={work:{g:'관록',nm:'직업운',dec:['일에서 크게 인정받고 자리가 올라가는 구간이에요.','맡은 일을 꾸준히 쌓아 가는 구간이에요.','일이 자주 바뀌거나 막히기 쉬운 구간이에요. 무리한 이직·창업은 조심해요.'],mon:['일이 잘 풀려요. 중요한 일은 이달에','평소처럼 차근차근 쌓아 가요','일이 꼬이기 쉬워요. 실수 점검하기'],tips:['잘 맞는 일을 오래 하면 운이 커져요. 자주 옮기기보다 한 분야에서 이름을 쌓으세요.','점수가 낮은 10년에는 새로 벌이기보다 실력을 다지는 데 힘을 쓰세요.','점수가 높은 달에 면접·제안·계약처럼 중요한 일을 잡으면 좋아요.'],from:0},
+love:{g:'부처',nm:'연애운',dec:['좋은 인연을 만나거나 관계가 깊어지는 구간이에요.','연애·결혼 생활이 잔잔하게 이어지는 구간이에요.','연인·배우자와 부딪히거나 인연이 엇갈리기 쉬운 구간이에요.'],mon:['인연이 와요. 만남을 미루지 마세요','관계가 잔잔한 달이에요','다투기 쉬워요. 한 번 더 들어 주기'],tips:['좋은 10년에 만난 인연은 오래가기 쉬워요. 그때는 적극적으로 나서 보세요.','어려운 10년에는 큰 결정(결혼·이별)을 서두르지 말고 대화를 늘려요.','점수가 높은 달에 소개팅·고백·기념일 계획을 잡아 보세요.'],from:13},
+child:{g:'자녀',nm:'자식운',dec:['자녀 복이 커지고 자녀 일로 기쁨이 많은 구간이에요.','자녀와 무난하게 지내는 구간이에요.','자녀 일로 마음 쓸 일이 많은 구간이에요. 대화를 늘려 보세요.'],mon:['자녀·후배 일로 기쁜 소식','자녀와 함께할 시간을 내 보세요','자녀 일로 속 쓰기 쉬워요. 기다려 주기'],tips:['자녀궁은 후배·제자·아랫사람으로도 읽어요. 자녀가 없어도 아랫사람 운으로 보세요.','어려운 10년에는 잔소리보다 믿고 기다려 주는 쪽이 관계를 지켜요.','점수가 높은 달에 가족 여행이나 자녀와의 큰 계획을 잡아 보세요.'],from:13},
+study:{g:'부모',nm:'학업운',dec:['공부·시험·자격증에서 성과가 나는 구간이에요.','배움을 꾸준히 이어 가는 구간이에요.','공부가 손에 잘 안 잡히거나 시험운이 약한 구간이에요. 기초를 다져요.'],mon:['시험·공부에 좋은 달','꾸준히 진도 나가기','집중이 흐트러지기 쉬워요. 컨디션 관리'],tips:['학업운은 공부·시험·자격증과 문서 운을 함께 봐요(부모궁·관록궁).','점수가 높은 10년에 시험·자격증·진학 같은 큰 공부를 잡으면 좋아요.','점수가 낮은 달에는 새 진도보다 복습과 실전 연습에 힘을 쓰세요.'],from:0}};
 const lv3=v=>v>=58?0:v<46?2:1;
 function decsOf(){return A.palaces.map((p,i)=>({i,r:p.decadal.range})).filter(d=>d.r[0]<=83).sort((a,b)=>a.r[0]-b.r[0])}
 function decMut(d){try{const yy=+A.solarDate.split('-')[0]+Math.max(d.r[0],1)-1;return A.horoscope(yy+'-6-15').decadal.mutagen}catch(e){return []}}
@@ -1566,7 +1566,7 @@ function fbHTML(k){const P=[];
 const STEMH={'갑':['염정','파군','무곡','태양'],'을':['천기','천량','자미','태음'],'병':['천동','천기','문창','염정'],'정':['태음','천동','천기','거문'],'무':['탐랑','태음','우필','천기'],'기':['무곡','탐랑','천량','문곡'],'경':['태양','무곡','태음','천동'],'신':['거문','태양','문곡','문창'],'임':['천량','자미','좌보','무곡'],'계':['파군','거문','태음','탐랑']};
 const pkey=p=>p.name==='명궁'?'명궁':String(p.name).replace(/궁$/,'');
 const PN2={'명궁':'나 자신','형제':'형제·동료','부처':'배우자','자녀':'자녀·아랫사람','재백':'돈','질액':'몸과 건강','천이':'바깥 활동·이동','노복':'친구·거래처','관록':'일','전택':'집과 가정','복덕':'마음과 취미','부모':'부모·윗사람·문서'};
-const DTH={'명궁':'내가 중심이 되어 스스로 길을 정하는 10년','형제':'형제·동료·어머니와 얽히는 일이 많은 10년','부처':'배우자·연애·동업이 삶의 중심이 되는 10년','자녀':'자녀·후배 일과 연애 기운이 움직이는 10년','재백':'돈을 벌고 다루는 일이 중심인 10년','질액':'몸과 일하는 환경을 챙겨야 하는 10년','천이':'밖으로 나가 활동·이동·해외 일이 많은 10년','노복':'친구·동료·거래처 같은 사람 관계가 중심인 10년','관록':'일과 직업이 삶의 한가운데 오는 10년','전택':'집·부동산·가정 일이 중심인 10년','복덕':'마음의 여유와 취미가 중심인 10년','부모':'부모·윗사람·문서·공부 일이 많은 10년'};
+const DTH={'명궁':'내가 중심이 되어 스스로 길을 정하는 구간','형제':'형제·동료·어머니와 얽히는 일이 많은 구간','부처':'배우자·연애·동업이 삶의 중심이 되는 구간','자녀':'자녀·후배 일과 연애 기운이 움직이는 구간','재백':'돈을 벌고 다루는 일이 중심인 구간','질액':'몸과 일하는 환경을 챙겨야 하는 구간','천이':'밖으로 나가 활동·이동·해외 일이 많은 구간','노복':'친구·동료·거래처 같은 사람 관계가 중심인 구간','관록':'일과 직업이 삶의 한가운데 오는 구간','전택':'집·부동산·가정 일이 중심인 구간','복덕':'마음의 여유와 취미가 중심인 구간','부모':'부모·윗사람·문서·공부 일이 많은 구간'};
 const FN={work:'일',love:'연애·결혼',child:'자녀',study:'공부'};
 const DEEP={
 work:{'자미':'관록궁은 자미가 가장 좋아하는 자리예요. 조직을 이끌고 일을 나눠 맡기는 데 강해서 직장에서는 관리자, 사업이라면 관공서·대기업과 닿는 일이 잘 맞아요. 좌보·우필 같은 돕는 별이 곁에 있어야 크게 쓰여요.','천기':'기획·분석·전략처럼 머리를 쓰는 일에 강해요. 천기는 모실 주인이 있을 때 빛나는 별이라, 혼자 사업하기보다 좋은 조직 안에서 참모로 일할 때 오래가요. 일이 자주 바뀌기 쉬우니 한 분야 안에서 옮겨 다니는 게 좋아요.','태양':'관록궁은 태양이 가장 좋아하는 자리예요. 드러나고 베푸는 일, 공직·교육·방송·외국 관련 일에서 이름이 나요. 밝은 자리면 일찍 인정받고, 어두운 자리면 애쓴 만큼 보상이 늦게 와요.','무곡':'돈과 숫자, 기술을 다루는 일에서 실력을 보여요. 천괴·천월을 만나면 회계·세무·금융처럼 돈을 관리하는 자리에 오르기 쉬워요. 행동이 빠른 대신 한 번 더 생각하면 노력만큼 결과가 따라와요.','천동':'일보다 사람과 분위기를 중시해요. 서비스·복지·교육·요식업처럼 사람을 편하게 하는 일이 맞아요. 처음엔 느긋해 보여도 스스로 일군 자리를 늦게 크게 키우는 자수성가형이에요.','염정':'원칙과 규율이 있는 조직, 공직·법·관리직에 잘 맞아요. 자기 이름과 명예를 끝까지 지키려는 힘이 있어요. 천상이 함께 있으면 염정의 고집을 다듬어 줘 더 좋아요.','천부':'관리하고 지키는 일, 재무·총무·부동산처럼 안정적인 일이 맞아요. 큰 모험보다는 있는 조직을 단단하게 키우는 데 강해서 직장에서 오래 인정받아요.','태음':'섬세한 기획, 부동산·금융·디자인, 밤이나 집에서 하는 일이 맞아요. 앞에 나서기보다 뒤에서 차곡차곡 쌓을 때 성과가 커요.','탐랑':'사람을 만나고 말과 재주로 먹고사는 일, 영업·예술·방송·외식업이 맞아요. 재주가 많아 겸업하기 쉬우니 하나를 중심에 두고 나머지는 곁가지로 두면 좋아요.','거문':'말과 분석으로 먹고사는 일, 강의·상담·법률·연구·방송이 맞아요. 남보다 깊이 파고들어 전문가가 되는 길이 좋고, 구설만 조심하면 이름이 나요.','천상':'남을 돕고 조율하는 일, 비서·인사·법무·컨설팅처럼 중간에서 균형을 잡는 자리가 맞아요. 좋은 윗사람을 만나면 크게 쓰이는 보좌형이에요.','천량':'남을 보살피고 문제를 풀어 주는 일, 의료·약학·보험·교육·공익 일이 맞아요. 이름은 늦게 나지만 한번 쌓은 신뢰가 오래가요.','칠살':'경쟁이 센 곳에서 강해요. 군·경찰·영업·창업처럼 결단이 필요한 일이 맞고, 고생 끝에 크게 이루는 별이라 젊을 때 부딪힌 경험이 큰 밑천이 돼요.','파군':'새로 시작하고 판을 바꾸는 일, 창업·기획·건설·유통처럼 변화가 많은 일이 맞아요. 이직이 잦을 수 있으니 바꿀 때는 다음 자리를 먼저 정해 두세요.'},
@@ -1590,17 +1590,19 @@ const birthYear=()=>+A.solarDate.split('-')[0];
 // 궁간 사화가 날아가는 곳 (비성)
 function flyOf(i){const t=STEMH[A.palaces[i].heavenlyStem];if(!t)return [];return t.map((n,h)=>({n,h,q:whereStar(n)}))}
 // 해마다 분야 점수
-function yearsOf(k,fi){const C=FBC[k],by=birthYear(),out=[];const ys=[...Array(12)].map((_,j)=>LY+j);
-  ys.forEach(y=>{const age=y-by+1;if(age<C.from+(k==='child'?10:k==='love'?5:0))return;let h;try{h=A.horoscope(y+'-6-15')}catch(e){return}
+function yearOne(k,fi,y){const by=birthYear(),age=y-by+1;let h;try{h=A.horoscope(y+'-6-15')}catch(e){return null}
     const ym=h.yearly.mutagen,dm=h.decadal.mutagen,yi=h.yearly.index;let v=palScore(fi,[[ym,1,'유년'],[dm,.6,'대한']]);const why=[];
     if(yi===fi){v+=4;why.push('그해 운이 '+pname(A.palaces[fi])+'에 와요')}else if(setOf(fi).includes(yi))v+=2;
     ym.forEach((n,hh)=>{const q=whereStar(n);if(q===fi)why.push(n+' 화'+HN4[hh]+' · '+HD[k][hh])});
     const dHit=dm.map((n,hh)=>whereStar(n)===fi?hh:-1).filter(x=>x>=0),yHit=ym.map((n,hh)=>whereStar(n)===fi?hh:-1).filter(x=>x>=0);
-    if(dHit.length&&yHit.length){v+=yHit.some(x=>x<3)?3:-3;why.unshift('10년 운과 그해 운이 함께 움직여요')}
+    if(dHit.length&&yHit.length){v+=yHit.some(x=>x<3)?3:-3;why.unshift('구간 운과 그해 운이 함께 움직여요')}
     const ys2=(h.yearly.stars&&h.yearly.stars[fi]||[]).map(s=>String(s.name).replace(/\(.*\)/,''));
     const want=k==='love'||k==='child'?['홍란','천희']:k==='study'?['문창','문곡']:['천마','문창'];const got=ys2.filter(n=>want.includes(n));
     if(got.length){v+=k==='work'?2:4;why.push('그해 '+jo(got.join('·'),'이','가')+' 들어와요')}
-    out.push({y,age,v:Math.max(12,Math.min(97,Math.round(v))),why})});return out}
+    return {y,age,v:Math.max(12,Math.min(97,Math.round(v))),why}}
+function yearsOf(k,fi){const C=FBC[k],by=birthYear(),out=[];
+  for(let j=0;j<12;j++){const y=LY+j,age=y-by+1;if(age<C.from+(k==='child'?10:k==='love'?5:0))continue;const o=yearOne(k,fi,y);if(o)out.push(o)}return out}
+function decYears(k,fi,d){const by=birthYear(),out=[];for(let a=Math.max(d.r[0],1);a<=d.r[1];a++){const o=yearOne(k,fi,by+a-1);if(o)out.push(o)}return out}
 function fbChips(a){return '<p class="fbk">'+a.filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')+'</p>'}
 function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];const nm=C.nm,F=FN[k];
   const mn=m.st.map(x=>x.name),st0=mn[0]||'';const mins=p.minorStars.map(x=>x.name);const huas=inPal(fi).filter(x=>x.mutagen);
@@ -1612,24 +1614,24 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
   const Q={work:['나는 어떤 일을 타고났을까','어떤 일이 잘 맞을까','언제 옮기고 언제 버틸까'],love:['나는 어떤 인연을 타고났을까','어떤 사람과 맺어질까','인연은 언제 올까'],child:['나는 어떤 자녀 인연을 타고났을까','자녀는 어떤 아이일까','자녀 경사는 언제일까'],study:['나는 어떤 공부 머리를 타고났을까','무엇을 어떻게 공부할까','시험은 언제가 좋을까']}[k];
   // 1. 한눈에
   const kw=[KW[st0]?'#'+KW[st0]:'',huas[0]?'#'+huas[0].name+' 화'+huas[0].mutagen:'',(m.b?'#빈 궁':'#'+tone(fi))];
-  P.push(['한눈에 보기',nm+' 책의 핵심부터 모았어요.','<div class="card"><h3>타고난 '+nm+' '+base+'점</h3>'+fbChips(kw)+'<p>'+esc(nm)+'은 <b>'+esc(pname(p))+'</b>에서 봐요. '+(mn.length?'이 자리의 중심별은 <b>'+esc(mn.join('·'))+'</b>'+(m.b?'(맞은편에서 빌려 옴)':'')+'이에요.':'')+'</p></div><div><h3>언제가 좋을까</h3><p>평생 가장 좋은 때는 <b>'+hi.d.r[0]+'–'+hi.d.r[1]+'세</b>, 조심할 때는 <b>'+lo.d.r[0]+'–'+lo.d.r[1]+'세</b>예요.'+(cur?' 지금은 '+cur.d.r[0]+'–'+cur.d.r[1]+'세 10년('+cur.v+'점)을 지나고 있어요.':'')+'</p>'+(good.length?'<p>앞으로 12년 중 '+esc(F)+' 운이 좋은 해는 <b>'+good.map(o=>o.y+'년').join(', ')+'</b>이에요.</p>':'')+'<p>'+LY+'년 '+esc(nm)+'은 <b>'+lyV+'점</b>, 가장 좋은 달은 <b>'+mb.m+'월</b>이에요.</p></div><p class="lg">점수는 별 배치로 계산한 참고값이에요(50점이 보통).</p>']);
+  P.push(['한눈에 보기','','<div class="card"><h3>타고난 '+nm+' '+base+'점</h3>'+fbChips(kw)+'<p class="fbl"><b>보는 자리</b> '+esc(pname(p))+(mn.length?' · 중심별 '+esc(mn.join('·'))+(m.b?'(빌려 옴)':''):'')+'<br><b>전성기</b> '+hi.d.r[0]+'–'+hi.d.r[1]+'세 · <b>조심</b> '+lo.d.r[0]+'–'+lo.d.r[1]+'세'+(cur?'<br><b>지금</b> '+cur.d.r[0]+'–'+cur.d.r[1]+'세 구간 · '+cur.v+'점':'')+(good.length?'<br><b>좋은 해</b> '+good.map(o=>o.y+'년').join(', '):'')+'<br><b>'+LY+'년</b> '+lyV+'점 · 좋은 달 '+mb.m+'월</p><p class="lg">점수는 별 배치로 계산한 참고값이에요(50점이 보통).</p></div>']);
   // 2. 타고난
-  let b='<h3>'+esc(Q[0])+'</h3>';b+='<p>'+(m.b?'이 자리는 주성이 없는 빈 궁이라 맞은편 궁의 '+esc(mn.join('·'))+'을 빌려 와요. 빌려 온 별은 힘이 반쯤이라, 환경과 주변 사람에 따라 모습이 많이 바뀌어요. ':'')+mn.map(n=>esc((DEEP[k]||{})[n]||'')).filter(Boolean).join(' ')+'</p>';
+  const brs=m.b?[]:m.st.map(x=>({n:x.name,v:(LV[x.brightness]||[])[1]||4,l:(LV[x.brightness]||['?'])[0]}));
+  let b='<p>'+(m.b?'주성이 없는 빈 궁이라 맞은편의 '+esc(mn.join('·'))+'을 빌려 와요. 빌려 온 별은 힘이 반쯤이라 환경에 따라 모습이 많이 바뀌어요. ':'')+mn.map(n=>esc((DEEP[k]||{})[n]||'')).filter(Boolean).join(' ')+brs.map(x=>x.v>=6?' '+esc(x.n)+'이 밝은 자리('+x.l+')라 좋은 점이 잘 드러나요.':x.v<=2?' '+esc(x.n)+'이 어두운 자리('+x.l+')라 좋은 점이 늦게 드러나요.':'').join('')+'</p>';
   if(k==='study'&&STUDY[st0])b+='<p>'+esc(STUDY[st0])+'</p>';
-  if(!m.b){const br=m.st.map(x=>({n:x.name,v:(LV[x.brightness]||[])[1]||4,l:(LV[x.brightness]||['?'])[0]}));br.forEach(x=>{if(x.v>=6)b+='<p>'+esc(x.n)+'이 밝은 자리('+x.l+')에 있어 이 별의 좋은 점이 잘 드러나요.</p>';else if(x.v<=2)b+='<p>'+esc(x.n)+'이 어두운 자리('+x.l+')에 있어 좋은 점이 늦게 드러나요. 서두르지 않고 경험을 쌓을수록 빛나요.</p>'})}
-  const mm=[...new Set(mins.map(n=>MS4[k][n]).filter(Boolean))];if(mm.length)b+='<div><h3>함께 있는 별</h3><p>'+mins.filter(n=>MS4[k][n]).map(n=>'<b>'+esc(n)+'</b>').join('·')+' · '+esc(mm.join(' '))+'</p></div>';
-  if(huas.length)b+='<h3>타고난 사화</h3>'+huas.map(x=>'<p><b>'+esc(x.name)+' 화'+x.mutagen+'</b> · '+esc(HF[k][HN4.indexOf(x.mutagen)])+'</p>').join('');
-  P.push(['타고난 '+nm,'별 하나하나를 '+F+' 쪽으로 읽어 볼게요.',b]);
+  const mm=[...new Set(mins.map(n=>MS4[k][n]).filter(Boolean))].slice(0,2);if(mm.length)b+='<p><b>함께 있는 별</b> '+esc(mins.filter(n=>MS4[k][n]).join('·'))+' · '+esc(mm.join(' '))+'</p>';
+  if(huas.length)b+='<p><b>타고난 사화</b> '+huas.map(x=>esc(x.name)+' 화'+x.mutagen+' · '+esc(HF[k][HN4.indexOf(x.mutagen)])).join(' ')+'</p>';
+  P.push(['타고난 '+nm,Q[0]+'?',b]);
   // 3. 궁선
   const oi=(fi+6)%12,om=mainOf(oi),o=A.palaces[oi];const s3=[(fi+4)%12,(fi+8)%12];
-  const LINE={work:'일과 배우자는 한 줄(부관선)로 이어져 있어요. 일이 흔들리면 집이 흔들리고, 배우자와 편하면 일도 풀려요.',love:'연애와 일은 한 줄(부관선)로 이어져 있어요. 일이 너무 바쁘면 관계가 식고, 관계가 안정되면 일도 풀려요.',child:'자녀와 집은 한 줄(자전선)로 이어져 있어요. 이사·집 문제와 자녀 일이 함께 움직이기 쉬워요.',study:'공부와 몸은 한 줄(부질선)로 이어져 있어요. 몸이 지치면 공부도 흔들리니 컨디션이 곧 실력이에요.'}[k];
-  let g='<div><h3>맞은편 '+esc(pname(o))+'</h3><p>'+esc(LINE)+'</p></div><p>맞은편에는 '+(om.st.length?'<b>'+esc(om.st.map(x=>x.name).join('·'))+'</b>('+esc(om.st.map(x=>STAR[x.name]?STAR[x.name][0]:'').filter(Boolean).join(', '))+')':'별이 적어')+(om.b?'을 빌려 온 빈 궁':'')+'이 있어 '+esc(PN2[pkey(o)]||'')+' 쪽 기운이 '+esc(F)+'에 그대로 비쳐요.</p>';
-  g+='<div><h3>양쪽에서 받쳐 주는 궁</h3><p>'+s3.map(q=>{const pm=mainOf(q);return '<b>'+esc(pname(A.palaces[q]))+'</b>('+esc(pm.st.map(x=>x.name).join('·')||'빈 궁')+')'}).join('과 ')+'이 '+esc(F)+'을 받쳐요. '+(k==='work'?'재관(돈과 일)이 함께 움직여서, 일이 풀리면 돈도 따라와요.':k==='love'?'천이궁은 인연을 만나는 바깥 자리, 복덕궁은 연애에서 느끼는 즐거움이에요.':k==='child'?'노복궁·부모궁까지 이어져 집안 어른과 주변 사람이 자녀 일에 영향을 줘요.':'자녀궁·노복궁까지 이어져, 함께 공부하는 친구와 후배가 공부에 영향을 줘요.')+'</p></div>';
+  const LINE={work:'일과 배우자는 한 줄(부관선)이라, 배우자와 편하면 일도 풀려요.',love:'연애와 일은 한 줄(부관선)이라, 일이 너무 바쁘면 관계가 식어요.',child:'자녀와 집은 한 줄(자전선)이라, 이사·집 문제와 자녀 일이 함께 움직여요.',study:'공부와 몸은 한 줄(부질선)이라, 컨디션이 곧 실력이에요.'}[k];
+  let g='<p><b>맞은편 '+esc(pname(o))+'</b> · '+esc(LINE)+' 맞은편의 '+(om.st.length?esc(om.st.map(x=>x.name+(STAR[x.name]?'('+STAR[x.name][0]+')':'')).join('·')):'기운')+'이 '+esc(F)+'에 그대로 비쳐요.</p>';
+  g+='<p><b>받쳐 주는 궁</b> · '+s3.map(q=>esc(pname(A.palaces[q]))+'('+esc(mainOf(q).st.map(x=>x.name).join('·')||'빈 궁')+')').join('과 ')+'. '+(k==='work'?'돈과 일이 함께 움직여, 일이 풀리면 돈도 따라와요.':k==='love'?'천이궁은 인연을 만나는 바깥, 복덕궁은 연애의 즐거움이에요.':k==='child'?'집안 어른과 주변 사람이 자녀 일에 영향을 줘요.':'함께 공부하는 친구와 후배가 공부에 영향을 줘요.')+'</p>';
   const fly=flyOf(fi),fl=fly.find(x=>x.h===0),fj=fly.find(x=>x.h===3);
-  if(fl&&fj&&fl.q>=0&&fj.q>=0){g+='<div><h3>'+esc(F)+'의 기운이 흘러가는 곳</h3><p>'+esc(pname(p))+'의 천간('+esc(p.heavenlyStem)+')이 만드는 화록은 <b>'+esc(pname(A.palaces[fl.q]))+'</b>으로 가요. '+(fl.q===fi?'좋은 기운이 제자리에서 스스로 흘러나가(자화록) 쉽게 얻고 쉽게 써요.':esc(F)+'에서 생긴 좋은 것이 '+esc(PN2[pkey(A.palaces[fl.q])])+' 쪽으로 이어져요.')+'</p><p>화기는 <b>'+esc(pname(A.palaces[fj.q]))+'</b>으로 가요. '+(fj.q===fi?'스스로 놓아 버리는 기운(자화기)이라 마음이 쉽게 식지 않게 붙잡아 두세요.':esc(F)+' 때문에 '+esc(PN2[pkey(A.palaces[fj.q])])+' 쪽에 마음 쓸 일이 생기기 쉬워요.')+'</p></div>'}
-  if(k==='love'){const q=idxOf(palBy('천이'));g+='<p>부처궁에서 다시 세어 보면 배우자의 돈은 천이궁, 배우자의 일은 복덕궁으로 봐요. 천이궁에는 '+esc(mainOf(q).st.map(x=>x.name).join('·')||'주성 없음')+'이 있어요.</p>'}
-  if(k==='study'){const wc=whereStar('문창'),wq=whereStar('문곡');g+='<p>공부의 별 문창은 <b>'+(wc>=0?esc(pname(A.palaces[wc])):'-')+'</b>, 문곡은 <b>'+(wq>=0?esc(pname(A.palaces[wq])):'-')+'</b>에 있어요. '+([wc,wq].some(q=>q>=0&&(q===fi||setOf(idxOf(palBy('명궁'))).includes(q)||q===idxOf(palBy('관록'))))?'명궁·관록궁 쪽에 닿아 있어 글과 시험으로 실력을 보이기 좋아요.':'명궁·관록궁에서 조금 떨어져 있어, 시험보다 실력과 경험으로 인정받는 편이에요.')+'</p>'}
-  P.push(['궁선으로 깊이 보기','한 궁만 보지 않고 맞은편과 양옆에서 받쳐 주는 궁까지 함께 봐요.',g]);
+  if(fl&&fj&&fl.q>=0&&fj.q>=0)g+='<p><b>기운이 흘러가는 곳</b> · 이 궁의 천간('+esc(p.heavenlyStem)+')이 만드는 화록은 '+esc(pname(A.palaces[fl.q]))+'으로 가요. '+(fl.q===fi?'제자리에서 흘러나가(자화록) 쉽게 얻고 쉽게 써요.':esc(F)+'의 좋은 것이 '+esc(PN2[pkey(A.palaces[fl.q])])+' 쪽으로 이어져요.')+' 화기는 '+esc(pname(A.palaces[fj.q]))+'으로 가요. '+(fj.q===fi?'스스로 놓아 버리는 기운(자화기)이라 마음이 쉽게 식지 않게 해요.':esc(F)+' 때문에 '+esc(PN2[pkey(A.palaces[fj.q])])+' 쪽에 마음 쓸 일이 생기기 쉬워요.')+'</p>';
+  if(k==='love'){const q=idxOf(palBy('천이'));g+='<p class="lg">부처궁에서 다시 세면 배우자의 돈은 천이궁('+esc(mainOf(q).st.map(x=>x.name).join('·')||'빈 궁')+'), 배우자의 일은 복덕궁으로 봐요.</p>'}
+  if(k==='study'){const wc=whereStar('문창'),wq=whereStar('문곡');g+='<p><b>공부의 별</b> · 문창은 '+(wc>=0?esc(pname(A.palaces[wc])):'-')+', 문곡은 '+(wq>=0?esc(pname(A.palaces[wq])):'-')+'에 있어요. '+([wc,wq].some(q=>q>=0&&(q===fi||setOf(idxOf(palBy('명궁'))).includes(q)||q===idxOf(palBy('관록'))))?'명궁·관록궁 쪽에 닿아 글과 시험으로 실력을 보이기 좋아요.':'명궁·관록궁에서 떨어져 있어 실력과 경험으로 인정받는 편이에요.')+'</p>'}
+  P.push(['궁선으로 깊이 보기','맞은편과 양쪽에서 받쳐 주는 궁까지 함께 봐요.',g]);
   // 4. 분야별 심화
   let x='';
   if(k==='work'){const mi=idxOf(palBy('명궁'));const ms2=[...mn,...mainOf(mi).st.map(s=>s.name)];const J=[...new Set(ms2.map(n=>JOBS[n]).filter(Boolean))];
@@ -1639,15 +1641,29 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
     x+='<p>'+(sb>sj+1?'스스로 판을 벌이는 <b>사업·프리랜서형</b>에 가까워요. 다만 처음부터 혼자 하기보다 조직에서 배운 뒤 독립하면 실패가 적어요.':sj>sb+1?'좋은 조직에서 자리를 키우는 <b>직장형</b>에 가까워요. 오래 다니며 이름을 쌓을수록 운이 커져요.':'직장과 사업의 기운이 반반이에요. 직장에 다니며 부업이나 전문 기술을 키워 두면 선택지가 넓어져요.')+'</p>';
     x+='<p>일하는 방식은 '+esc(STAR[st0]?STAR[st0][1]:'')+'</p>'}
   if(k==='love'){const ss=[...inPal(fi),...A.palaces[fi].adjectiveStars];const has=n=>ss.some(s=>s.name===n);const mi=idxOf(palBy('명궁'));
-    x+='<p>배우자 자리의 별로 그려 보면 '+mn.map(n=>'<b>'+esc(n)+'</b>('+esc(STAR[n]?STAR[n][0]:'')+')').join('·')+' 같은 사람이에요. ';
     const late=['자미','천부','무곡','칠살','천량'].some(has)||['타라','고진','과숙'].some(has),early=['탐랑','염정'].some(has)||['홍란','천희','함지','천요'].some(n=>has(n)||A.palaces[mi].adjectiveStars.some(s=>s.name===n));
-    x+=(late&&!early?'결혼은 서두르지 않는 편이 좋아요. 늦게 만난 인연, 오래 알고 지낸 사람과 맺어질 때 더 단단해요.':early&&!late?'인연이 일찍, 자주 찾아와요. 끌림만 보고 서두르기보다 오래 지켜본 뒤 결정하세요.':'인연이 오는 때는 평범한 편이에요. 다음 장의 좋은 해를 눈여겨보세요.')+' ';
-    const ti=idxOf(palBy('천이'));const where=[...inPal(fi),...inPal(ti)].map(s=>s.name);
-    x+='만나는 곳은 '+(where.includes('천마')?'여행·출장·이사처럼 이동하는 중이나 멀리 있는 곳':where.some(n=>n==='좌보'||n==='우필')?'친구나 지인의 소개':where.some(n=>n==='문창'||n==='문곡')?'공부·모임·동호회':where.some(n=>n==='천괴'||n==='천월')?'윗사람이나 어른의 소개':'일터나 학교처럼 날마다 가는 곳')+'일 때가 많아요.</p>'}
+    const ti=idxOf(palBy('천이'));const where=[...inPal(fi),...inPal(ti)].map(s=>s.name);const tst=inPal(ti);
+    const PERS={'자미':'자존심 있고 책임감이 강해요','천기':'똑똑하고 섬세해요','태양':'밝고 남을 잘 챙겨요','무곡':'실속 있고 독립적이에요','천동':'온화하고 다정해요','염정':'감정이 풍부하고 자존심이 강해요','천부':'안정적이고 살림을 잘해요','태음':'섬세하고 속정이 깊어요','탐랑':'사교적이고 재주가 많아요','거문':'말을 잘하고 분석적이에요','천상':'예의 바르고 공평해요','천량':'어른스럽고 잘 보살펴요','칠살':'추진력 있고 개성이 강해요','파군':'변화를 좋아하고 대담해요'};
+    const LOOK={'자미':'듬직하고 품위 있는 인상','천기':'마르고 날렵한 몸, 영리한 눈빛','태양':'시원하고 밝은 얼굴','무곡':'단단하고 다부진 체격','천동':'동글동글 부드러운 동안','염정':'눈썹이 짙고 개성 있는 얼굴','천부':'넉넉하고 점잖은 인상','태음':'곱고 하얀 피부, 차분한 분위기','탐랑':'화려하고 꾸미기를 좋아하는 멋쟁이','거문':'입매가 또렷하고 말투에 힘이 있음','천상':'단정하고 깔끔한 옷차림','천량':'어른스럽고 믿음직한 인상','칠살':'눈빛이 강하고 카리스마 있음','파군':'개성 강하고 자유로운 분위기'};
+    const AGE={'천량':'나이가 위인 사람(연상)','천동':'나이 차가 좀 나는 사람','천기':'나이 차가 나거나 연하','자미':'나이가 위이거나 듬직한 사람','천부':'비슷하거나 조금 위','태양':'또래나 조금 위','태음':'또래나 조금 아래','무곡':'비슷한 나이','탐랑':'또래, 또는 어려 보이는 사람','거문':'또래','천상':'비슷하거나 조금 위','칠살':'나이 차가 나는 사람','파군':'나이 차가 크거나 뜻밖의 사람','염정':'또래'};
+    const rich=tst.some(s=>s.name==='록존'||s.mutagen==='록'||['무곡','천부','태음'].includes(s.name)),poor=tst.some(s=>['지공','지겁'].includes(s.name)||s.mutagen==='기');
+    const g1=good[0],gl=good.map(o=>o.y+'년('+o.age+'세)').join(', ');
+    const row=(t,v)=>'<b>'+t+'</b> '+v;
+    x+='<div class="card"><h3>내 짝의 모습</h3><p class="fbl">'+[
+      row('성격',esc(mn.map(n=>PERS[n]).filter(Boolean).join(', ')||'평범하고 무난해요')),
+      row('인상',esc(mn.map(n=>LOOK[n]).filter(Boolean).join(', ')||'-')),
+      row('나이',esc(AGE[st0]||'또래')),
+      row('경제력',rich&&!poor?'든든한 편이에요':poor&&!rich?'돈 관리는 함께 챙기세요':'평범한 편이에요'),
+      row('어디서',(where.includes('천마')?'여행·출장·이사 중, 먼 곳':where.some(n=>n==='좌보'||n==='우필')?'친구·지인 소개':where.some(n=>n==='문창'||n==='문곡')?'공부·모임·동호회':where.some(n=>n==='천괴'||n==='천월')?'윗사람·어른 소개':'일터나 학교처럼 날마다 가는 곳')),
+      row('언제',(gl?gl:'다음 장 참고')+(late&&!early?' · 늦을수록 단단':early&&!late?' · 일찍 오는 편':''))].join('<br>')+'</p></div>';
+    x+='<p>'+(late&&!early?'결혼은 서두르지 않는 편이 좋아요. 오래 알고 지낸 사람과 맺어질 때 단단해요.':early&&!late?'인연이 일찍, 자주 와요. 오래 지켜본 뒤 결정하세요.':'인연이 오는 때는 평범한 편이에요.')+'</p><p class="lg">나이와 인상은 옛 책의 별 풀이로 짐작한 참고값이에요.</p>'}
   if(k==='child'){const ss=inPal(fi).map(s=>s.name),ad=A.palaces[fi].adjectiveStars.map(s=>s.name);
     x+='<p>'+mn.map(n=>esc(STARK[n]||'')).filter(Boolean).join(' ')+'</p>';
     const ty=inPal(fi).find(s=>s.name==='태양'&&s.mutagen);if(ty)x+='<p>자녀궁 태양 화'+ty.mutagen+' · '+(ty.mutagen==='기'?'첫째 일에 마음 쓸 일이 생기기 쉬워요. 첫째에게 짐을 너무 지우지 마세요.':'첫째가 크게 잘된다고 봐요.')+'</p>';
     if(ss.includes('파군')||(ss.includes('천상')&&ss.some(n=>n==='좌보'||n==='우필')))x+='<p>파군·천상과 짝별이 있어 둘째 인연이나 쌍둥이 암시가 있다고 봐요.</p>';
+    {const mi=idxOf(palBy('명궁'));const zf=flyOf(fi),mf=flyOf(mi);const r=[];const zj=zf.find(x=>x.h===3),ml=mf.find(x=>x.h===0),mj=mf.find(x=>x.h===3),zl=zf.find(x=>x.h===0);
+     if(ml&&ml.q===fi)r.push('내가 자녀에게 아낌없이 주는 관계예요');if(mj&&mj.q===fi)r.push('자녀에게 마음을 많이 쓰고 집착하기 쉬워요');if(zl&&zl.q===mi)r.push('자녀가 나에게 복을 가져다줘요');if(zj&&zj.q===mi)r.push('자녀 일로 내가 속을 끓이기 쉬워요');
+     x+='<p><b>자녀와 나</b> · '+(r.length?esc(r.join('. '))+'.':'서로 적당한 거리를 두며 지내는 무난한 관계예요.')+' 키울 때는 '+esc(((FT['자식']||{})[st0]||[])[1]||'아이의 속도를 믿고 기다려 주세요')+'.</p>'}
     x+='<p>'+(ss.includes('타라')||['자미','천부','천량'].includes(st0)||ad.some(n=>n==='고진'||n==='과숙')?'자녀 인연은 늦게 오는 편이에요. 늦게 와도 정이 깊어요.':ss.includes('록존')?'자녀 수는 적어도 자녀 덕을 보는 편이에요.':'자녀 인연은 평범하게 오는 편이에요.')+' 자녀가 없어도 이 자리는 후배·제자·아랫사람 운으로 읽어요.</p>'}
   if(k==='study'){const gi=idxOf(palBy('관록')),mi=idxOf(palBy('명궁'));const ms2=[...mainOf(gi).st,...mainOf(mi).st].map(s=>s.name);const M=[...new Set(ms2.map(n=>MAJ[n]).filter(Boolean))];
     x+='<p>명궁·관록궁 별로 보면 <b>'+esc(M.slice(0,2).join(' / '))+'</b> 쪽 공부가 잘 맞아요.</p>';
@@ -1658,7 +1674,7 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
   // 5. 평생 흐름
   let fl2='<div class="ymg">'+decSVG(pts)+'</div><p>'+esc(nm)+'이 가장 좋은 때는 <b>'+hi.d.r[0]+'–'+hi.d.r[1]+'세</b>, 가장 조심할 때는 <b>'+lo.d.r[0]+'–'+lo.d.r[1]+'세</b>예요. 10년마다 운이 머무는 궁(대한 명궁)과 그 10년의 사화가 '+esc(nm)+' 자리를 건드리는지로 읽었어요.</p>';
   fl2+=pts.map(o=>{const dk=pkey(A.palaces[o.d.i]),dm=decMut(o.d);const hit=dm.map((n,hh)=>{const q=whereStar(n);return q===fi?'대한 '+n+' 화'+HN4[hh]+'이 '+pname(p)+'에 들어와 '+HD[k][hh]+'.':q===oi?'대한 '+n+' 화'+HN4[hh]+'이 맞은편에서 비춰 '+HD[k][hh]+'.':''}).filter(Boolean);
-    return '<p class="decl"><b>'+o.d.r[0]+'–'+o.d.r[1]+'세 · '+o.v+'점</b>'+(o===hi?' <span class="tag-good">가장 좋은 때</span>':o===lo?' <span class="tag-bad">조심할 때</span>':'')+'<br>'+esc(DTH[dk]||'')+'이에요. '+esc(C.dec[lv3(o.v)])+(hit.length?' '+esc(hit.join(' ')):'')+'</p>'}).join('');
+    return '<p class="decl"><b>'+o.d.r[0]+'–'+o.d.r[1]+'세 · '+o.v+'점</b>'+(o===hi?' <span class="tag-good">가장 좋은 때</span>':o===lo?' <span class="tag-bad">조심할 때</span>':'')+'<br>'+esc(DTH[dk]||'')+'이에요. '+esc(C.dec[lv3(o.v)])+(hit.length?' '+esc(hit.join(' ')):'')+(()=>{const dy=decYears(k,fi,o.d).sort((a,b)=>b.v-a.v);if(!dy.length)return '';const t=dy[0],w=dy[dy.length-1];return '<br><span class="lg">중요한 해 '+t.y+'년('+t.age+'세)'+(w.v<45?' · 조심할 해 '+w.y+'년('+w.age+'세)':'')+'</span>'})()+'</p>'}).join('');
   P.push(['평생 흐름','10년(대한)마다 '+nm+'이 어떻게 흐르는지 볼게요.',fl2]);
   // 6. 언제
   if(yrs.length){const li=o=>'<li><b>'+o.y+'년</b> · '+o.age+'세 · '+o.v+'점'+(good.includes(o)?' <span class="tag-good">좋은 해</span>':bad.includes(o)?' <span class="tag-bad">조심할 해</span>':'')+'<span class="lg">'+esc(o.why[0]||C.mon[lv3(o.v)])+'</span></li>';
@@ -1673,7 +1689,8 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
   // 8. 조언
   const ji=huas.find(x=>x.mutagen==='기'),bads=mins.filter(n=>MINOR[n]==='b');let a='<div><h3>조심할 점</h3>';
   a+='<p>'+(ji?esc(ji.name)+' 화기가 '+esc(nm)+' 자리에 있어 같은 고민이 되풀이되기 쉬워요. '+esc(HF[k][3]):bads.length?esc(bads.join('·'))+'이 '+esc(nm)+' 자리에 있어 '+esc(MS4[k][bads[0]]||''):fj&&fj.q>=0&&fj.q!==fi?esc(F)+'의 화기가 '+esc(pname(A.palaces[fj.q]))+'으로 가니 '+esc(F)+' 때문에 '+esc(PN2[pkey(A.palaces[fj.q])])+' 쪽을 놓치지 않게 챙기세요.':'크게 걸리는 별은 없어요. 점수가 낮은 해와 달에만 속도를 늦추면 돼요.')+'</p></div>';
-  a+='<div><h3>이렇게 하면 운이 커져요</h3><p>'+esc(C.tips[0])+'</p></div><p>'+C.tips.slice(1).map(esc).join('</p><p>')+'</p><p>평생으로는 <b>'+hi.d.r[0]+'–'+hi.d.r[1]+'세</b>가 '+esc(nm)+'의 전성기예요. 그 10년에 크게 움직이고, '+lo.d.r[0]+'–'+lo.d.r[1]+'세에는 지키는 쪽을 고르세요.'+(good[0]?' 가까운 때로는 <b>'+good[0].y+'년</b>을 눈여겨보세요.':'')+'</p>';
+  if(bad.length)a+='<p><b>'+(k==='love'?'관계가 흔들리기 쉬운 해':k==='work'?'일이 흔들리기 쉬운 해':k==='child'?'자녀 일로 마음 쓸 해':'공부가 흔들리기 쉬운 해')+'</b> · '+bad.map(o=>o.y+'년('+o.age+'세)').join(', ')+'. 이때는 큰 결정을 미루고 대화를 늘리세요.</p>';
+  a+='<div><h3>이렇게 하면 운이 커져요</h3><p>'+esc(C.tips[0])+'</p></div><p>'+C.tips.slice(1).map(esc).join('</p><p>')+'</p><p>평생으로는 <b>'+hi.d.r[0]+'–'+hi.d.r[1]+'세</b>가 '+esc(nm)+'의 전성기예요. 그 구간에 크게 움직이고, '+lo.d.r[0]+'–'+lo.d.r[1]+'세에는 지키는 쪽을 고르세요.'+(good[0]?' 가까운 때로는 <b>'+good[0].y+'년</b>을 눈여겨보세요.':'')+'</p>';
   P.push(['조심할 점과 조언','마지막으로 '+nm+'을 잘 쓰는 방법이에요.',a]);
   return P}
 function openFieldBook(k){if(!A||!YD)return;if(!FB)MAINCH=CH;FB=k;const P=fbHTML(k);
