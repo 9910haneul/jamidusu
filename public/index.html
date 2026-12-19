@@ -443,6 +443,8 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 #land [hidden]{display:none!important}
 .ymon h3{margin:18px 0 6px}.ymon .ymg svg{width:100%;height:auto;display:block;max-width:640px}
 .ymon .ymlist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.ymon li{border-top:1px dashed #2f3f60;padding-top:6px}
+.lockbox{border:1px solid rgba(232,196,118,.45);background:rgba(232,196,118,.07);border-radius:16px;padding:16px 18px;font-family:"Noto Sans KR",sans-serif;font-size:15px;line-height:1.7}.lockbox .lk-t{color:#e8c476;font-weight:700;font-size:17px}.lockbox ul{margin:.4em 0;padding-left:1.2em;color:#c9d1ea}.lockbox .lk-p{color:#c9d1ea;font-size:14px}.lockbox .lk-p b{color:#e8c476}.lockbox .cta{display:block;width:100%;margin-top:10px;background:#e8c476;color:#241a04;border:0;border-radius:14px;padding:14px;font-weight:900;font-size:15px;cursor:pointer}
+#land .lk-p{font-size:13px;color:var(--sub);margin:12px 0 0}#land .lk-p b{color:var(--gold)}
 .ymon .tag-good,.ymon .tag-bad{font-size:12px;border-radius:999px;padding:1px 8px;font-weight:700}.ymon .tag-good{background:#e8c476;color:#241a04}.ymon .tag-bad{border:1px solid #9ab8ff;color:#9ab8ff}
 /* v2: 시각 모름 구간, 점수 근거, 장 바로가기, 요약 한 장 */
 #land .bandpick{margin:4px 0 6px}#land .band4 button{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:6px 2px}#land .band4 button small{font-size:10.5px;font-weight:500;opacity:.8}
@@ -523,6 +525,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
     </div>
     <div class="teaser-line" id="lTaste"></div>
     <section class="card book-card" id="lBook"></section>
+    <p class="err" id="lPayMsg" role="status"></p><div id="lPayHold"></div>
     <h3 class="sec-t">요약 한 장 저장·공유</h3>
     <div class="share-card" id="lShare"></div>
     <div class="share-btns three"><button type="button" class="btn-share" id="lSaveBtn">이미지로 저장</button><button type="button" class="btn-copy" id="lShareBtn">공유하기</button><button type="button" class="btn-copy" id="lCopyBtn">문구 복사</button></div>
@@ -1095,7 +1098,31 @@ async function initAuth(){if(!SB){drawAcct();return}
 const TOSS_CK='test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm';
 let PRICE=3900,WG=null,BOOT=null;const PK='zwds-pending';
 const inpOf=v=>({cal:v.cal,date:v.date,time:v.notime?'':v.time,sex:v.sex,leap:!!v.leap,kst:v.kst!==false,city:v.city||'',notime:!!v.notime,band:v.notime?'':(v.band||'')});
-const paid=v=>CLOUD.some(x=>hlabel(x)===hlabel(v));
+const openKey=v=>hlabel(inpOf(v.band&&BANDS[v.band]?{...v,time:BANDS[v.band].t[1]}:v));
+const paid=v=>CLOUD.some(x=>openKey(x)===openKey(v));
+// ===== 복채(유료) 구조 =====
+// PAY_ON=false: 무료 기간. 잠긴 장(3~8장)은 "지금은 무료로 열기"를 누르면 바로 열린다.
+// PAY_ON=true 로 바꾸면: 카카오 로그인 → 토스 결제(복채 PRICE원) → 서버 승인 → 결제한 명반만 열린다. (setup_pay.sql, confirm-payment 함수 필요)
+const PAY_ON=false;
+const FREE_CH=new Set([0,1]);   // 무료로 보여 주는 장: 1장 나의 명반, 2장 한눈에 보기
+const OPENK='zwds-open';
+const openList=()=>{try{return JSON.parse(localStorage.getItem(OPENK)||'[]')}catch(x){return[]}};
+let OPEN=false;
+function isOpen(v,sample){if(sample)return true;if(!v)return false;return PAY_ON?paid(v):openList().includes(openKey(v))}
+const isLocked=k=>!OPEN&&!NT&&!FREE_CH.has(k);
+function lockEl(){const d=mk('div','lockbox');const L=CHT.filter((_,k)=>!FREE_CH.has(k));
+  d.innerHTML='<div class="lk-t">🔒 여기부터는 복채를 놓으면 열려요</div><p>1·2장은 무료로 보여 드려요. 아래 장들은 전체 풀이에서 이어져요.</p><ul>'+L.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+priceLine()+'<button type="button" class="cta" data-unlock>'+unlockLabel()+'</button>';return d}
+function priceLine(){return PAY_ON?'<p class="lk-p">복채 <b>'+PRICE.toLocaleString()+'원</b> · 한 번 놓으면 이 명반은 언제든 다시 볼 수 있어요</p>':'<p class="lk-p">복채 <s>'+PRICE.toLocaleString()+'원</s> <b>지금은 무료</b> · 무료 기간이 끝나면 유료로 바뀌어요</p>'}
+const unlockLabel=()=>PAY_ON?'복채 '+PRICE.toLocaleString()+'원 놓고 전체 풀이 열기':'무료로 전체 풀이 열기';
+function payMsg(t){const e=$('lPayMsg');if(e)e.textContent=t||''}
+async function unlock(){const v=LAND&&LAND.v;if(!v)return;
+  if(!PAY_ON){const l=openList().filter(x=>x!==openKey(v));l.unshift(openKey(v));try{localStorage.setItem(OPENK,JSON.stringify(l.slice(0,50)))}catch(x){}OPEN=true;afterOpen();return}
+  if(!SB){payMsg('지금은 결제를 할 수 없어요. 잠시 뒤 다시 해 주세요.');return}
+  cur=v;if(!ME){savePend();payMsg('카카오로 로그인하면 바로 복채 화면이 열려요.');kakaoLogin();return}
+  if(document.body.classList.contains('reading')){history.pushState(null,'',location.pathname);chatView()}
+  await loadPrice();$('lPayHold').appendChild($('paybox'));openPay()}
+function afterOpen(){const reading=document.body.classList.contains('reading');if(LAND)renderLanding(LAND.v,LAND.sample);if(CH.length&&reading)layout();if(!reading)reveal()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-unlock]')){e.preventDefault();unlock()}});
 const kakaoLogin=()=>SB.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname}});
 function savePend(){try{sessionStorage.setItem(PK,JSON.stringify(inpOf(cur)))}catch(x){}}
 function getPend(){try{return JSON.parse(sessionStorage.getItem(PK)||'null')}catch(x){return null}}
@@ -1105,7 +1132,7 @@ async function openPay(){const box=$('paybox');$('price').textContent=PRICE.toLo
     await WG.setAmount({currency:'KRW',value:PRICE});
     if(!openPay.drawn){await Promise.all([WG.renderPaymentMethods({selector:'#payment-method',variantKey:'DEFAULT'}),WG.renderAgreement({selector:'#agreement',variantKey:'AGREEMENT'})]);openPay.drawn=1}
     box.scrollIntoView({behavior:'smooth',block:'start'})}
-  catch(e){console.error(e);box.hidden=true;bot('복채 상을 펴는 데 문제가 생겼구나. 잠시 뒤 다시 해 보렴.',['복채 내기'])}}
+  catch(e){console.error(e);box.hidden=true;payMsg('결제 화면을 여는 데 문제가 생겼어요. 잠시 뒤 다시 해 주세요.')}}
 async function payNow(){if(!ME||!WG)return;const b=$('paybtn');b.disabled=true;
   const oid='cs'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
   const {error}=await SB.from('payments').insert({order_id:oid,amount:PRICE,input:inpOf(cur)});
@@ -1118,11 +1145,11 @@ async function resume(){const q=new URLSearchParams(location.search),pay=q.get('
   if(pay){history.replaceState(null,'',location.pathname+location.hash);
     if(pay==='ok'&&ME){st=4;await bot('놓아 준 복채를 확인하고 있단다…',[],300);
       const {data,error}=await SB.functions.invoke('confirm-payment',{body:{paymentKey:q.get('paymentKey'),orderId:q.get('orderId'),amount:+q.get('amount')}});
-      if(error||!data||!data.ok){let m='';try{m=(await error.context.json()).error||''}catch(x){}console.error(error,data);cur=pend||{};st=pend?7:0;
-        return bot('복채가 제대로 놓이지 않았구나.'+(m?' ('+m+')':'')+(pend?'\n다시 해 볼까?':''),pend?['복채 내기']:[])}
-      try{sessionStorage.removeItem(PK)}catch(x){}await loadCloud();drawAcct();cur=inpOf(data.input);setv(cur);return showResult()}
-    if(pend){cur=pend;st=7;return bot('복채 놓기를 멈췄구나. 마음이 정해지면 다시 하렴.',['복채 내기'])}return}
-  cur=pend;try{sessionStorage.removeItem(PK)}catch(x){}setv(cur);return showResult()}
+      if(error||!data||!data.ok){let m='';try{m=(await error.context.json()).error||''}catch(x){}console.error(error,data);if(pend){setForm(pend);landGo(pend)}
+        return payMsg('복채가 제대로 놓이지 않았어요.'+(m?' ('+m+')':'')+' 다시 해 주세요.')}
+      try{sessionStorage.removeItem(PK)}catch(x){}await loadCloud();drawAcct();const v=inpOf(data.input);setForm(v);landGo(v);return}
+    if(pend){setForm(pend);landGo(pend);payMsg('복채 놓기를 멈췄어요. 마음이 정해지면 다시 눌러 주세요.')}return}
+  try{sessionStorage.removeItem(PK)}catch(x){}setForm(pend);landGo(pend);if(PAY_ON&&!paid(pend)){$('lPayHold').appendChild($('paybox'));await loadPrice();openPay()}}
 $('paybtn').onclick=payNow;$('restart').onclick=()=>answer('처음부터');$('restart2').onclick=()=>{history.pushState(null,'',location.pathname);chatView();setTimeout(()=>$('lForm').scrollIntoView({block:'start'}),30)};$('paycancel').onclick=()=>{$('paybox').hidden=true};
 const KEYH='zwds-history';
 const hist=()=>{if(ME)return CLOUD;try{return JSON.parse(localStorage.getItem(KEYH)||'[]')}catch(x){return[]}};
@@ -1193,7 +1220,7 @@ async function showResult(){
   $('paybox').hidden=true;st=4;await bot('네가 태어나던 밤, 일곱 별이 어디를 비추고 있었는지 보자꾸나…',[],900);
   if(!run(cur,false)){cur={};st=0;return bot('이 날로는 별자리가 맞춰지지 않는구나. 다시 한 번 일러 주렴.\n예: '+EX)}
   try{localStorage.setItem(KEY,JSON.stringify(cur))}catch(x){}
-  addHist(cur);if(ME&&!paid(cur))saveCloud(cur);
+  addHist(cur);if(ME&&!PAY_ON&&!paid(cur))saveCloud(cur);
   if(NT){const sh=byHour(a=>sihuaOf(a).join('|'));
     await bot('시각을 모르니 명궁 자리는 비출 수가 없구나. 태어난 시각을 모르면 명궁과 시주 관련 풀이는 참고용으로만 봐 주렴.',[],900);
     if(sh.length===1)await bot('그래도 태어난 해로 정해지는 생년사화는 볼 수 있단다. '+sh[0].v.split('|').map((n,k)=>n+' 화'+'록권과기'[k]).join(', ')+'이란다.',[],900);
@@ -1324,6 +1351,7 @@ let USED=new Set();
 function layout1(){USED=new Set();
   const cur=BP[pgI]?+BP[pgI].dataset.ch:0;$('stage').innerHTML='';BP=[];
   CH.forEach((ch,k)=>{let pb=newPage(ch,k,true);pb.appendChild(mk('div','chap','제'+(k+1)+'장'));const h=mk('h2','ct');h.textContent=ch.t;pb.appendChild(h);pb.appendChild(ch.introEl);
+    if(isLocked(k)){pb.appendChild(lockEl());BP[BP.length-1].classList.remove('on');return}
     const over=()=>{const l=pb.lastElementChild;if(!l)return false;const r=pb.getBoundingClientRect(),q=l.getBoundingClientRect();return q.bottom-r.top>pb.clientHeight-8||pb.scrollHeight>pb.clientHeight+1};
     const fill=()=>{if(ch.scroll||ch.free)return;[...pb.querySelectorAll('.unit')].forEach(w=>{if(!w._more)return;while(w._more.length){const t=w._more[0];if(USED.has(t)){w._more.shift();continue}const p=mk('p','more');p.textContent=t;w.appendChild(p);if(over()){p.remove();break}USED.add(t);w._more.shift()}})};
     const turn=()=>{fill();BP[BP.length-1].classList.remove('on');pb=newPage(ch,k,false)};
@@ -1336,7 +1364,7 @@ function layout1(){USED=new Set();
           mv.forEach(x=>x.remove());if(!w.children.length)w.remove();turn();const w2=mk('div','unit');w2._more=w._more;w._more=null;pb.appendChild(w2);mv.forEach(x=>w2.appendChild(x));w=w2}})});
     fill();BP[BP.length-1].classList.remove('on')});
   BP.forEach((p,i)=>p.querySelector(':scope>.pn').textContent='— '+(i+1)+' —');
-  pgI=Math.max(0,BP.findIndex(p=>+p.dataset.ch===cur));$('toc').innerHTML=CH.map((c,k)=>'<button type="button" data-k="'+k+'">'+(k+1)+'. '+c.t+'</button>').join('');show(pgI,true)}
+  pgI=Math.max(0,BP.findIndex(p=>+p.dataset.ch===cur));$('toc').innerHTML=CH.map((c,k)=>'<button type="button" data-k="'+k+'">'+(isLocked(k)?'🔒 ':'')+(k+1)+'. '+c.t+'</button>').join('');show(pgI,true)}
 function show(i,quiet){if(i<0||i>=BP.length)return;BP.forEach(p=>p.classList.remove('on'));BP[i].classList.add('on');pgI=i;const ch=+BP[i].dataset.ch;
   $('prev').disabled=i===0;$('next').disabled=i===BP.length-1;$('pinfo').textContent=(i+1)+' / '+BP.length+'쪽 · '+CH[ch].t;
   [...$('toc').children].forEach((b,k)=>b.classList.toggle('on',k===ch));const cb=$('toc').children[ch];if(cb)$('toc').scrollLeft=cb.offsetLeft-60;
@@ -1395,7 +1423,7 @@ const firstSent=t=>(String(t||'').match(/^[^.]*\./)||[t||''])[0];
 const mainStarOf=n=>{const p=palBy(n);if(!p)return null;const m=mainOf(idxOf(p));return m.st.length?m.st[0].name:null};
 const vLabel=v=>v.date.replace(/-/g,'.')+' · '+(v.cal==='lunar'?(v.leap?'음력(윤달)':'음력'):'양력')+' · '+(v.notime||!v.time?'시간 모름':v.band&&BANDS[v.band]?BANDS[v.band].n+' 중 '+tKo(v.time,v.band)+'(예시)':v.time.replace(/:(\d)$/,':0$1'))+' · '+(v.sex==='女'?'여성':'남성');
 let LAND=null;
-function renderLanding(v,sample){LAND={v,sample};$('lResult').classList.remove('hidden');$('lBandNote').hidden=true;const who=esc(vLabel(v))+(sample?' · 예시 결과':'');
+function renderLanding(v,sample){LAND={v,sample};OPEN=isOpen(v,sample);payMsg('');$('lResult').classList.remove('hidden');$('lBandNote').hidden=true;const who=esc(vLabel(v))+(sample?' · 예시 결과':'');
   if(v.notime||NT){YD=null;$('lGraph').innerHTML=monthSVG(null);$('lBlur').hidden=false;$('lBlurTxt').innerHTML='태어난 시간을 넣으면<br>그래프가 열려요';$('lTeaserTag').textContent='시간 모름';
     $('lQ').innerHTML='월별 흐름과 점수는 명궁 자리에서 나와서, <b>태어난 시간</b>이 있어야 계산할 수 있어요.';
     const sh=NT?byHour(a=>sihuaOf(a).join('|')):[];
@@ -1418,7 +1446,7 @@ function renderLanding(v,sample){LAND={v,sample};$('lResult').classList.remove('
     '<div class="bars">'+F.map(f=>'<div class="bar-row"><span class="nm">'+f[0]+'</span><div class="track"><div class="fill '+f[2]+'" style="width:'+f[1]+'%"></div></div><span class="val">'+f[1]+'</span></div>').join('')+'</div>'+
     '<p class="free-note">점수는 별 배치로 계산한 참고값이에요(50점이 보통). <b style="color:var(--ink)">왜 이런 점수가 나왔는지</b>는 전체 풀이 5장 분야별 운에, <b style="color:var(--ink)">달마다 무엇을 조심하면 좋은지</b>는 4장에 근거와 함께 적어 두었어요.</p>';
   taste('year');
-  $('lBook').innerHTML='<h3>책처럼 긴 전체 풀이</h3><ul class="includes"><li><span class="ck">✓</span><span><b>명반 그림과 열두 궁 풀이</b> — 궁마다 별과 뜻을 하나씩</span></li><li><span class="ck">✓</span><span><b>'+LY+'년 월별 흐름</b> — 달마다 머무는 궁과 점수</span></li><li><span class="ck">✓</span><span><b>인생 그래프</b> — 10년 단위 대한 흐름</span></li><li><span class="ck">✓</span><span><b>분야별 운과 나와 맞는 꽃</b></span></li></ul><button type="button" class="cta" data-read>전체 풀이 펼치기</button><p class="cta-sub">지금은 무료로 열려요</p>';
+  $('lBook').innerHTML='<h3>책처럼 긴 전체 풀이</h3><ul class="includes"><li><span class="ck">✓</span><span><b>명반 그림과 열두 궁 풀이</b> — 궁마다 별과 뜻을 하나씩</span></li><li><span class="ck">✓</span><span><b>'+LY+'년 월별 흐름</b> — 달마다 머무는 궁과 점수</span></li><li><span class="ck">✓</span><span><b>인생 그래프</b> — 10년 단위 대한 흐름</span></li><li><span class="ck">✓</span><span><b>분야별 운과 나와 맞는 꽃</b></span></li></ul>'+(OPEN?'<button type="button" class="cta" data-read>전체 풀이 펼치기</button><p class="cta-sub">'+(LAND.sample?'예시 결과는 전부 열려 있어요':'이 명반은 열려 있어요')+'</p>':priceLine()+'<button type="button" class="cta" data-unlock>'+unlockLabel()+'</button><button type="button" class="sample" data-read>1·2장 먼저 무료로 보기</button>');
   $('lShare').innerHTML='<div class="sc-top">✦ 칠 성 · 자 미 두 수 ✦</div><div class="sc-star">'+esc(c.label)+'의 사람</div><div class="sc-score">'+YD.total+'<small>점</small></div><p class="sc-line">'+LY+'년 '+top[0]+' '+top[1]+'점, 운이 가장 크게 열리는 달은 '+bm+'월.<br>당신 명반 중심별은 뭐예요?</p><div class="sc-kw">'+kws.map(k=>'<span>#'+esc(k)+'</span>').join('')+'</div><div class="sc-foot">무료로 내 명반 보기 → <b>chilseong.pages.dev</b></div>';
   LAND.sum={label:c.label,han:c.han,total:YD.total,kws,F,line,bm,wm:YD.worst.m,top,band:v.band&&BANDS[v.band]?tKo(v.time,v.band)+'으로 계산한 예시 (태어난 시각 모름)':''};
   if(LAND.sum.band)$('lShare').insertAdjacentHTML('beforeend','<div class="sc-band">'+esc(LAND.sum.band)+'</div>');
@@ -1430,7 +1458,7 @@ function taste(t){[...$('lChips').children].forEach(b=>b.classList.toggle('on',b
   else{const G={money:['재백',MONEY,'재물운'],love:['부처',LOVE,'연애운'],work:['관록',JOB,'직업운']}[t];const b=YD.fm(G[0]),st=mainStarOf(G[0]);
     s=G[2]+'이 가장 좋은 달은 <b>'+(b?b.m:'?')+'월</b>이에요. '+(st?(t==='work'?'어울리는 일은 '+esc(G[1][st]||'')+'.':esc(firstSent(G[1][st]))):'')+' 자세한 풀이와 점수 근거는 전체 풀이 5장에 있어요.<br><button type="button" class="jump" data-ch="4">분야별 운 보기 (5장) →</button>'}
   $('lTaste').innerHTML='<b>맛보기</b> · '+s}
-function stickyFor(){const b=$('lStickyBtn'),n=document.querySelector('#lSticky .price-note');if(LAND){b.textContent='전체 풀이 펼치기';n.innerHTML='<b>무료</b>지금은 전부'}else{b.textContent='내 명반 무료로 보기';n.innerHTML='<b>무료</b>요약 카드까지'}}
+function stickyFor(){const b=$('lStickyBtn'),n=document.querySelector('#lSticky .price-note');if(LAND&&OPEN){b.textContent='전체 풀이 펼치기';n.innerHTML='<b>열림</b>이 명반 전체'}else if(LAND){b.textContent=unlockLabel();n.innerHTML=PAY_ON?'<b>'+PRICE.toLocaleString()+'원</b>복채':'<b>무료</b>지금은 무료 기간'}else{b.textContent='내 명반 무료로 보기';n.innerHTML='<b>무료</b>요약 카드까지'}}
 // 2027년 월별 흐름 (책 3장에 들어감)
 function drawYMon(){if(!A){$('ymon').innerHTML='';return}const D=YD||yearData();
   const li=o=>{const p=A.palaces[o.i];return '<li><b>'+o.m+'월</b> · '+esc(pname(p))+'의 달 · '+o.v+'점'+(o===D.best?' <span class="tag-good">가장 열리는 달</span>':o===D.worst?' <span class="tag-bad">조심할 달</span>':'')+'<br><span class="lg">'+esc(firstSent(PAL[p.name.replace('궁','')]||PAL[p.name]||''))+'</span></li>'};
@@ -1464,14 +1492,14 @@ function landRead(){const e=$('lErr');e.textContent='';const bd=$('lBirth').valu
   return {cal,date:y+'-'+mo+'-'+d,time:notime?'':band?BANDS[band].t[1]:tm.split(':').map(Number).join(':'),sex:segVal('lSex')||'女',leap:cal==='lunar'&&$('lLeap').checked,kst:$('lKst').checked,city,notime,band}}
 function landGo(v,sample){if(!run(v,!!sample&&false)){$('lErr').textContent='이 날짜로는 명반을 그리지 못했어요. 날짜를 다시 확인해 주세요.';return}
   cur=v;$('kst').checked=v.kst!==false;
-  if(!sample){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(x){}addHist(v);if(ME&&!paid(v))saveCloud(v);drawRecent()}
+  if(!sample){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(x){}addHist(v);if(ME&&!PAY_ON&&!paid(v))saveCloud(v);drawRecent()}
   renderLanding(v,sample);setTimeout(()=>$('lResult').scrollIntoView({behavior:'smooth',block:'start'}),60)}
 $('lGo').onclick=()=>{const v=landRead();if(v)landGo(v)};
 $('lSample').onclick=()=>landGo({cal:'solar',date:'1997-6-14',time:'9:30',sex:'女',leap:false,kst:true,city:''},true);
 $('lChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)taste(b.dataset.t)});
 $('lResult').addEventListener('click',e=>{const j=e.target.closest('[data-ch]');if(j){openCh(+j.dataset.ch);return}if(e.target.closest('[data-read]'))reveal()});
 (function(){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target)});$('lSticky').classList.toggle('off',seen.size>0)},{threshold:0});['lForm','lResult','lShare'].forEach(id=>{const el=$(id);if(el)io.observe(el)})})();
-$('lStickyBtn').onclick=()=>{if(LAND)reveal();else $('lForm').scrollIntoView({behavior:'smooth',block:'start'})};
+$('lStickyBtn').onclick=()=>{if(LAND&&!OPEN)unlock();else if(LAND)reveal();else $('lForm').scrollIntoView({behavior:'smooth',block:'start'})};
 async function shareText(copyOnly){const t=LAND&&LAND.share;if(!t)return;
   if(!copyOnly&&navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(t);$('lCopied').textContent='문구를 복사했어요. 친구에게 붙여 넣어 보내세요.'}catch(e){$('lCopied').textContent=t}}
