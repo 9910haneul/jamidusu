@@ -635,7 +635,7 @@ const STARK={
 '칠살':'씩씩하고 겁이 없어요. 하고 싶은 건 꼭 해야 해서 부딪히기도 하지만, 한번 마음먹으면 끝까지 해내요.',
 '파군':'에너지가 넘치고 새로운 걸 좋아해요. 물건을 잘 망가뜨리거나 이사·전학 같은 변화가 생기기 쉬워요.'};
 const MINOR={'좌보':'g','우필':'g','문창':'g','문곡':'g','천괴':'g','천월':'g','록존':'g','천마':'g','경양':'b','타라':'b','화성':'b','영성':'b','지공':'b','지겁':'b'};
-const MINTXT={'좌보':'좌보(돕는 사람)','우필':'우필(돕는 사람)','문창':'문창(학문·문서)','문곡':'문곡(재능·말솜씨)','천괴':'천괴(귀인)','천월':'천월(귀인)','록존':'록존(안정된 재물)','천마':'천마(이동·활동)','경양':'경양(다툼·부상)','타라':'타라(지연)','화성':'화성(급한 폭발)','영성':'영성(은근한 압박)','지공':'지공(공허·손실)','지겁':'지겁(물질 손실)'};
+const MINTXT={'좌보':'좌보(돕는 사람)','우필':'우필(돕는 사람)','문창':'문창(학문·문서)','문곡':'문곡(재능·말솜씨)','천괴':'천괴(귀인)','천월':'천월(귀인)','록존':'록존(안정된 재물)','천마':'천마(이동·활동)','경양':'경양(다툼·부상)','타라':'타라(지연)','화성':'화성(급한 폭발)','영성':'영성(은근한 압박)','지공':'지공(내가 써서 나가는 돈·공허)','지겁':'지겁(남 때문에 잃는 것)'};
 const PAL={'명궁':'나 자신의 성격, 기질, 외모예요. 모든 판단의 기준이 되는 궁이에요.','형제':'형제와 동료, 친구 같은 같은 세대의 관계예요. 어머니로도 봐요.','부처':'배우자와 연애, 결혼, 이성을 대하는 태도예요.','자녀':'자녀와 후배, 제자, 아랫세대와의 인연이에요.','재백':'현금과 돈을 버는 방식, 버는 규모예요.','질액':'몸과 건강, 질병과 사고예요.','천이':'바깥 활동과 이동, 여행, 사회에서의 모습이에요.','노복':'친구, 동료, 아랫사람, 거래처와의 관계예요.','관록':'일과 직업, 학업, 일하는 방식이에요.','전택':'집과 부동산, 사는 환경이에요.','복덕':'정신세계와 즐거움, 마음의 여유, 재물을 쌓는 창고예요.','부모':'부모와 윗사람, 문서와 공부의 인연이에요.'};
 // 용어 풀이: 책에서 처음 나오는 자리에만 괄호로 붙이고, 한눈에 보기 맨 앞에 표로 모아 둔다
 const GLOSS=[['명궁','인생의 기본 자리, 가장 먼저 보는 궁'],['생년사화','태어난 해의 천간에 따라 네 별에 붙는 화록·화권·화과·화기'],['대한','10년 단위로 바뀌는 큰 운의 구간'],['유년','해마다 보는 한 해의 운'],['삼방사정','한 궁과 맞은편 궁, 네 칸씩 떨어진 두 궁을 함께 보는 묶음']];
@@ -677,6 +677,24 @@ function build(v){
   return {a:iztro.astro.bySolar(ds,hourIdx(t.getUTCHours(),t.getUTCMinutes()),v.sex,true,'ko-KR'),ds,t};
 }
 let A=null,sel=null,NT=null,BANDV=null;
+// 잡성 이름이 귀인 천월(天鉞)·주성 천상(天相)과 겹치는 것: 잡성 쪽에 한자를 붙여 구분
+// 14주성을 『봉신연의』 인물에 빗댄 이야기 (월정 강의 정리)
+const LEGEND={'자미':['백읍고','존귀함을 맡은 별이에요. 품격 있고 자존심이 세지만 귀가 얇고 마음이 여려서, 곁에서 돕는 별이 있어야 크게 쓰여요.'],'천기':['강태공','지혜와 전략의 별이에요. 늦게 인정받는 만발형이라, 과정을 거치고 숙련된 뒤에 빛나요. 손재주와 기술의 뜻도 있어요.'],'태양':['비간','모두를 고루 비추는 광명정대의 별이에요. 원칙을 지키고 대중 앞에 서는 일, 이름을 알리는 일에 강해요.'],'무곡':['무왕','재물과 무용의 별이에요. 노력한 만큼 얻는 실속 있는 돈이고, 끝까지 해내는 실천력이 있지만 고독할 수 있어요.'],'천동':['문왕','복과 조화의 별이에요. 온순하고 잘 어울리며 편안함을 누리지만, 끝까지 밀어붙이는 힘은 약한 편이에요.'],'염정':['비중','관록과 집착의 별이에요. 좋게 나오면 조직에서 권위를 얻고, 화기·살성을 만나면 관재·구설을 조심해야 해요.'],'천부':['강황후','재물 창고와 자비의 별이에요. 마음이 넉넉해 어려움을 잘 견디고, 땅·부동산과 인연이 있어요.'],'태음':['가부인','청결과 집(전택)의 별이에요. 감성과 예술적 영감이 풍부하고, 어머니와 여성 가족을 뜻하기도 해요.'],'탐랑':['달기','욕망과 재능, 사교성의 별이에요. 주변에 도화성이 많으면 화려한 재능으로, 공망성이 많으면 종교·철학으로 흘러요.'],'거문':['마천금','말과 시비의 별이에요. 좋게 나오면 핵심을 짚는 말솜씨와 연구력, 나쁘게 나오면 구설이에요.'],'천상':['문태사','충성과 도장의 별이에요. 문서·시험·인증과 인연이 있고, 옆에서 보좌하는 자리에서 빛나요. 양옆 궁의 영향을 크게 받아요.'],'칠살':['황비호','전쟁과 돌파의 별이에요. 저돌적이고 속전속결이라, 잘 다스리면 명마가 되고 못 다스리면 다치기 쉬워요.'],'천량':['이정','수명과 어른의 별이에요. 흉을 만나 길로 바꾸는 힘이 있어, 고생을 지나 덕을 베푸는 어른이 돼요.'],'파군':['주왕','소모와 파격의 별이에요. 낡은 틀을 깨는 창조성과 추진력이 있고, 동업·겸업처럼 나뉘는 일과 인연이 있어요.']};
+const adjName=n=>n==='천월'?'천월(月)':n==='천상'?'천상(傷)':n;
+// ===== 올해 사화가 건드리는 궁 (이두식 녹기법 기본: 록=발생, 기=결과, 대한 내궁·외궁으로 길흉) =====
+const LNW={'명궁':'나 자신','형제':'형제·어머니·친구·동료, 함께하는 일(협력·동업)','부처':'배우자·연인, 이성 관계','자녀':'자녀·아랫사람·제자, 반려동물','재백':'돈의 출입과 씀씀이','질액':'몸과 건강, 물건의 고장·수리','천이':'이동·이사·여행, 바깥 활동','노복':'친구·동료·인간관계','관록':'직장·사업, 기관·조직에서 받는 대우','전택':'사는 집·부동산·일터','복덕':'마음먹은 생각, 정신적 즐거움, 조상과 집안 일','부모':'부모·윗사람·거래처, 국가 기관과 문서'};
+const LINE=n=>({'명궁':'명천','천이':'명천','형제':'형노','노복':'형노','부처':'부관','관록':'부관','자녀':'자전','전택':'자전','재백':'재복','복덕':'재복','질액':'부질','부모':'부질'})[n.replace('궁','')==='명'?'명궁':n.replace(/궁$/,'')]||'';
+const INNER=new Set(['명천','재복','부관']);
+const HUA4={'록':['화록','일이 시작되는 자리(발생)예요.',' 쪽에서 돈이나 기회가 들어오고 새 일이 시작되기 쉬워요.'],'권':['화권','힘이 실리는 자리예요.',' 쪽에서 주도권을 쥐고 밀어붙이게 돼요. 고집이 세지는 것만 조심해요.'],'과':['화과','이름이 나는 자리예요.',' 쪽에서 평판이 좋아지거나 시험·문서·계약 일이 순하게 풀려요.'],'기':['화기','일이 귀결되는 자리(결과)예요.',' 쪽에 신경 쓸 일이 생기거나 매듭지어야 할 일이 와요. 무리하게 벌이기보다 정리하는 쪽이 좋아요.']};
+function yearHua(){const Y=A.horoscope(LY+'-7-1'),yn=Y.yearly,dn=Y.decadal;const pk2=n=>String(n).replace(/궁$/,'')==='명'?'명궁':String(n).replace(/궁$/,'');
+  const st=yn.heavenlyStem+yn.earthlyBranch;const out=[];
+  const mi=yn.index,nat=pk2(A.palaces[mi].name),dec=pk2(dn.palaceNames[mi]);
+  out.push('<p><b>올해의 무대</b> · '+LY+'년('+esc(st)+'년)의 유년 명궁(한 해의 중심 자리)은 타고난 명반의 <b>'+esc(pname(A.palaces[mi]))+'</b> 자리예요. 그래서 올해는 '+esc(LNW[nat]||nat)+'에 관한 일이 한 해의 중심이 돼요. 이 자리는 지금 대한으로 보면 '+esc(dec==='명궁'?'대한 명궁':dec+'궁')+'이라, '+esc(LNW[dec]||dec)+' 쪽 일과도 함께 움직여요.</p>');
+  (yn.mutagen||[]).forEach((n,h)=>{const i=whereStar(n);if(i<0)return;const k='록권과기'[h],H=HUA4[k],na=pk2(A.palaces[i].name),da=pk2(dn.palaceNames[i]),ln=LINE(da);
+    let t='<p><b>'+H[0]+' · '+esc(n)+' → '+esc(pname(A.palaces[i]))+'</b> · '+H[1]+' '+esc(LNW[na]||na)+H[2];
+    if(k==='록'||k==='기'){const inn=INNER.has(ln);t+=' 대한으로는 '+esc(da==='명궁'?'대한 명궁':da+'궁')+(inn?'(안쪽 궁)':'(바깥 궁)')+'이라 '+(k==='록'?(inn?'들어온 좋은 것이 내 몫으로 남기 쉬워요.':'좋은 것이 나보다 남에게 흘러가기 쉬워요. 베푼 만큼 돌아온다고 보면 돼요.'):(inn?'내가 직접 감당할 일이 생기기 쉬워요.':'내 일보다 주변 사람의 일로 신경 쓰기 쉬워요.'))}
+    out.push(t+'</p>')});
+  return '<div class="ymon"><h3>올해 사화가 건드리는 궁</h3><p class="lg">그해의 천간이 네 별에 화록·화권·화과·화기를 붙여요. 록은 일이 시작되는 자리, 기는 일이 귀결되는 자리로 보고, 지금 대한의 안쪽 궁(명천·재복·부관)인지 바깥 궁(형노·자전·부질)인지로 내 몫인지 남의 몫인지를 가려요.</p>'+out[0]+'</div>'+out.slice(1).map(x=>'<div class="ymon">'+x+'</div>').join('')}
 // 시각 모름: 대략의 구간만 고르면 구간 가운데 시각으로 한 가지 예를 계산한다 (시각은 시진 가운데쯤, 서울 진태양시 기준으로 서로 다른 시진)
 const BANDS={dawn:{n:'새벽',r:'0~6시',t:['1:30','3:30','5:30']},am:{n:'오전',r:'6~12시',t:['7:30','9:30','11:30']},pm:{n:'오후',r:'12~18시',t:['13:30','15:30','17:30']},night:{n:'밤',r:'18~24시',t:['19:30','21:30','23:30']}};
 function tKo(t,b){const [h,m]=String(t).split(':').map(Number);return (b&&BANDS[b]?BANDS[b].n+' ':'')+((h%12)||12)+'시'+(m?' '+m+'분':'')}
@@ -720,7 +738,7 @@ function paginateNT(){const sec=t=>[...$('src').querySelectorAll('section')].fin
 function cellHTML(p,i){
   const ms=p.majorStars.map(s=>'<span>'+esc(s.name)+'</span>'+(s.mutagen?'<span class="hua h'+esc(s.mutagen)+'">'+esc(s.mutagen)+'</span>':'')+dots(s.brightness)).map(x=>'<div class="st">'+x+'</div>').join('')||'<div class="mi b">(공궁)</div>';
   const mn=p.minorStars.map(s=>'<span class="'+(MINOR[s.name]||'g')+'">'+esc(s.name)+'</span>'+(s.mutagen?' <span class="hua h'+esc(s.mutagen)+'">'+esc(s.mutagen)+'</span>':'')).join(' · ');
-  const ad=p.adjectiveStars.map(s=>esc(s.name)).join(' · ');
+  const ad=p.adjectiveStars.map(s=>esc(adjName(s.name))).join(' · ');
   const [c,r]=POS[p.earthlyBranch];
   return '<div class="cell'+(p.name==='명궁'?' me':'')+'" tabindex="0" data-i="'+i+'" style="grid-column:'+c+';grid-row:'+r+'">'+ms+(mn?'<div class="mi">'+mn+'</div>':'')+(ad?'<div class="adj">'+ad+'</div>':'')+
   '<div class="pn"><b>'+esc(pname(p))+(p.isBodyPalace?'<span class="sg"> · 신궁</span>':'')+'</b><span class="x">'+esc(p.heavenlyStem+p.earthlyBranch)+'</span></div><div class="pn" style="border:0;margin:0;padding:0"><span class="dr"><span class="dw">대한 </span>'+esc(p.decadal.range.join('–'))+'</span><span class="x">'+esc(p.changsheng12)+'</span></div></div>';
@@ -760,6 +778,7 @@ function render(){
   const m=A.palaces[mi];const mainM=m.majorStars.length?m.majorStars:A.palaces[(mi+6)%12].majorStars;
   const gj=geju();
   let s=glossTable()+'<div><h3>명궁: '+esc(m.majorStars.length?mainM.map(x=>x.name).join('·'):'공궁 ('+(mainM.map(x=>x.name).join('·')||'-')+' 차성)')+'</h3>'+readPalace(mi)+'</div>';
+  {const lg=mainM.filter(x=>LEGEND[x.name]);if(lg.length)s+='<div><h3>명궁 별의 옛이야기</h3>'+lg.map(x=>'<p><b>'+esc(x.name)+' = '+esc(LEGEND[x.name][0])+'</b> · '+esc(LEGEND[x.name][1])+'</p>').join('')+'<p class="lg">『봉신연의』 인물에 별을 빗댄 옛 설명이에요. 별의 성향을 기억하기 쉽게 돕는 이야기로 봐 주세요.</p></div>'}
   s+='<div><h3>신궁: '+esc(pname(A.palaces[bi]))+'</h3><p>인생 후반에 힘을 싣는 자리예요. '+esc(PAL[A.palaces[bi].name.replace('궁','')]||'')+' 이 영역이 삶의 무게중심이 돼요.</p><p>오행국은 '+esc(A.fiveElementsClass)+'이고, 첫 대한은 '+esc(m.decadal.range[0])+'세에 시작해요.</p></div>';
   s+='<div><h3>격국</h3>'+(gj.length?gj.map(x=>'<p><b>'+esc(x[0])+'</b>: '+esc(x[1])+'</p>').join(''):'<p>뚜렷한 대표 격국은 없어요. 각 궁의 별을 하나씩 읽어 보세요.</p>')+'</div>';
   if(H){const dp=A.palaces[H.decadal.index],yp=A.palaces[H.yearly.index];
@@ -1463,7 +1482,8 @@ function stickyFor(){const b=$('lStickyBtn'),n=document.querySelector('#lSticky 
 function drawYMon(){if(!A){$('ymon').innerHTML='';return}const D=YD||yearData();
   const li=o=>{const p=A.palaces[o.i];return '<li><b>'+o.m+'월</b> · '+esc(pname(p))+'의 달 · '+o.v+'점'+(o===D.best?' <span class="tag-good">가장 열리는 달</span>':o===D.worst?' <span class="tag-bad">조심할 달</span>':'')+'<br><span class="lg">'+esc(firstSent(PAL[p.name.replace('궁','')]||PAL[p.name]||''))+'</span></li>'};
   const grp=[0,4,8].map(k=>'<div class="ymon"><ul class="ymlist">'+D.months.slice(k,k+4).map(li).join('')+'</ul></div>').join('');
-  $('ymon').innerHTML='<div class="ymon"><h3>올해 운세 · '+LY+'년 월별 흐름</h3><div class="ymg">'+monthSVG(D.months,true)+'</div><p class="lg">세로축은 점수예요(100점 만점, 50점이 보통). 달은 양력 15일 무렵에 머무는 궁(유월)을 봐요.</p></div>'+grp+
+  let yh='';try{yh=yearHua()}catch(e){console.error(e)}
+  $('ymon').innerHTML='<div class="ymon"><h3>올해 운세 · '+LY+'년 월별 흐름</h3><div class="ymg">'+monthSVG(D.months,true)+'</div><p class="lg">세로축은 점수예요(100점 만점, 50점이 보통). 달은 양력 15일 무렵에 머무는 궁(유월)을 봐요.</p></div>'+grp+yh+
     '<div class="ymon"><p class="basis"><b>'+D.best.m+'월 '+D.best.v+'점의 근거</b> · '+esc(pname(A.palaces[D.best.i]))+'과 삼방사정 · '+whyHTML(D.best.i,D.best.mm)+'</p><p class="basis"><b>'+D.worst.m+'월 '+D.worst.v+'점의 근거</b> · '+esc(pname(A.palaces[D.worst.i]))+'과 삼방사정 · '+whyHTML(D.worst.i,D.worst.mm)+'</p></div>'}
 // 입력 폼
 function segVal(id){const b=$(id).querySelector('.on');return b?b.dataset.v:''}
