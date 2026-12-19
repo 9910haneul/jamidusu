@@ -435,7 +435,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 #land .recent button{background:transparent;color:var(--sub);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;min-height:34px;font-size:12.5px}
 #land .sec-t{font-family:"Noto Serif KR",serif;font-size:18px;margin:34px 2px 12px;color:var(--ink)}
 #land #lSum{margin-top:30px}
-#land .book-card{margin-top:22px}.menu-card{margin-top:22px}.menu-card h3{margin:0 0 4px;font-family:"Noto Serif KR",serif;font-size:19px}.menu-card .mn-sub{font-size:13px;color:var(--dim);margin:0 0 10px}.mn-row{display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding:11px 0}.mn-row .mn-i{font-size:22px;width:30px;text-align:center}.mn-row .mn-x{flex:1;min-width:0}.mn-row .mn-x b{display:block;font-size:15px}.mn-row .mn-x small{display:block;font-size:12.5px;color:var(--dim)}.mn-row .mn-p{font-size:11.5px;color:var(--dim);text-align:right;white-space:nowrap}.mn-row .mn-p s{opacity:.7}.mn-row button{margin:4px 0 0}.mn-row.on{background:rgba(232,196,118,.07)}#lMenuView{margin-top:4px}#lMenuView .mn-mon{list-style:none;padding:0;margin:8px 0}#lMenuView .mn-mon li{border-top:1px dashed var(--line);padding:6px 0;font-size:13.5px}#lMenuView .mn-mon li small{display:block;color:var(--dim);font-size:12.5px}
+#land .book-card{margin-top:22px}.pb p.decl{margin:.3em 0 .7em;line-height:1.55}.menu-card{margin-top:22px}.menu-card h3{margin:0 0 4px;font-family:"Noto Serif KR",serif;font-size:19px}.menu-card .mn-sub{font-size:13px;color:var(--dim);margin:0 0 10px}.mn-row{display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding:11px 0}.mn-row .mn-i{font-size:22px;width:30px;text-align:center}.mn-row .mn-x{flex:1;min-width:0}.mn-row .mn-x b{display:block;font-size:15px}.mn-row .mn-x small{display:block;font-size:12.5px;color:var(--dim)}.mn-row .mn-p{font-size:11.5px;color:var(--dim);text-align:right;white-space:nowrap}.mn-row .mn-p s{opacity:.7}.mn-row button{margin:4px 0 0}.mn-row.on{background:rgba(232,196,118,.07)}#lMenuView{margin-top:4px}#lMenuView .mn-mon{list-style:none;padding:0;margin:8px 0}#lMenuView .mn-mon li{border-top:1px dashed var(--line);padding:6px 0;font-size:13.5px}#lMenuView .mn-mon li small{display:block;color:var(--dim);font-size:12.5px}
 #land .book-card h3{margin:0;font-family:"Noto Serif KR",serif;font-size:19px}
 #land .btn-share{background:var(--gold);color:#241a04}
 #land .copied{font-size:12.5px;color:var(--mint);text-align:center;min-height:1em;word-break:break-all}
@@ -1155,7 +1155,7 @@ const OPENK='zwds-open';
 const openList=()=>{try{return JSON.parse(localStorage.getItem(OPENK)||'[]')}catch(x){return[]}};
 let OPEN=false;
 function isOpen(v,sample){if(sample)return true;if(!v)return false;return PAY_ON?paid(v):openList().includes(openKey(v))}
-const isLocked=k=>!OPEN&&!NT&&!FREE_CH.has(k);
+let FB=null;const isLocked=k=>!FB&&!OPEN&&!NT&&!FREE_CH.has(k);
 function lockEl(){const d=mk('div','lockbox');const L=CHT.filter((_,k)=>!FREE_CH.has(k));
   d.innerHTML='<div class="lk-t">🔒 여기부터는 복채를 놓으면 열려요</div><p>1장 명반 그림까지는 무료예요. 아래 장들은 전체 풀이에서 이어져요.</p><ul>'+L.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+priceLine()+'<button type="button" class="cta" data-unlock>'+unlockLabel()+'</button>';return d}
 function priceLine(){return PAY_ON?'<p class="lk-p">복채 <b>'+PRICE.toLocaleString()+'원</b> · 한 번 놓으면 이 명반은 언제든 다시 볼 수 있어요</p>':'<p class="lk-p">복채 <s>'+PRICE.toLocaleString()+'원</s> <b>지금은 무료</b> · 무료 기간이 끝나면 유료로 바뀌어요</p>'}
@@ -1307,15 +1307,16 @@ async function showResult(){
 function reveal(){if(location.hash!=='#read')location.hash='read';else readView()}
 function readView(){if(!CH.length){history.replaceState(null,'',location.pathname);return}
   document.body.classList.remove('mine');$('mypage').hidden=true;document.body.classList.add('reading');$('out').hidden=false;
-  $('rtitle').textContent=A?(A.solarDate.replace(/-/g,'.')+' · '+A.time+' 의 명반'+(BANDV?' (시각 모름 예시)':'')):NT?(NT.ds.replace(/-/g,'.')+' · 시각 모름'):'';$('ntbar').hidden=!NT;
+  $('rtitle').textContent=FB?(MENU.find(x=>x[0]===FB)||['','','',''])[2]+(FB==='year'?' 책':' 평생운 책'):A?(A.solarDate.replace(/-/g,'.')+' · '+A.time+' 의 명반'+(BANDV?' (시각 모름 예시)':'')):NT?(NT.ds.replace(/-/g,'.')+' · 시각 모름'):'';$('ntbar').hidden=!NT;
   layout();show(0,true);if(window._goCh!=null){const i=BP.findIndex(p=>+p.dataset.ch===window._goCh);window._goCh=null;if(i>=0)show(i,true)}scrollTo(0,0)}
 function openCh(k){window._goCh=k;reveal()}
 function chatView(){document.body.classList.remove('reading');$('out').hidden=true;
   if(st===5&&!chatView.said){chatView.said=1;bot('다시 보고 싶으면 언제든 "봐볼래"라고 하렴.',['봐볼래'])}}
-function route(){const h=location.hash;if(h!=='#my'){document.body.classList.remove('mine');$('mypage').hidden=true}if(h==='#read')readView();else if(h==='#my')myView();else chatView()}
+function route(){const h=location.hash;if(h!=='#read')fbOff();if(h!=='#my'){document.body.classList.remove('mine');$('mypage').hidden=true}if(h==='#read')readView();else if(h==='#my')myView();else chatView()}
 addEventListener('hashchange',route);
 $('myback').onclick=()=>{history.pushState(null,'',location.pathname);route();scrollTo(0,0)};
-$('back').onclick=()=>{history.pushState(null,'',location.pathname);chatView();scrollTo(0,0)};
+let MAINCH=null;function fbOff(){if(FB){FB=null;if(MAINCH){CH=MAINCH;MAINCH=null;pgI=0;try{layout()}catch(e){console.error(e)}}}}
+$('back').onclick=()=>{history.pushState(null,'',location.pathname);fbOff();chatView();if(LAND)setTimeout(()=>{const e=$('lMenu');if(e)e.scrollIntoView({block:'start'})},50);else scrollTo(0,0)};
 if(location.hash==='#read')history.replaceState(null,'',location.pathname);
 if(location.hash==='#my')setTimeout(route,0);
 
@@ -1386,7 +1387,7 @@ function moreFor(u,k){const out=[];const t=u.map(x=>x.textContent||'').join(' ')
   else if(k===1){const h=u.find(x=>x.tagName==='H3'&&x.textContent!=='이 명반만의 특징')||u.find(x=>x.tagName==='H3');if(h){const key=Object.keys(SUMMORE).find(f=>h.textContent.startsWith(f));if(key)out.push(...SUMMORE[key]);else out.push(SPMORE)}}
   return out}
 function units(el){const out=[];[...el.children].forEach(c=>{
-  if(c.classList.contains('card'))out.push([c]);
+  if(c.classList.contains('card')||c.classList.contains('ymon'))out.push([c]);
   else if(c.tagName==='DIV'&&[...c.children].some(x=>/^(H3|P|UL|HR)$/.test(x.tagName))){let seg=[];[...c.children].forEach(x=>{if(x.tagName==='HR'){if(seg.length)out.push(seg);seg=[]}else if(x.tagName==='SPAN'){const p=mk('p');p.appendChild(x);seg.push(p)}else seg.push(x)});if(seg.length)out.push(seg)}
   else out.push([c])});return out}
 function intros(){const mi=A.palaces.findIndex(p=>p.name==='명궁');const m=A.palaces[mi];const ms=(m.majorStars.length?m.majorStars:A.palaces[(mi+6)%12].majorStars).map(x=>x.name).join('·');
@@ -1399,7 +1400,7 @@ function intros(){const mi=A.palaces.findIndex(p=>p.name==='명궁');const m=A.p
   '마지막으로 열두 개의 방을 하나씩 열어 볼게요. 방마다 어떤 별이 머물고 있는지, 그 별이 무슨 이야기를 하는지 들어 보세요.',
   '명궁의 별마다 어울리는 꽃을 하나씩 골라 두었어요.'+'',
   '이 책을 덮기 전에, 몇 가지만 기억해 주세요.']}
-function paginate(){
+function paginate(){FB=null;MAINCH=null;
   const keep=['bandnote','sample','grid','life','ymon','flow'];keep.forEach(id=>$('src').appendChild($(id)));
   const lg=document.querySelector('.legend'),fl=document.querySelector('label.fl');[lg,fl].forEach(e=>e&&$('src').appendChild(e));
   const g=id=>units($(id));const sec=t=>[...$('src').querySelectorAll('section')].find(x=>x.querySelector('h2').textContent===t);
@@ -1412,7 +1413,7 @@ function paginate(){
   CH=[[BANDV?[$('bandnote')]:[],[$('sample'),$('grid'),lg]],[...g('sum'),...sp],[[$('life')]],[...ym,...g('ages')],g('fields'),g('cards'),g('flow'),refs.map(x=>[x])].map((b,k)=>({t:CHT[k],intro:IN[k],b:b.map(u=>u.filter(Boolean)).filter(u=>u.length),scroll:false,free:k===0||k===2}));
   finishCH();layout();if(document.fonts&&!window._fr){window._fr=1;document.fonts.ready.then(()=>CH.length&&layout())}}
 function finishCH(){CH.forEach(ch=>{ch.introEl=mk('p','intro');ch.introEl.textContent=ch.intro});
-  glossify(CH.flatMap(ch=>[ch.introEl,...ch.b.flat()]))}
+  if(!FB)glossify(CH.flatMap(ch=>[ch.introEl,...ch.b.flat()]))}
 function pageH(){return Math.round(Math.max(480,Math.min(innerHeight*.8,780)))}
 function newPage(ch,k,first){const p=mk('div','bp'+(ch.scroll?' scroll':''));if(ch.free)p.style.minHeight=pageH()+'px';else p.style.height=pageH()+'px';p.dataset.ch=k;
   p.appendChild(mk('div','run',first?'':'제'+(k+1)+'장 · '+ch.t));const pb=mk('div','pb');p.appendChild(pb);p.appendChild(mk('div','pn','— '+(BP.length+1)+' —'));$('stage').appendChild(p);p.classList.add('on');BP.push(p);return pb}
@@ -1426,7 +1427,7 @@ function layout1(){USED=new Set();
     const over=()=>{const l=pb.lastElementChild;if(!l)return false;const r=pb.getBoundingClientRect(),q=l.getBoundingClientRect();return q.bottom-r.top>pb.clientHeight-8||pb.scrollHeight>pb.clientHeight+1};
     const fill=()=>{if(ch.scroll||ch.free)return;[...pb.querySelectorAll('.unit')].forEach(w=>{if(!w._more)return;while(w._more.length){const t=w._more[0];if(USED.has(t)){w._more.shift();continue}const p=mk('p','more');p.textContent=t;w.appendChild(p);if(over()){p.remove();break}USED.add(t);w._more.shift()}})};
     const turn=()=>{fill();BP[BP.length-1].classList.remove('on');pb=newPage(ch,k,false)};
-    ch.b.forEach(u=>{if(!ch.free&&u[0]&&u[0].classList&&u[0].classList.contains('brk')&&pb.querySelector('.unit'))turn();let w=mk('div','unit');w._more=moreFor(u,k);u.forEach(x=>w.appendChild(x));pb.appendChild(w);if(ch.scroll||ch.free)return;
+    ch.b.forEach(u=>{if(!ch.free&&u[0]&&u[0].classList&&u[0].classList.contains('brk')&&pb.children.length>2)turn();let w=mk('div','unit');w._more=FB?[]:moreFor(u,k);u.forEach(x=>w.appendChild(x));pb.appendChild(w);if(ch.scroll||ch.free)return;
       if(!over())return;
       if(pb.querySelectorAll('.unit').length>1||w.querySelector('.gloss,table')||(w.children.length===1&&pb.children.length>1&&w.firstElementChild.tagName==='P')){w.remove();turn();pb.appendChild(w)}
       if(!over())return;
@@ -1534,8 +1535,45 @@ function taste(t){[...$('lChips').children].forEach(b=>b.classList.toggle('on',b
     else s+='<p class="pk-n">재물·연애·직업·건강 가운데 <b>한 분야</b>는 자세한 풀이를 무료로 열어 볼 수 있어요.</p><button type="button" class="jump" data-pick="'+t+'">'+esc(G[2])+'으로 정하고 무료로 열기 →<small class="pk-w">결제처럼, 한 번 열면 바꿀 수 없어요</small></button>'}
   $('lTaste').innerHTML='<b>맛보기</b> · '+s}
 
+
+// ===== 운세 메뉴 책 (분야별 평생운 / 올해 운세) =====
+const FBC={work:{g:'관록',nm:'직업운',dec:['일에서 크게 인정받고 자리가 올라가는 10년이에요.','맡은 일을 꾸준히 쌓아 가는 10년이에요.','일이 자주 바뀌거나 막히기 쉬운 10년이에요. 무리한 이직·창업은 조심해요.'],mon:['일이 잘 풀려요. 중요한 일은 이달에','평소처럼 차근차근 쌓아 가요','일이 꼬이기 쉬워요. 실수 점검하기'],tips:['잘 맞는 일을 오래 하면 운이 커져요. 자주 옮기기보다 한 분야에서 이름을 쌓으세요.','점수가 낮은 10년에는 새로 벌이기보다 실력을 다지는 데 힘을 쓰세요.','점수가 높은 달에 면접·제안·계약처럼 중요한 일을 잡으면 좋아요.'],from:0},
+love:{g:'부처',nm:'연애운',dec:['좋은 인연을 만나거나 관계가 깊어지는 10년이에요.','연애·결혼 생활이 잔잔하게 이어지는 10년이에요.','연인·배우자와 부딪히거나 인연이 엇갈리기 쉬운 10년이에요.'],mon:['인연이 와요. 만남을 미루지 마세요','관계가 잔잔한 달이에요','다투기 쉬워요. 한 번 더 들어 주기'],tips:['좋은 10년에 만난 인연은 오래가기 쉬워요. 그때는 적극적으로 나서 보세요.','어려운 10년에는 큰 결정(결혼·이별)을 서두르지 말고 대화를 늘려요.','점수가 높은 달에 소개팅·고백·기념일 계획을 잡아 보세요.'],from:13},
+child:{g:'자녀',nm:'자식운',dec:['자녀 복이 커지고 자녀 일로 기쁨이 많은 10년이에요.','자녀와 무난하게 지내는 10년이에요.','자녀 일로 마음 쓸 일이 많은 10년이에요. 대화를 늘려 보세요.'],mon:['자녀·후배 일로 기쁜 소식','자녀와 함께할 시간을 내 보세요','자녀 일로 속 쓰기 쉬워요. 기다려 주기'],tips:['자녀궁은 후배·제자·아랫사람으로도 읽어요. 자녀가 없어도 아랫사람 운으로 보세요.','어려운 10년에는 잔소리보다 믿고 기다려 주는 쪽이 관계를 지켜요.','점수가 높은 달에 가족 여행이나 자녀와의 큰 계획을 잡아 보세요.'],from:13},
+study:{g:'부모',nm:'학업운',dec:['공부·시험·자격증에서 성과가 나는 10년이에요.','배움을 꾸준히 이어 가는 10년이에요.','공부가 손에 잘 안 잡히거나 시험운이 약한 10년이에요. 기초를 다져요.'],mon:['시험·공부에 좋은 달','꾸준히 진도 나가기','집중이 흐트러지기 쉬워요. 컨디션 관리'],tips:['학업운은 공부·시험·자격증과 문서 운을 함께 봐요(부모궁·관록궁).','점수가 높은 10년에 시험·자격증·진학 같은 큰 공부를 잡으면 좋아요.','점수가 낮은 달에는 새 진도보다 복습과 실전 연습에 힘을 쓰세요.'],from:0}};
+const lv3=v=>v>=58?0:v<46?2:1;
+function decsOf(){return A.palaces.map((p,i)=>({i,r:p.decadal.range})).filter(d=>d.r[0]<=83).sort((a,b)=>a.r[0]-b.r[0])}
+function decMut(d){try{const yy=+A.solarDate.split('-')[0]+Math.max(d.r[0],1)-1;return A.horoscope(yy+'-6-15').decadal.mutagen}catch(e){return []}}
+function fDecScore(fi,d){let v=palScore(fi,[[decMut(d),1,'대한']]);const set=[fi,(fi+4)%12,(fi+8)%12,(fi+6)%12];if(d.i===fi)v+=4;else if(set.includes(d.i))v+=2;return Math.max(12,Math.min(97,v))}
+function decSVG(pts){const vv=pts.map(o=>o.v),y0=Math.min(...vv,50)-8,y1=Math.max(...vv,50)+8;const W=480,H=190,L=16,Rr=16,T=22,B=30,X=k=>L+(W-L-Rr)*k/Math.max(1,pts.length-1),Y=v=>T+(H-T-B)*(1-(v-y0)/(y1-y0));
+  let g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="10년 단위 흐름"><line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(50)+'" y2="'+Y(50)+'" stroke="#3a4a6c" stroke-dasharray="4 4"/>';
+  g+='<polyline fill="none" stroke="#e8c476" stroke-width="3" points="'+pts.map((o,k)=>X(k)+','+Y(o.v)).join(' ')+'"/>';
+  const hi=Math.max(...pts.map(o=>o.v)),lo=Math.min(...pts.map(o=>o.v));
+  pts.forEach((o,k)=>{g+='<circle cx="'+X(k)+'" cy="'+Y(o.v)+'" r="'+(o.v===hi||o.v===lo?5.5:3.5)+'" fill="'+(o.v===hi?'#ffe9a8':o.v===lo?'#9ab8ff':'#ffd27a')+'"/><text x="'+X(k)+'" y="'+(Y(o.v)-9)+'" text-anchor="middle" font-size="17" fill="#e8ecff">'+o.v+'</text><text x="'+X(k)+'" y="'+(H-8)+'" text-anchor="middle" font-size="16" fill="#93a1b8">'+o.d.r[0]+'세</text>'});
+  return g+'</svg>'}
+function fbHTML(k){const P=[];
+  if(k==='year'){const D=YD;
+    P.push(['한눈에 보기',LY+'년 한 해를 한눈에 살펴볼게요.','<h3>'+LY+'년 전체운 '+D.total+'점</h3><p>50점이 보통이에요. 운이 가장 크게 열리는 달은 <b>'+D.best.m+'월</b>, 조심할 달은 <b>'+D.worst.m+'월</b>이에요.</p><div class="ymg">'+monthSVG(D.months,true)+'</div><p class="lg">점수는 별 배치로 계산한 참고값이에요.</p>']);
+    const li=o=>'<li><b>'+o.m+'월</b> · '+esc(pname(A.palaces[o.i]))+'의 달 · '+o.v+'점'+(o===D.best?' <span class="tag-good">최고의 달</span>':o===D.worst?' <span class="tag-bad">조심할 달</span>':'')+'<span class="lg">'+esc(mtip(A.palaces[o.i],o.v))+'</span></li>';
+    P.push(['달마다 흐름','달마다 운이 머무는 궁과 할 일을 적었어요.','<div class="ymon half brk"><h3>상반기 · 1~6월</h3><ul class="ymlist">'+D.months.slice(0,6).map(li).join('')+'</ul></div><div class="ymon half brk"><h3>하반기 · 7~12월</h3><ul class="ymlist">'+D.months.slice(6).map(li).join('')+'</ul></div>']);
+    let yh='';try{yh=yearHua()}catch(e){}if(yh)P.push(['올해 사화','올해 하늘이 바꿔 놓는 네 가지 기운이에요.',yh.replace(/class="ymon"/g,'class="yhx"')]);
+    return P}
+  const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi);
+  const stars=m.st.map(x=>x.name+(m.b?'':'('+((LV[x.brightness]||['?'])[0])+')')).join('·')||'주성 없음';
+  P.push([C.nm+'의 자리','먼저 '+C.nm+'을 보는 자리부터 살펴볼게요.','<h3>'+esc(pname(p))+(m.b?' (빈 궁)':'')+'</h3><p class="what">'+esc(PAL[C.g]||'')+'</p><p>이 자리에는 <b>'+esc(stars)+'</b>'+(m.b?'을 맞은편에서 빌려 와요.':'이 있어요.')+(p.minorStars.length?' 함께 있는 별은 '+esc(p.minorStars.map(x=>x.name).join('·'))+'예요.':'')+'</p><p>전체 분위기는 <b>'+esc(tone(fi))+'</b>이에요.</p>']);
+  const born=k==='work'?fbody('직업·학업운'):k==='love'?fbody('연애·결혼운'):k==='child'?fbody('자식운'):menuDetail('study').replace(/<p>시험·공부에 좋은 달은[\s\S]*$/,'');
+  P.push(['타고난 '+C.nm,'타고난 '+C.nm+'의 모습이에요.',born]);
+  const ds=decsOf().filter(d=>d.r[1]>=C.from),pts=ds.map(d=>({d,v:fDecScore(fi,d)}));const hi=pts.reduce((a,b)=>b.v>a.v?b:a),lo=pts.reduce((a,b)=>b.v<a.v?b:a);
+  P.push(['평생 흐름','10년(대한)마다 '+C.nm+'이 어떻게 흐르는지 그려 봤어요.','<div class="ymg">'+decSVG(pts)+'</div><p>'+esc(C.nm)+'이 가장 좋은 때는 <b>'+hi.d.r[0]+'–'+hi.d.r[1]+'세</b>, 가장 조심할 때는 <b>'+lo.d.r[0]+'–'+lo.d.r[1]+'세</b>예요.</p><p class="lg">점수는 별 배치로 계산한 참고값이에요(50점이 보통).</p>'+pts.map(o=>'<p class="decl"><b>'+o.d.r[0]+'–'+o.d.r[1]+'세 · '+o.v+'점</b>'+(o===hi?' <span class="tag-good">가장 좋은 때</span>':o===lo?' <span class="tag-bad">조심할 때</span>':'')+'<br>'+esc(C.dec[lv3(o.v)])+(o.d.i===fi?' 이 10년은 '+C.nm+'이 삶의 한가운데로 들어와요.':'')+'</p>').join('')]);
+  const ms=YD.months.map(o=>({m:o.m,v:palScore(fi,o.mm)}));const mb=ms.reduce((a,b)=>b.v>a.v?b:a),mw=ms.reduce((a,b)=>b.v<a.v?b:a);
+  P.push([LY+'년 '+C.nm,'올해 달마다의 '+C.nm+'이에요.',(()=>{const li=o=>'<li><b>'+o.m+'월</b> · '+o.v+'점'+(o===mb?' <span class="tag-good">최고의 달</span>':o===mw?' <span class="tag-bad">조심할 달</span>':'')+'<span class="lg">'+esc(C.mon[lv3(o.v)])+'</span></li>';return '<div class="ymg">'+monthSVG(ms,true)+'</div><p>올해 '+C.nm+'이 가장 좋은 달은 <b>'+mb.m+'월</b>, 조심할 달은 <b>'+mw.m+'월</b>이에요.</p><div class="ymon half brk"><h3>상반기 · 1~6월</h3><ul class="ymlist">'+ms.slice(0,6).map(li).join('')+'</ul></div><div class="ymon half brk"><h3>하반기 · 7~12월</h3><ul class="ymlist">'+ms.slice(6).map(li).join('')+'</ul></div>'})()]);
+  P.push([C.nm+' 조언','마지막으로 '+C.nm+'을 잘 쓰는 방법이에요.','<p>'+C.tips.map(esc).join('</p><p>')+'</p><p>평생으로는 <b>'+hi.d.r[0]+'–'+hi.d.r[1]+'세</b>가 '+C.nm+'의 전성기이고, 올해는 <b>'+mb.m+'월</b>이 가장 좋아요.</p>']);
+  return P}
+function openFieldBook(k){if(!A||!YD)return;if(!FB)MAINCH=CH;FB=k;const P=fbHTML(k);
+  CH=P.map(([t,intro,html],n)=>{const d=mk('div',null,html);return {t,intro,b:units(d).map(u=>u.filter(Boolean)).filter(u=>u.length),scroll:false,free:false}});
+  finishCH();pgI=0;reveal()}
 // ===== 따로 사는 운세 메뉴 (2027년 운세·직업·연애·자식·학업) =====
-const MENU=[['year','📅',LY+'년 운세','한 해 점수와 열두 달 흐름'],['work','💼','직업운','어울리는 일, 일이 풀리는 달'],['love','💞','연애운','인연의 모습, 인연이 오는 달'],['child','👶','자식운','자녀와의 인연, 챙길 때'],['study','📚','학업운','공부 스타일, 시험에 좋은 달']];
+const MENU=[['year','📅',LY+'년 운세','한 해 점수, 열두 달 흐름, 올해 사화'],['work','💼','직업운','타고난 직업운과 평생 흐름'],['love','💞','연애운','타고난 인연과 평생 흐름'],['child','👶','자식운','자녀와의 인연과 평생 흐름'],['study','📚','학업운','공부 스타일과 평생 흐름']];
 const MENU_P=1900,MNK='zwds-menu';let MSEL='';
 const mnMap=()=>{try{return JSON.parse(localStorage.getItem(MNK)||'{}')}catch(x){return{}}};
 const mnOf=()=>LAND&&LAND.v?(LAND.sample?MENU.map(x=>x[0]):mnMap()[openKey(LAND.v)]||[]):[];
@@ -1559,9 +1597,9 @@ function menuDetail(t){const mo=g=>{const o=monOf(g);return o?'<p>가장 좋은 
     const o=monOf('부모');if(o)h+='<p>시험·공부에 좋은 달은 <b>'+o.b.m+'월</b>, 컨디션 관리가 필요한 달은 <b>'+o.w.m+'월</b>이에요.</p>';return h}
   return ''}
 function drawMenu(){const el=$('lMenu');if(!el)return;if(!YD){el.innerHTML='';return}const own=mnOf();
-  el.innerHTML='<h3>운세 골라 보기</h3><p class="mn-sub">궁금한 운세만 하나씩 따로 열어 볼 수 있어요. 전체 풀이와는 따로예요.</p>'+MENU.map(([k,ic,nm,d])=>{const o=own.includes(k);return '<div class="mn-row'+(MSEL===k?' on':'')+'"><span class="mn-i">'+ic+'</span><span class="mn-x"><b>'+esc(nm)+'</b><small>'+esc(d)+'</small></span>'+(o?'<button type="button" class="jump" data-mv="'+k+'">'+(MSEL===k?'접기':'보기')+'</button>':'<span class="mn-p"><s>'+MENU_P.toLocaleString()+'원</s> 지금 0원<br><button type="button" class="jump" data-mb="'+k+'">열기</button></span>')+'</div>'+(o&&MSEL===k?'<div class="pick-body" id="lMenuView"><div class="pk-t">'+esc(nm)+'</div>'+menuDetail(k)+'</div>':'')}).join('')}
-function buyMenu(k){if(!LAND)return;const v=LAND.v,nm=MENU.find(x=>x[0]===k)[2];fakePay(v,{title:nm+' 자세한 풀이',price:MENU_P,done:nm+' 풀이를 열었어요.',btn:nm+' 보기',ok:()=>{const m=mnMap(),key=openKey(v);m[key]=[...new Set([...(m[key]||[]),k])];try{localStorage.setItem(MNK,JSON.stringify(m))}catch(x){}MSEL=k;drawMenu();const e=$('lMenuView');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})}})}
-$('lMenu').addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(b){buyMenu(b.dataset.mb);return}const vv=e.target.closest('[data-mv]');if(vv){MSEL=MSEL===vv.dataset.mv?'':vv.dataset.mv;drawMenu()}});
+  el.innerHTML='<h3>운세 골라 보기</h3><p class="mn-sub">궁금한 운세만 하나씩 따로 열어 책으로 볼 수 있어요. 전체 풀이와는 따로예요.</p>'+MENU.map(([k,ic,nm,d])=>{const o=own.includes(k);return '<div class="mn-row'+(MSEL===k?' on':'')+'"><span class="mn-i">'+ic+'</span><span class="mn-x"><b>'+esc(nm)+'</b><small>'+esc(d)+'</small></span>'+(o?'<button type="button" class="jump" data-mv="'+k+'">책 펼치기</button>':'<span class="mn-p"><s>'+MENU_P.toLocaleString()+'원</s> 지금 0원<br><button type="button" class="jump" data-mb="'+k+'">열기</button></span>')+'</div>'}).join('')}
+function buyMenu(k){if(!LAND)return;const v=LAND.v,nm=MENU.find(x=>x[0]===k)[2];fakePay(v,{title:nm+' 자세한 풀이',price:MENU_P,done:nm+' 풀이를 열었어요.',btn:nm+' 책 펼치기',ok:()=>{const m=mnMap(),key=openKey(v);m[key]=[...new Set([...(m[key]||[]),k])];try{localStorage.setItem(MNK,JSON.stringify(m))}catch(x){}drawMenu();openFieldBook(k)}})}
+$('lMenu').addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(b){buyMenu(b.dataset.mb);return}const vv=e.target.closest('[data-mv]');if(vv){openFieldBook(vv.dataset.mv)}});
 // 분야 하나 무료로 열기: 명반마다 하나 (이 기기에 기억)
 const PICKF={money:'재물운',love:'연애·결혼운',work:'직업·학업운',health:'건강운'},PICKK='zwds-pick';
 const pickMap=()=>{try{return JSON.parse(localStorage.getItem(PICKK)||'{}')}catch(x){return{}}};
