@@ -1931,8 +1931,7 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
       row('나이',esc(AGE[st0]||'또래')),
       row('경제력',rich&&!poor?'든든한 편이에요':poor&&!rich?'돈 관리는 함께 챙기세요':'평범한 편이에요'),
       row('어디서',(where.includes('천마')?'여행·출장·이사 중, 먼 곳':where.some(n=>n==='좌보'||n==='우필')?'친구·지인 소개':where.some(n=>n==='문창'||n==='문곡')?'공부·모임·동호회':where.some(n=>n==='천괴'||n==='천월')?'윗사람·어른 소개':'일터나 학교처럼 날마다 가는 곳')),
-      row('언제',(gl?gl:'다음 장 참고')+(late&&!early?' · 늦을수록 단단':early&&!late?' · 일찍 오는 편':''))].join('<br>')+'</p></div>';
-    x+='<p>'+(late&&!early?'결혼은 서두르지 않는 편이 좋아요. 오래 알고 지낸 사람과 맺어질 때 단단해요.':early&&!late?'인연이 일찍, 자주 와요. 오래 지켜본 뒤 결정하세요.':'인연이 오는 때는 평범한 편이에요.')+'</p><p class="lg">나이와 인상은 옛 책의 별 풀이로 짐작한 참고값이에요.</p>'}
+      row('언제',(gl?gl:'다음 장 참고')+(late&&!early?' · 늦을수록 단단':early&&!late?' · 일찍 오는 편':''))].join('<br>')+'</p><p class="fbl" style="margin-top:8px;font-size:14px">'+(late&&!early?'결혼은 서두르지 않는 편이 좋아요. 오래 알고 지낸 사람과 맺어질 때 단단해요.':early&&!late?'인연이 일찍, 자주 와요. 오래 지켜본 뒤 결정하세요.':'인연이 오는 때는 평범한 편이에요.')+' <small style="color:var(--sub)">(나이와 인상은 별 풀이로 짐작한 참고값이에요.)</small></p></div>'}
   if(k==='child'){const ss=inPal(fi).map(s=>s.name),ad=A.palaces[fi].adjectiveStars.map(s=>s.name);
     x+='<p>'+mn.map(n=>esc(STARK[n]||'')).filter(Boolean).join(' ')+'</p>';
     const ty=inPal(fi).find(s=>s.name==='태양'&&s.mutagen);if(ty)x+='<p>자녀궁 태양 화'+ty.mutagen+' · '+(ty.mutagen==='기'?'첫째 일에 마음 쓸 일이 생기기 쉬워요. 첫째에게 짐을 너무 지우지 마세요.':'첫째가 크게 잘된다고 봐요.')+'</p>';
