@@ -517,6 +517,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
   <div id="lResult" class="hidden">
     <div class="band-note" id="lBandNote" hidden></div>
     <section class="card" id="lSum"></section>
+    <section class="card teaser" id="lMyGraph"><div class="t-head"><b>내 2027년 전체운세 흐름</b><span id="lMyTag">내 결과</span></div><div class="graph-wrap" id="lMyG"></div><p class="q" id="lMyQ"></p></section>
     <h3 class="sec-t">지금 제일 궁금한 것부터</h3>
     <div class="chips" id="lChips">
       <button type="button" class="chip on" data-t="year">올해 운세<small>2027년 월별 흐름</small></button>
@@ -1444,8 +1445,8 @@ const mainStarOf=n=>{const p=palBy(n);if(!p)return null;const m=mainOf(idxOf(p))
 const vLabel=v=>v.date.replace(/-/g,'.')+' · '+(v.cal==='lunar'?(v.leap?'음력(윤달)':'음력'):'양력')+' · '+(v.notime||!v.time?'시간 모름':v.band&&BANDS[v.band]?BANDS[v.band].n+' 중 '+tKo(v.time,v.band)+'(예시)':v.time.replace(/:(\d)$/,':0$1'))+' · '+(v.sex==='女'?'여성':'남성');
 let LAND=null;
 function renderLanding(v,sample){LAND={v,sample};OPEN=isOpen(v,sample);payMsg('');$('lResult').classList.remove('hidden');$('lBandNote').hidden=true;const who=esc(vLabel(v))+(sample?' · 예시 결과':'');
-  if(v.notime||NT){YD=null;$('lGraph').innerHTML=monthSVG(null);$('lBlur').hidden=false;$('lBlurTxt').innerHTML='태어난 시간을 넣으면<br>그래프가 열려요';$('lTeaserTag').textContent='시간 모름';
-    $('lQ').innerHTML='월별 흐름과 점수는 명궁 자리에서 나와서, <b>태어난 시간</b>이 있어야 계산할 수 있어요.';
+  if(v.notime||NT){YD=null;$('lMyG').innerHTML='';$('lMyTag').textContent='시간 모름';
+    $('lMyQ').innerHTML='월별 흐름과 점수는 명궁 자리에서 나와서, <b>태어난 시간</b>이 있어야 계산할 수 있어요.';
     const sh=NT?byHour(a=>sihuaOf(a).join('|')):[];
     $('lSum').innerHTML='<div class="result-head"><div><div class="who">'+who+'</div><h2>태어난 시간을 몰라<br><span class="hl">중심별은 비워 두었어요</span></h2></div></div>'+
       '<p class="oneline">태어난 시각을 모르면 명궁과 시주 관련 풀이는 참고용으로만 봐 주세요.</p>'+
@@ -1456,8 +1457,8 @@ function renderLanding(v,sample){LAND={v,sample};OPEN=isOpen(v,sample);payMsg(''
   ['lChips','lTaste','lShare','lShareBtn','lCopyBtn','lSaveBtn'].forEach(id=>$(id).classList.remove('hidden'));
   if(v.band&&BANDS[v.band]){$('lBandNote').innerHTML=bandHTML(v,true);$('lBandNote').hidden=false}document.querySelectorAll('#lResult .sec-t').forEach(e=>e.classList.remove('hidden'));
   YD=yearData();const c=centerOf(),bm=YD.best.m;
-  $('lGraph').innerHTML=monthSVG(YD.months,true);$('lBlur').hidden=true;$('lTeaserTag').textContent=sample?'예시 결과':'내 결과';
-  $('lQ').innerHTML=LY+'년 전체운 점수는 <b>'+YD.total+'점</b>, 운이 가장 크게 열리는 달은 <b>'+bm+'월</b>이에요. 조심할 달은 '+YD.worst.m+'월이에요.';
+  $('lMyG').innerHTML=monthSVG(YD.months,true);$('lMyTag').textContent=sample?'예시 결과':'내 결과';
+  $('lMyQ').innerHTML=LY+'년 전체운 점수는 <b>'+YD.total+'점</b>, 운이 가장 크게 열리는 달은 <b>'+bm+'월</b>이에요. 조심할 달은 '+YD.worst.m+'월이에요.';
   const F=[['재물운',YD.money,'money'],['연애운',YD.love,'love'],['직업운',YD.work,'work']],top=[...F].sort((a,b)=>b[1]-a[1])[0];
   const kws=[KW[c.ms[0]]||'나만의별자리',top[1]>=60?top[0].replace('운','')+'운강함':'고르게무난',bm+'월에열림'];
   const line=firstSent((STAR[c.ms[0]]||[])[1])+' '+LY+'년은 '+(bm<=6?'상반기':'하반기')+', 특히 '+bm+'월에 흐름이 열리는 해예요.';
