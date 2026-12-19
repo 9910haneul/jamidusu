@@ -1189,6 +1189,7 @@ const log=$('log'),chips=$('chips');let st=0,cur={};
 const say=(t,who)=>{const d=document.createElement('div');d.className=who||'bot';d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
 const bot=(t,opts,ms)=>new Promise(r=>{chips.innerHTML='';const w=say('…');w.classList.add('typing');setTimeout(()=>{w.classList.remove('typing');w.textContent=t;log.scrollTop=log.scrollHeight;setChips(opts||[]);r()},ms??600)});
 function setChips(o){chips.innerHTML='';o.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>answer(x);chips.appendChild(b)})}
+function dayOK(v){const [y,mo,d]=String(v.date).split('-').map(Number);if(v.cal==='lunar')return d>=1&&d<=30;const t=new Date(Date.UTC(y,mo-1,d));return t.getUTCMonth()===mo-1&&t.getUTCDate()===d}
 function pDate(t){t=t.replace(/\s/g,'');let m=t.match(/^(\d{4})(\d{2})(\d{2})$/)||t.match(/(\d{2,4})\D+(\d{1,2})\D+(\d{1,2})/);if(!m)return null;let y=+m[1];const yy=new Date().getFullYear()%100;if(y<100)y+=y<=yy?2000:1900;const mo=+m[2],d=+m[3];if(y<1900||y>2100||mo<1||mo>12||d<1||d>31)return null;return y+'-'+mo+'-'+d}
 function pTime(t){t=t.replace(/\s/g,'');if(/모르|모름|몰라/.test(t))return 'x';let m=t.match(/(\d{1,2})(?::|시)(\d{1,2})?/)||t.match(/^(\d{1,2})(\d{2})$/)||t.match(/^(\d{1,2})$/);if(!m)return null;let h=+m[1],mi=+(m[2]||0);
  if(/오후|저녁|밤/.test(t)&&h<12)h+=12;if(/(오전|새벽|아침)/.test(t)&&h===12)h=0;if(/밤/.test(t)&&h===24)h=0;if(h>23||mi>59)return null;return h+':'+mi}
@@ -1227,6 +1228,7 @@ async function answer(t){t=String(t).trim();if(!t)return;say(t,'me');$('ci').val
   if(miss.length===1&&!cur.time&&!cur.notime){st=8;return bot('태어난 시각이 빠졌구나. 시각을 모르느냐?',['몰라요','다시 입력할게요'])}
   if(miss.length===4){cur={};return bot('별빛에 글자가 흐려 잘 읽히지 않는구나. 이렇게 적어 주겠니?\n예: '+EX)}
   if(miss.length)return bot('옳지, 조금만 더 일러 주렴.\n빠진 것: '+miss.join(', '),!cur.cal?['양력','음력']:!cur.sex?['남자','여자']:[]);
+  if(!dayOK(cur)){const bad=cur.date.replace(/^(\d+)-(\d+)-(\d+)$/,'$1년 $2월 $3일');delete cur.date;return bot(bad+'은 '+(cur.cal==='lunar'?'음력':'달력')+'에 없는 날이란다. 날짜를 다시 확인해서 일러 주렴.\n예: '+EX)}
   return confirmQ()}
 function confirmQ(){st=3;const c=cur.city||'서울';const kst=$('kst').checked;
   const who=(cur.cal==='lunar'?(cur.leap?'음력(윤달) ':'음력 '):'양력 ')+cur.date.replace(/^(\d+)-(\d+)-(\d+)$/,'$1년 $2월 $3일');
@@ -1515,8 +1517,8 @@ function setForm(v){if(!v)return;const [y,mo,d]=v.date.split('-');$('lBirth').va
   segSet('lSex',v.sex||'女');$('lCity').value=v.city&&v.city!=='서울'?v.city:'';$('lKst').checked=v.kst!==false}
 function drawRecent(){const h=hist().slice(0,4);$('lRecent').innerHTML=h.length?'<span>최근 본 명반</span>'+h.map((x,i)=>'<button type="button" data-i="'+i+'">'+esc(hlabel(x))+'</button>').join(''):''}
 $('lRecent').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=hist()[+b.dataset.i];if(!x)return;setForm(x);landGo({cal:x.cal,date:x.date,time:x.time||'',sex:x.sex,leap:!!x.leap,kst:x.kst!==false,city:x.city||'',notime:!!x.notime,band:x.band||''})});
-function landRead(){const e=$('lErr');e.textContent='';const bd=$('lBirth').value;if(!bd){e.textContent='생년월일을 넣어 주세요.';return null}
-  const [y,mo,d]=bd.split('-').map(Number);if(y<1900||y>2100){e.textContent='1900년부터 2100년 사이로 넣어 주세요.';return null}
+function landRead(){const e=$('lErr');e.textContent='';const bd=$('lBirth').value;if(!bd){e.textContent=$('lBirth').validity.badInput?'달력에 없는 날짜예요. 날짜를 다시 확인해 주세요.':'생년월일을 넣어 주세요.';return null}
+  const [y,mo,d]=bd.split('-').map(Number);if(y<1900||y>2100){e.textContent='1900년부터 2100년 사이로 넣어 주세요.';return null}if(!dayOK({cal:'solar',date:y+'-'+mo+'-'+d})){e.textContent='달력에 없는 날짜예요. 날짜를 다시 확인해 주세요.';return null}
   syncTime();const unk=$('lNoTime').checked,tm=$('lTime').value;if(!unk&&!tm){e.textContent=!segVal('lAmPm')&&$('lHour').value?'오전인지 오후인지 골라 주세요.':'태어난 시간(오전·오후와 시)을 고르거나 "시간을 몰라요"에 체크해 주세요.';return null}
   const band=unk?segVal('lBand')||'':'',notime=unk&&!band;if(unk&&!band&&!$('lBandNone').classList.contains('on')){e.textContent='새벽·오전·오후·밤 중에서 대략 언제쯤인지 골라 주세요. 전혀 모르면 아래 "구간도 전혀 몰라요"를 눌러 주세요.';return null}
   let city='';const ct=$('lCity').value.trim();if(ct){const m=findCity(' '+ct+' ');if(!m){e.textContent='「'+ct+'」은(는) 아직 모르는 곳이에요. 가까운 시·군 이름으로 적어 주세요.';return null}city=m[1]}
