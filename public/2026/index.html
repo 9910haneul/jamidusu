@@ -1564,9 +1564,34 @@ function decSVG(pts){const vv=pts.map(o=>o.v),y0=Math.min(...vv,50)-8,y1=Math.ma
   const hi=Math.max(...pts.map(o=>o.v)),lo=Math.min(...pts.map(o=>o.v));
   pts.forEach((o,k)=>{g+='<circle cx="'+X(k)+'" cy="'+Y(o.v)+'" r="'+(o.v===hi||o.v===lo?5.5:3.5)+'" fill="'+(o.v===hi?'#ffe9a8':o.v===lo?'#9ab8ff':'#ffd27a')+'"/><text x="'+X(k)+'" y="'+(Y(o.v)-9)+'" text-anchor="middle" font-size="17" fill="#e8ecff">'+o.v+'</text><text x="'+X(k)+'" y="'+(H-8)+'" text-anchor="middle" font-size="16" fill="#93a1b8">'+o.d.r[0]+'세</text>'});
   return g+'</svg>'}
+const EW={'명궁':'나 자신의 일','천이':'이동과 변화','재백':'돈의 출입','복덕':'마음먹은 일','관록':'일과 직장','부처':'배우자·연인','질액':'몸과 고장·수리','부모':'문서와 윗사람','형제':'동료와 협력','노복':'친구와 인간관계','자녀':'자녀와 아랫사람','전택':'집과 부동산'};
+const INN2=['명궁','천이','재백','복덕','부처','관록'];
+function yearEvents(){const Y=YD.Y,P=A.palaces,yi=Y.yearly.index,oi=(yi+6)%12,nA=pkey(P[yi]),nO=pkey(P[oi]),dA=Y.decadal.palaceNames[yi],ew=n=>EW[n]||PN2[n]||n;
+  const dRole=i=>Y.decadal.palaceNames[i],nat=i=>[...P[i].majorStars,...P[i].minorStars].filter(x=>x.mutagen).map(x=>x.mutagen);
+  const L=[];
+  L.push('<b>올해의 무대</b> · 올해 운은 타고난 '+esc(pname(P[yi]))+'에 머물러요. '+esc((DTH[nA]||'').replace(/구간$/,'해'))+'예요. 지금 구간에서는 이 자리가 '+esc(dA==='명궁'?'대한 명궁':dA+'궁')+'이라 <b>'+esc(jo(ew(nA),'과','와'))+' '+esc(ew(dA))+'</b>'+esc(jo(ew(dA),'이','가').slice(ew(dA).length))+' 함께 움직여요. 맞은편 '+esc(pname(P[oi]))+'까지 한 줄이라 '+esc(jo(ew(nO),'도','도'))+' 같이 출렁여요.');
+  const ym=Y.yearly.mutagen,dm=Y.decadal.mutagen;
+  const one=(k)=>{const n=ym[k],wi=whereStar(n);if(wi<0)return null;const r=pkey(P[wi]),dr=dRole(wi),inn=INN2.includes(dr);return {n,wi,r,dr,inn}};
+  const lu=one(0);if(lu){let t='<b>들어오는 것 (화록 '+esc(lu.n)+')</b> · '+esc(pname(P[lu.wi]))+'에 들어 <b>'+esc(ew(lu.r))+'</b> 쪽에서 기회와 돈이 생겨요. ';
+    t+=lu.inn?'지금 구간의 안쪽 자리라 실제로 내 손에 들어오는 쪽이에요.':'지금 구간의 바깥 자리라 내 몫보다 가족·주변을 위해 쓰거나 나가는 돈이 되기 쉬워요.';
+    if(nat(lu.wi).includes('록'))t+=' 타고난 화록과 겹쳐 올해 가장 큰 기회예요.';if(nat(lu.wi).includes('기'))t+=' 타고난 화기 자리라 얻는 만큼 신경 쓸 일도 함께 와요.';L.push(t)}
+  const kw=one(1),kg=one(2);if(kw||kg)L.push('<b>힘과 이름</b> · '+(kw?'화권('+esc(kw.n)+')이 '+esc(pname(P[kw.wi]))+'에 들어 '+esc(ew(kw.r))+' 쪽에서 책임과 결정권이 커져요. ':'')+(kg?'화과('+esc(kg.n)+')는 '+esc(pname(P[kg.wi]))+'에 들어 '+esc(ew(kg.r))+' 쪽에서 좋은 평판·도움을 받아요.':''));
+  const ki=one(3);if(ki){let t='<b>조심할 것 (화기 '+esc(ki.n)+')</b> · '+esc(pname(P[ki.wi]))+'에 들어 <b>'+esc(ew(ki.r))+'</b> 쪽에서 막히거나 애태우는 일이 생기기 쉬워요. ';
+    const dk=whereStar(dm[3]);if(nat(ki.wi).includes('기'))t+='타고난 화기와 겹친 자리(쌍기)라 올해 가장 신경 써야 할 곳이에요. ';else if(dk===ki.wi)t+='이 구간의 화기와 같은 자리라 오래 묵은 숙제가 올해 드러날 수 있어요. ';
+    if(['명궁','천이'].includes(ki.r)||['명궁','천이'].includes(pkey(P[(ki.wi+6)%12])))t+='이 줄이 흔들리면 교통사고·넘어짐·삐끗함·감기 같은 일이 잦으니 이동할 때 한 번 더 살피세요.';
+    else if(['질액','부모'].includes(ki.r))t+='몸 쪽 줄이라 미뤄 둔 검진을 올해 받아 두면 좋아요.';
+    else if(['재백','복덕'].includes(ki.r))t+='돈 쪽 줄이라 큰 지출·투자는 한 번 더 따져 보세요.';
+    else if(['관록','부처'].includes(ki.r))t+='일·배우자 줄이라 계약서와 약속은 글로 남겨 두세요.';
+    else if(['자녀','전택'].includes(ki.r))t+='집·자녀 줄이라 이사·수리·계약은 서두르지 마세요.';
+    else t+='사람 관계 줄이라 보증·동업은 피하는 게 좋아요.';L.push(t)}
+  const dl=whereStar(dm[0]),dk=whereStar(dm[3]);
+  if(yi===dl||oi===dl)L.push('<b>큰 흐름과 만남</b> · 올해 자리가 지금 구간의 화록 자리와 한 줄이에요. 이 구간에 준비해 온 일이 올해 열매를 맺기 쉬워요.');
+  else if(yi===dk||oi===dk)L.push('<b>큰 흐름과 만남</b> · 올해 자리가 지금 구간의 화기 자리와 한 줄이에요. 이 구간의 숙제가 올해 드러나니 무리하게 벌이기보다 정리하는 해로 쓰세요.');
+  return L.map(x=>'<p class="fbl">'+x+'</p>').join('')}
 function fbHTML(k){const P=[];
   if(k==='year'){const D=YD;
     P.push(['한눈에 보기',LY+'년 한 해를 한눈에 살펴볼게요.','<h3>'+LY+'년 전체운 '+D.total+'점</h3><p>50점이 보통이에요. 운이 가장 크게 열리는 달은 <b>'+D.best.m+'월</b>, 조심할 달은 <b>'+D.worst.m+'월</b>이에요.</p><div class="ymg">'+monthSVG(D.months,true)+'</div><p class="lg">점수는 별 배치로 계산한 참고값이에요.</p>']);
+    {let ev='';try{ev=yearEvents()}catch(e){console.error(e)}if(ev)P.push(['올해 일어날 일','올해 운이 머무는 자리와 사화로 짚어 봤어요.',ev])}
     const li=o=>'<li><b>'+o.m+'월</b> · '+esc(pname(A.palaces[o.i]))+'의 달 · '+o.v+'점'+(o===D.best?' <span class="tag-good">최고의 달</span>':o===D.worst?' <span class="tag-bad">조심할 달</span>':'')+'<span class="lg">'+esc(mtip(A.palaces[o.i],o.v))+'</span></li>';
     P.push(['달마다 흐름','달마다 운이 머무는 궁과 할 일을 적었어요.','<div class="ymon half brk"><h3>상반기 · 1~6월</h3><ul class="ymlist">'+D.months.slice(0,6).map(li).join('')+'</ul></div><div class="ymon half brk"><h3>하반기 · 7~12월</h3><ul class="ymlist">'+D.months.slice(6).map(li).join('')+'</ul></div>']);
     {const FL=[['재백','재물운'],['관록','직업운'],['부처','연애운'],['질액','건강운'],['자녀','자식운'],['부모','학업·문서운']];
