@@ -20,7 +20,7 @@ for k in ('zwds-open', 'zwds-pick', 'zwds-pick-paid', 'zwds-menu'):
     s = s.replace("'%s'" % k, "'%s-v3'" % k)
 
 # v3 코드 넣기
-js = ''.join((here / 'v3' / f).read_text(encoding='utf-8') + '\n' for f in ('life.js', 'year.js') if (here / 'v3' / f).exists())
+js = ''.join((here / 'v3' / f).read_text(encoding='utf-8') + '\n' for f in ('life.js', 'year.js', 'geju.js') if (here / 'v3' / f).exists())
 rep('function fbHTML(k){const P=[];', js + 'function fbHTML(k){const P=[];')
 
 # 전체 풀이 책에 3장 '구간마다 읽는 나' 끼우기
@@ -32,6 +32,9 @@ rep("  '삶은 열 해마다 다른 방을 지나가요.",
     "  '사람의 한평생에도 봄·여름·가을·겨울이 있어요. 칠성님이 계절마다 이 사람의 별자리를 열어 보고, 그때 어떤 꽃이 피고 어떤 바람이 부는지 들려줄게요. 문단 끝의 별 표시를 누르면 칠성님이 어느 방의 어떤 별을 보았는지 알려 줘요.',\n  '삶은 열 해마다 다른 방을 지나가요.")
 # 올해 운세 책 '올해의 장면들' 끝에 사람·길 쪽 붙이기
 rep("  return out.join('')}\nfunction ringSVG", "  try{out.push(yearPeople())}catch(e){console.error(e)}\n  return out.join('')}\nfunction ringSVG")
+# 격 더하기
+rep("  const myo=P.flatMap(p=>p.majorStars).filter(s=>s.brightness==='[+3]').length;", "  try{extraGeju(P,mi,bi,out)}catch(e){console.error(e)}\n  const myo=P.flatMap(p=>p.majorStars).filter(s=>s.brightness==='[+3]').length;")
+rep("'명궁과 신궁이 한 자리예요. 젊을 때와 나이 들어서의 모습이 한결같고, 자기 색이 뚜렷해요.'", "'명궁과 신궁이 한 자리예요. 젊을 때와 나이 들어서의 모습이 한결같고, 자기 색이 뚜렷해요. 마음을 조절해 주는 자리가 따로 없어서, 하나에 꽂히면 그 길로 끝까지 가는 힘이 있어요. 방향만 잘 고르면 큰 장점이 돼요.'")
 rep("'전체 풀이 1~8장'", "'전체 풀이 1~9장'")
 rep("전체 풀이 5장에, <b", "전체 풀이 6장에, <b")
 rep("는 4장에 적어", "는 5장에 적어")
