@@ -271,6 +271,7 @@ body.mine header.band{display:none}
     padding:0 13px;font-size:15px;color-scheme:dark;outline:none}
 #land input:focus{border-color:var(--gold2)}
 #land input:disabled{opacity:.35}
+#land .trow{display:flex;gap:8px}#land .trow .seg{flex:1.3}#land .trow select{flex:1;width:100%;background:#0b1130;border:1px solid var(--line2);border-radius:13px;color:var(--ink);padding:0 10px;font-size:15px;color-scheme:dark;outline:none}#land .trow.dis{opacity:.35;pointer-events:none}
 #land .seg{display:flex;background:#0b1130;border:1px solid var(--line2);border-radius:13px;padding:4px;gap:4px}
 #land .seg button{flex:1;background:transparent;color:var(--dim);border-radius:9px;font-size:14px;font-weight:700;min-height:40px}
 #land .seg button.on{background:var(--gold);color:#241a04}
@@ -488,8 +489,12 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
       </div>
       <label class="unknown" id="lLeapRow" hidden><input type="checkbox" id="lLeap"> 윤달이에요</label>
       <div style="height:14px"></div>
+      <label for="lHour">태어난 시간</label>
+      <div class="trow" id="lTimeRow"><div class="seg" id="lAmPm"><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div>
+        <select id="lHour" aria-label="시"><option value="">시</option><option value="1">1시</option><option value="2">2시</option><option value="3">3시</option><option value="4">4시</option><option value="5">5시</option><option value="6">6시</option><option value="7">7시</option><option value="8">8시</option><option value="9">9시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option></select>
+        <select id="lMin" aria-label="분"><option value="0">00분</option><option value="1">01분</option><option value="2">02분</option><option value="3">03분</option><option value="4">04분</option><option value="5">05분</option><option value="6">06분</option><option value="7">07분</option><option value="8">08분</option><option value="9">09분</option><option value="10">10분</option><option value="11">11분</option><option value="12">12분</option><option value="13">13분</option><option value="14">14분</option><option value="15">15분</option><option value="16">16분</option><option value="17">17분</option><option value="18">18분</option><option value="19">19분</option><option value="20">20분</option><option value="21">21분</option><option value="22">22분</option><option value="23">23분</option><option value="24">24분</option><option value="25">25분</option><option value="26">26분</option><option value="27">27분</option><option value="28">28분</option><option value="29">29분</option><option value="30">30분</option><option value="31">31분</option><option value="32">32분</option><option value="33">33분</option><option value="34">34분</option><option value="35">35분</option><option value="36">36분</option><option value="37">37분</option><option value="38">38분</option><option value="39">39분</option><option value="40">40분</option><option value="41">41분</option><option value="42">42분</option><option value="43">43분</option><option value="44">44분</option><option value="45">45분</option><option value="46">46분</option><option value="47">47분</option><option value="48">48분</option><option value="49">49분</option><option value="50">50분</option><option value="51">51분</option><option value="52">52분</option><option value="53">53분</option><option value="54">54분</option><option value="55">55분</option><option value="56">56분</option><option value="57">57분</option><option value="58">58분</option><option value="59">59분</option></select><input type="hidden" id="lTime"></div>
+      <div style="height:14px"></div>
       <div class="row">
-        <div><label for="lTime">태어난 시간</label><input type="time" id="lTime"></div>
         <div><label>성별</label><div class="seg" id="lSex"><button type="button" class="on" data-v="女">여성</button><button type="button" data-v="男">남성</button></div></div>
       </div>
       <label class="unknown"><input type="checkbox" id="lNoTime"> <span>태어난 시간을 몰라요 <span style="color:var(--dim)">(대략 언제쯤인지 골라 주세요)</span></span></label>
@@ -1436,17 +1441,23 @@ function drawYMon(){if(!A){$('ymon').innerHTML='';return}const D=YD||yearData();
 function segVal(id){const b=$(id).querySelector('.on');return b?b.dataset.v:''}
 function segSet(id,v){[...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
 ['lCal','lSex'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;segSet(id,b.dataset.v);if(id==='lCal')$('lLeapRow').hidden=b.dataset.v!=='lunar'}));
-$('lNoTime').addEventListener('change',()=>{const on=$('lNoTime').checked;$('lTime').disabled=on;$('lBandRow').hidden=!on});
+// 태어난 시간: 오전/오후 버튼 하나 + 시 + 분 → 숨은 lTime(24시간 'HH:MM')
+function syncTime(){const ap=segVal('lAmPm'),h=+$('lHour').value,m=+$('lMin').value;$('lTime').value=ap&&h?String(ap==='pm'?(h%12)+12:h%12).padStart(2,'0')+':'+String(m).padStart(2,'0'):''}
+function setTimeUI(t){if(!t){segSet('lAmPm','');$('lHour').value='';$('lMin').value='0';syncTime();return}const [h,m]=String(t).split(':').map(Number);segSet('lAmPm',h>=12?'pm':'am');$('lHour').value=String((h%12)||12);$('lMin').value=String(m||0);syncTime()}
+function timeDis(on){$('lTime').disabled=on;$('lTimeRow').classList.toggle('dis',on);['lHour','lMin'].forEach(id=>$(id).disabled=on)}
+$('lAmPm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;segSet('lAmPm',b.dataset.v);syncTime()});
+['lHour','lMin'].forEach(id=>$(id).addEventListener('change',syncTime));
+$('lNoTime').addEventListener('change',()=>{const on=$('lNoTime').checked;timeDis(on);$('lBandRow').hidden=!on});
 $('lBand').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;segSet('lBand',b.dataset.v);$('lBandNone').classList.remove('on')});
 $('lBandNone').onclick=()=>{segSet('lBand','');$('lBandNone').classList.add('on')};
 function setForm(v){if(!v)return;const [y,mo,d]=v.date.split('-');$('lBirth').value=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0');segSet('lCal',v.cal||'solar');$('lLeapRow').hidden=v.cal!=='lunar';$('lLeap').checked=!!v.leap;
-  const nt=!!v.notime||!!v.band;$('lNoTime').checked=nt;$('lTime').disabled=nt;$('lBandRow').hidden=!nt;segSet('lBand',v.band||'');$('lBandNone').classList.toggle('on',!!v.notime);if(v.time){const [h,m]=v.time.split(':');$('lTime').value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+  const nt=!!v.notime||!!v.band;$('lNoTime').checked=nt;timeDis(nt);$('lBandRow').hidden=!nt;segSet('lBand',v.band||'');$('lBandNone').classList.toggle('on',!!v.notime);if(v.time&&!v.band)setTimeUI(v.time)
   segSet('lSex',v.sex||'女');$('lCity').value=v.city&&v.city!=='서울'?v.city:'';$('lKst').checked=v.kst!==false}
 function drawRecent(){const h=hist().slice(0,4);$('lRecent').innerHTML=h.length?'<span>최근 본 명반</span>'+h.map((x,i)=>'<button type="button" data-i="'+i+'">'+esc(hlabel(x))+'</button>').join(''):''}
 $('lRecent').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=hist()[+b.dataset.i];if(!x)return;setForm(x);landGo({cal:x.cal,date:x.date,time:x.time||'',sex:x.sex,leap:!!x.leap,kst:x.kst!==false,city:x.city||'',notime:!!x.notime,band:x.band||''})});
 function landRead(){const e=$('lErr');e.textContent='';const bd=$('lBirth').value;if(!bd){e.textContent='생년월일을 넣어 주세요.';return null}
   const [y,mo,d]=bd.split('-').map(Number);if(y<1900||y>2100){e.textContent='1900년부터 2100년 사이로 넣어 주세요.';return null}
-  const unk=$('lNoTime').checked,tm=$('lTime').value;if(!unk&&!tm){e.textContent='태어난 시간을 넣거나 "시간을 몰라요"에 체크해 주세요.';return null}
+  syncTime();const unk=$('lNoTime').checked,tm=$('lTime').value;if(!unk&&!tm){e.textContent=!segVal('lAmPm')&&$('lHour').value?'오전인지 오후인지 골라 주세요.':'태어난 시간(오전·오후와 시)을 고르거나 "시간을 몰라요"에 체크해 주세요.';return null}
   const band=unk?segVal('lBand')||'':'',notime=unk&&!band;if(unk&&!band&&!$('lBandNone').classList.contains('on')){e.textContent='새벽·오전·오후·밤 중에서 대략 언제쯤인지 골라 주세요. 전혀 모르면 아래 "구간도 전혀 몰라요"를 눌러 주세요.';return null}
   let city='';const ct=$('lCity').value.trim();if(ct){const m=findCity(' '+ct+' ');if(!m){e.textContent='「'+ct+'」은(는) 아직 모르는 곳이에요. 가까운 시·군 이름으로 적어 주세요.';return null}city=m[1]}
   const cal=segVal('lCal')||'solar';
