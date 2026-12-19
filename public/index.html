@@ -535,6 +535,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
   </div>
   <p class="foot">점수는 명반의 별 배치로 계산한 참고용 값이에요. 운명을 단정하지 않아요.</p>
 </div>
+<div class="veil" id="lLoginVeil"></div><div class="sheet" id="lLoginSheet" role="dialog" aria-modal="true" aria-labelledby="lLoginT"><div class="in"><div class="grab"></div><h3 id="lLoginT">로그인하지 않으면 저장되지 않아요</h3><p class="fine" style="text-align:left;font-size:13.5px;color:var(--sub);margin:10px 0 16px">카카오로 로그인하면 이 명반이 마이페이지에 저장돼서, 나중에 같은 아이디로 언제든 다시 볼 수 있어요. 로그인하지 않으면 이 기기에서만 잠깐 볼 수 있어요.</p><button type="button" class="cta" id="lLoginYes">카카오로 로그인하고 보기</button><button type="button" class="sample" id="lLoginNo">저장 없이 그냥 볼게요</button></div></div>
 <div class="sticky" id="lSticky"><div class="in"><div class="price-note"><b>무료</b>요약 카드까지</div><button type="button" id="lStickyBtn">내 명반 무료로 보기</button></div></div>
 </div>
 
@@ -1525,7 +1526,13 @@ function landGo(v,sample){if(!run(v,!!sample&&false)){$('lErr').textContent='이
   cur=v;$('kst').checked=v.kst!==false;
   if(!sample){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(x){}addHist(v);if(ME&&!PAY_ON&&!paid(v))saveCloud(v);drawRecent()}
   renderLanding(v,sample);setTimeout(()=>$('lResult').scrollIntoView({behavior:'smooth',block:'start'}),60)}
-$('lGo').onclick=()=>{const v=landRead();if(v)landGo(v)};
+let LOGINV=null;
+function loginSheet(open){$('lLoginVeil').classList.toggle('open',open);$('lLoginSheet').classList.toggle('open',open);if(open)setTimeout(()=>$('lLoginYes').focus(),50)}
+$('lGo').onclick=()=>{const v=landRead();if(!v)return;if(SB&&!ME){LOGINV=v;loginSheet(true);return}landGo(v)};
+$('lLoginYes').onclick=()=>{loginSheet(false);cur=LOGINV;savePend();kakaoLogin()};
+$('lLoginNo').onclick=()=>{loginSheet(false);if(LOGINV)landGo(LOGINV)};
+$('lLoginVeil').onclick=()=>loginSheet(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('lLoginSheet').classList.contains('open'))loginSheet(false)});
 $('lSample').onclick=()=>landGo({cal:'solar',date:'1997-6-14',time:'9:30',sex:'女',leap:false,kst:true,city:''},true);
 $('lChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)taste(b.dataset.t)});
 $('lResult').addEventListener('click',e=>{const pk=e.target.closest('[data-pick]');if(pk){pickField(pk.dataset.pick);return}const j=e.target.closest('[data-ch]');if(j){openCh(+j.dataset.ch);return}if(e.target.closest('[data-read]'))reveal()});
