@@ -1123,14 +1123,14 @@ const paid=v=>CLOUD.some(x=>openKey(x)===openKey(v));
 // PAY_ON=false: 무료 기간. 잠긴 장(3~8장)은 "지금은 무료로 열기"를 누르면 바로 열린다.
 // PAY_ON=true 로 바꾸면: 카카오 로그인 → 토스 결제(복채 PRICE원) → 서버 승인 → 결제한 명반만 열린다. (setup_pay.sql, confirm-payment 함수 필요)
 const PAY_ON=false;
-const FREE_CH=new Set([0,1]);   // 무료로 보여 주는 장: 1장 나의 명반, 2장 한눈에 보기
+const FREE_CH=new Set([0]);   // 무료로 보여 주는 장: 1장 나의 명반 (명반 그림만)
 const OPENK='zwds-open';
 const openList=()=>{try{return JSON.parse(localStorage.getItem(OPENK)||'[]')}catch(x){return[]}};
 let OPEN=false;
 function isOpen(v,sample){if(sample)return true;if(!v)return false;return PAY_ON?paid(v):openList().includes(openKey(v))}
 const isLocked=k=>!OPEN&&!NT&&!FREE_CH.has(k);
 function lockEl(){const d=mk('div','lockbox');const L=CHT.filter((_,k)=>!FREE_CH.has(k));
-  d.innerHTML='<div class="lk-t">🔒 여기부터는 복채를 놓으면 열려요</div><p>1·2장은 무료로 보여 드려요. 아래 장들은 전체 풀이에서 이어져요.</p><ul>'+L.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+priceLine()+'<button type="button" class="cta" data-unlock>'+unlockLabel()+'</button>';return d}
+  d.innerHTML='<div class="lk-t">🔒 여기부터는 복채를 놓으면 열려요</div><p>1장 명반 그림까지는 무료예요. 아래 장들은 전체 풀이에서 이어져요.</p><ul>'+L.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+priceLine()+'<button type="button" class="cta" data-unlock>'+unlockLabel()+'</button>';return d}
 function priceLine(){return PAY_ON?'<p class="lk-p">복채 <b>'+PRICE.toLocaleString()+'원</b> · 한 번 놓으면 이 명반은 언제든 다시 볼 수 있어요</p>':'<p class="lk-p">복채 <s>'+PRICE.toLocaleString()+'원</s> <b>지금은 무료</b> · 무료 기간이 끝나면 유료로 바뀌어요</p>'}
 const unlockLabel=()=>PAY_ON?'복채 '+PRICE.toLocaleString()+'원 놓고 전체 풀이 열기':'무료로 전체 풀이 열기';
 function payMsg(t){const e=$('lPayMsg');if(e)e.textContent=t||''}
@@ -1369,7 +1369,7 @@ function layout(){const sw=$('stage').clientWidth;layout1();if($('stage').client
 let USED=new Set();
 function layout1(){USED=new Set();
   const cur=BP[pgI]?+BP[pgI].dataset.ch:0;$('stage').innerHTML='';BP=[];
-  CH.forEach((ch,k)=>{let pb=newPage(ch,k,true);pb.appendChild(mk('div','chap','제'+(k+1)+'장'));const h=mk('h2','ct');h.textContent=ch.t;pb.appendChild(h);pb.appendChild(ch.introEl);
+  CH.forEach((ch,k)=>{let pb=newPage(ch,k,true);pb.appendChild(mk('div','chap','제'+(k+1)+'장'));const h=mk('h2','ct');h.textContent=ch.t;pb.appendChild(h);if(!isLocked(k))pb.appendChild(ch.introEl);
     if(isLocked(k)){pb.appendChild(lockEl());BP[BP.length-1].classList.remove('on');return}
     const over=()=>{const l=pb.lastElementChild;if(!l)return false;const r=pb.getBoundingClientRect(),q=l.getBoundingClientRect();return q.bottom-r.top>pb.clientHeight-8||pb.scrollHeight>pb.clientHeight+1};
     const fill=()=>{if(ch.scroll||ch.free)return;[...pb.querySelectorAll('.unit')].forEach(w=>{if(!w._more)return;while(w._more.length){const t=w._more[0];if(USED.has(t)){w._more.shift();continue}const p=mk('p','more');p.textContent=t;w.appendChild(p);if(over()){p.remove();break}USED.add(t);w._more.shift()}})};
@@ -1465,7 +1465,7 @@ function renderLanding(v,sample){LAND={v,sample};OPEN=isOpen(v,sample);payMsg(''
     '<div class="bars">'+F.map(f=>'<div class="bar-row"><span class="nm">'+f[0]+'</span><div class="track"><div class="fill '+f[2]+'" style="width:'+f[1]+'%"></div></div><span class="val">'+f[1]+'</span></div>').join('')+'</div>'+
     '<p class="free-note">점수는 별 배치로 계산한 참고값이에요(50점이 보통). <b style="color:var(--ink)">왜 이런 점수가 나왔는지</b>는 전체 풀이 5장 분야별 운에, <b style="color:var(--ink)">달마다 무엇을 조심하면 좋은지</b>는 4장에 근거와 함께 적어 두었어요.</p>';
   taste('year');
-  $('lBook').innerHTML='<h3>책처럼 긴 전체 풀이</h3><ul class="includes"><li><span class="ck">✓</span><span><b>명반 그림과 열두 궁 풀이</b> — 궁마다 별과 뜻을 하나씩</span></li><li><span class="ck">✓</span><span><b>'+LY+'년 월별 흐름</b> — 달마다 머무는 궁과 점수</span></li><li><span class="ck">✓</span><span><b>인생 그래프</b> — 10년 단위 대한 흐름</span></li><li><span class="ck">✓</span><span><b>분야별 운과 나와 맞는 꽃</b></span></li></ul>'+(OPEN?'<button type="button" class="cta" data-read>전체 풀이 펼치기</button><p class="cta-sub">'+(LAND.sample?'예시 결과는 전부 열려 있어요':'이 명반은 열려 있어요')+'</p>':priceLine()+'<button type="button" class="cta" data-unlock>'+unlockLabel()+'</button><button type="button" class="sample" data-read>1·2장 먼저 무료로 보기</button>');
+  $('lBook').innerHTML='<h3>책처럼 긴 전체 풀이</h3><ul class="includes"><li><span class="ck">✓</span><span><b>명반 그림과 열두 궁 풀이</b> — 궁마다 별과 뜻을 하나씩</span></li><li><span class="ck">✓</span><span><b>'+LY+'년 월별 흐름</b> — 달마다 머무는 궁과 점수</span></li><li><span class="ck">✓</span><span><b>인생 그래프</b> — 10년 단위 대한 흐름</span></li><li><span class="ck">✓</span><span><b>분야별 운과 나와 맞는 꽃</b></span></li></ul>'+(OPEN?'<button type="button" class="cta" data-read>전체 풀이 펼치기</button><p class="cta-sub">'+(LAND.sample?'예시 결과는 전부 열려 있어요':'이 명반은 열려 있어요')+'</p>':priceLine()+'<button type="button" class="cta" data-unlock>'+unlockLabel()+'</button><button type="button" class="sample" data-read>1장 명반 그림 먼저 무료로 보기</button>');
   $('lShare').innerHTML='<div class="sc-top">✦ 칠 성 · 자 미 두 수 ✦</div><div class="sc-star">'+esc(c.label)+'의 사람</div><div class="sc-score">'+YD.total+'<small>점</small></div><p class="sc-line">'+LY+'년 '+top[0]+' '+top[1]+'점, 운이 가장 크게 열리는 달은 '+bm+'월.<br>당신 명반 중심별은 뭐예요?</p><div class="sc-kw">'+kws.map(k=>'<span>#'+esc(k)+'</span>').join('')+'</div><div class="sc-foot">무료로 내 명반 보기 → <b>chilseong.pages.dev</b></div>';
   LAND.sum={label:c.label,han:c.han,total:YD.total,kws,F,line,bm,wm:YD.worst.m,top,band:v.band&&BANDS[v.band]?tKo(v.time,v.band)+'으로 계산한 예시 (태어난 시각 모름)':''};
   if(LAND.sum.band)$('lShare').insertAdjacentHTML('beforeend','<div class="sc-band">'+esc(LAND.sum.band)+'</div>');
