@@ -508,7 +508,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
       <label class="unknown"><input type="checkbox" id="lKst" checked> <span>태어난 곳의 해 기준으로 시간 보정 <span style="color:var(--dim)">(진태양시)</span></span></label>
       <p class="err" id="lErr" role="status"></p>
       <button type="button" class="cta" id="lGo">내 명반 무료로 보기</button>
-      <p class="cta-sub">요약 카드까지 무료 · 결제 정보 입력 없음<br>입력한 정보는 명반 계산에만 쓰이고 이 기기에 저장돼요</p>
+      <p class="cta-sub">요약 카드까지 무료 · 결제 정보 입력 없음<br>입력한 정보는 명반 계산에만 쓰여요 · 로그인하지 않으면 이 기기에 하루만 남아요</p>
       <button type="button" class="sample" id="lSample">입력 없이 예시 결과 먼저 보기</button>
       <div class="recent" id="lRecent"></div>
     </div>
@@ -535,7 +535,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
   </div>
   <p class="foot">점수는 명반의 별 배치로 계산한 참고용 값이에요. 운명을 단정하지 않아요.</p>
 </div>
-<div class="veil" id="lLoginVeil"></div><div class="sheet" id="lLoginSheet" role="dialog" aria-modal="true" aria-labelledby="lLoginT"><div class="in"><div class="grab"></div><h3 id="lLoginT">로그인하지 않으면 저장되지 않아요</h3><p class="fine" style="text-align:left;font-size:13.5px;color:var(--sub);margin:10px 0 16px">카카오로 로그인하면 이 명반이 마이페이지에 저장돼서, 나중에 같은 아이디로 언제든 다시 볼 수 있어요. 로그인하지 않으면 이 기기에서만 잠깐 볼 수 있어요.</p><button type="button" class="cta" id="lLoginYes">카카오로 로그인하고 보기</button><button type="button" class="sample" id="lLoginNo">저장 없이 그냥 볼게요</button></div></div>
+<div class="veil" id="lLoginVeil"></div><div class="sheet" id="lLoginSheet" role="dialog" aria-modal="true" aria-labelledby="lLoginT"><div class="in"><div class="grab"></div><h3 id="lLoginT">로그인하지 않으면 오늘만 볼 수 있어요</h3><p class="fine" style="text-align:left;font-size:13.5px;color:var(--sub);margin:10px 0 16px">로그인하지 않으면 <b>오늘(24시간)만</b> 이 기기에서 다시 볼 수 있어요. 카카오로 로그인하면 마이페이지에 저장돼서 <b>계속</b> 다시 볼 수 있어요.</p><button type="button" class="cta" id="lLoginYes">카카오로 로그인하고 보기</button><button type="button" class="sample" id="lLoginNo">저장 없이 그냥 볼게요</button></div></div>
 <div class="sticky" id="lSticky"><div class="in"><div class="price-note"><b>무료</b>요약 카드까지</div><button type="button" id="lStickyBtn">내 명반 무료로 보기</button></div></div>
 </div>
 
@@ -590,7 +590,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 <div id="rbar2"><button type="button" class="backbtn" id="myback">‹ 처음 화면으로</button></div>
 <div id="myhead"></div><div id="mylist"></div>
 </div></section>
-<footer class="band"><div class="wrap note">자미두수 명반 풀이 · 입력한 내용은 이 브라우저에만 저장돼요.</div></footer>
+<footer class="band"><div class="wrap note">자미두수 명반 풀이 · 로그인하지 않으면 입력한 내용은 이 브라우저에 하루 동안만 남아요.</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/iztro@2.6.5/dist/iztro.min.js"></script>
 <script src="solar.js"></script>
@@ -708,7 +708,7 @@ function bandHTML(v,land){const B=BANDS[v.band],al=bandAlts(v),same=al.every(x=>
     '지금 보이는 건 <b>'+esc(now)+'</b>으로 계산한 한 가지 예예요. '+(same?'이 구간 안에서는 어느 시각이든 명궁'+(land?'(인생의 기본 자리)':'')+' 주성이 <b>'+esc(al[0].ms)+'</b>로 같아요. 다만 다른 별의 자리와 점수는 시각마다 조금씩 달라요.':'같은 구간이라도 시각에 따라 명궁'+(land?'(인생의 기본 자리)':'')+'이 바뀌어요: '+al.map(x=>esc(tKo(x.t,v.band))+'이면 <b>'+esc(x.ms)+'</b>').join(', ')+'.')+
     '<div class="bn-sw">같은 구간 다른 시각 보기'+al.filter(x=>!x.on).map(x=>'<button type="button" data-bt="'+x.t+'">'+esc(tKo(x.t,v.band))+'<small> · '+esc(x.ms)+'</small></button>').join('')+'</div>'}
 function switchBandTime(t){const base=(LAND&&LAND.v)||cur;if(!base||!base.band)return;const v={...base,time:t};const reading=document.body.classList.contains('reading');
-  if(!run(v,false))return;cur=v;try{localStorage.setItem(KEY,JSON.stringify(v))}catch(x){}setForm(v);renderLanding(v,LAND&&LAND.sample);if(reading)readView()}
+  if(!run(v,false))return;cur=v;try{setInp(v)}catch(x){}setForm(v);renderLanding(v,LAND&&LAND.sample);if(reading)readView()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(b){e.preventDefault();switchBandTime(b.dataset.bt)}});
 function buildNT(v){let y,mo,d;
   if(v.cal==='lunar'){const tmp=iztro.astro.byLunar(v.date.replace(/-0?/g,'-'),0,v.sex,v.leap,true,'ko-KR');[y,mo,d]=tmp.solarDate.split('-').map(Number)}
@@ -1082,7 +1082,9 @@ function pick(i){
 $('grid').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c)pick(+c.dataset.i)});
 $('grid').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.cell');if(c){e.preventDefault();pick(+c.dataset.i);goEl($('c'+c.dataset.i))}}});
 $('grid').addEventListener('dblclick',e=>{const c=e.target.closest('.cell');if(c)goEl($('c'+c.dataset.i))});
-const KEY='zwds-input';
+const KEY='zwds-input',DAY=864e5;
+function setInp(v){localStorage.setItem(KEY,JSON.stringify(v));localStorage.setItem(KEY+'-at',String(Date.now()))}
+const fresh=at=>at&&Date.now()-at<DAY;
 // ===== 카카오 로그인 + 기록 저장 (Supabase) =====
 // Supabase 프로젝트를 만든 뒤 아래 두 값만 채우면 로그인이 켜져요. (anon key는 공개용 키라 페이지에 넣어도 괜찮아요)
 const SUPA_URL='https://aigquuowgxgqzavapokq.supabase.co';
@@ -1174,7 +1176,7 @@ async function resume(){const q=new URLSearchParams(location.search),pay=q.get('
   try{sessionStorage.removeItem(PK)}catch(x){}setForm(pend);landGo(pend);if(PAY_ON&&!paid(pend)){$('lPayHold').appendChild($('paybox'));await loadPrice();openPay()}}
 $('paybtn').onclick=payNow;$('restart').onclick=()=>answer('처음부터');$('restart2').onclick=()=>{history.pushState(null,'',location.pathname);chatView();setTimeout(()=>$('lForm').scrollIntoView({block:'start'}),30)};$('paycancel').onclick=()=>{$('paybox').hidden=true};
 const KEYH='zwds-history';
-const hist=()=>{if(ME)return CLOUD;try{return JSON.parse(localStorage.getItem(KEYH)||'[]')}catch(x){return[]}};
+const hist=()=>{if(ME)return CLOUD;try{return JSON.parse(localStorage.getItem(KEYH)||'[]').filter(x=>fresh(x.at))}catch(x){return[]}};
 const hlabel=v=>v.date.replace(/-/g,'.')+' '+(v.cal==='lunar'?'음력':'양력')+' '+(v.notime||!v.time?'시각 모름':v.band&&BANDS[v.band]?BANDS[v.band].n+'(시각 모름, '+v.time.replace(/:(\d)$/,':0$1')+' 예시)':v.time.replace(/:(\d)$/,':0$1'))+' '+(v.sex==='女'?'여자':'남자')+(v.city&&v.city!=='서울'?' '+v.city:'');
 function addHist(v){try{const h=hist().filter(x=>hlabel(x)!==hlabel(v));h.unshift({...v,at:Date.now()});localStorage.setItem(KEYH,JSON.stringify(h.slice(0,20)))}catch(x){}}
 function setv(v){$('kst').checked=v.kst!==false}
@@ -1243,7 +1245,7 @@ async function askPay(){st=7;await loadPrice();await bot('좋다. 복채 '+PRICE
 async function showResult(){
   $('paybox').hidden=true;st=4;await bot('네가 태어나던 밤, 일곱 별이 어디를 비추고 있었는지 보자꾸나…',[],900);
   if(!run(cur,false)){cur={};st=0;return bot('이 날로는 별자리가 맞춰지지 않는구나. 다시 한 번 일러 주렴.\n예: '+EX)}
-  try{localStorage.setItem(KEY,JSON.stringify(cur))}catch(x){}
+  try{setInp(cur)}catch(x){}
   addHist(cur);if(ME&&!PAY_ON&&!paid(cur))saveCloud(cur);
   if(NT){const sh=byHour(a=>sihuaOf(a).join('|'));
     await bot('시각을 모르니 명궁 자리는 비출 수가 없구나. 태어난 시각을 모르면 명궁과 시주 관련 풀이는 참고용으로만 봐 주렴.',[],900);
@@ -1526,7 +1528,7 @@ function landRead(){const e=$('lErr');e.textContent='';const bd=$('lBirth').valu
   return {cal,date:y+'-'+mo+'-'+d,time:notime?'':band?BANDS[band].t[1]:tm.split(':').map(Number).join(':'),sex:segVal('lSex')||'女',leap:cal==='lunar'&&$('lLeap').checked,kst:$('lKst').checked,city,notime,band}}
 function landGo(v,sample){if(!run(v,!!sample&&false)){$('lErr').textContent='이 날짜로는 명반을 그리지 못했어요. 날짜를 다시 확인해 주세요.';return}
   cur=v;$('kst').checked=v.kst!==false;
-  if(!sample){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(x){}addHist(v);if(ME&&!PAY_ON&&!paid(v))saveCloud(v);drawRecent()}
+  if(!sample){try{setInp(v)}catch(x){}addHist(v);if(ME&&!PAY_ON&&!paid(v))saveCloud(v);drawRecent()}
   renderLanding(v,sample);setTimeout(()=>$('lResult').scrollIntoView({behavior:'smooth',block:'start'}),60)}
 let LOGINV=null;
 function loginSheet(open){$('lLoginVeil').classList.toggle('open',open);$('lLoginSheet').classList.toggle('open',open);if(open)setTimeout(()=>$('lLoginYes').focus(),50)}
@@ -1572,7 +1574,7 @@ $('acctSlot').appendChild($('acct'));
 $('lGraph').innerHTML=monthSVG(null);drawRecent();
 
 if(!window.iztro){$('lErr').textContent='계산 라이브러리를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';$('err').textContent='계산 라이브러리를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';say('오늘은 구름이 짙어 별이 보이지 않는구나. 조금 있다 다시 오렴.')}
-else{let v=null;try{v=JSON.parse(localStorage.getItem(KEY)||'null')}catch(x){}
+else{let v=null;try{v=fresh(+localStorage.getItem(KEY+'-at'))?JSON.parse(localStorage.getItem(KEY)||'null'):null}catch(x){}
   if(v&&v.date){setv(v);run(v,false);BOOT=start(true);setForm(v);try{renderLanding(v,false)}catch(e){console.error(e)}}else{v={cal:'solar',date:'2000-01-01',time:'12:00',sex:'男',leap:false,kst:true};setv(v);run(v,true);BOOT=start(false)}}
 }
 </script>
