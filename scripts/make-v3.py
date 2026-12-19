@@ -24,12 +24,12 @@ js = ''.join((here / 'v3' / f).read_text(encoding='utf-8') + '\n' for f in ('lif
 rep('function fbHTML(k){const P=[];', js + 'function fbHTML(k){const P=[];')
 
 # 전체 풀이 책에 3장 '구간마다 읽는 나' 끼우기
-rep("const CHT=['나의 명반','한눈에 보기','인생 그래프',", "const CHT=['나의 명반','한눈에 보기','구간마다 읽는 나','인생 그래프',")
+rep("const CHT=['나의 명반','한눈에 보기','인생 그래프',", "const CHT=['나의 명반','한눈에 보기','네 계절로 읽는 삶','인생 그래프',")
 rep("CH=[[BANDV?[$('bandnote')]:[],[$('sample'),$('grid'),lg]],[...g('sum'),...sp],[[$('life')]],",
     "const LS=mk('div');try{LS.innerHTML=lifeStages()}catch(e){console.error(e)}\n  CH=[[BANDV?[$('bandnote')]:[],[$('sample'),$('grid'),lg]],[...g('sum'),...sp],units(LS),[[$('life')]],")
 rep("free:k===0||k===2}", "free:k===0||k===3}")
 rep("  '삶은 열 해마다 다른 방을 지나가요.",
-    "  '어린 시절부터 노년까지 네 구간으로 나누어 읽어 볼게요. 구간마다 그때 펼쳐지는 이야기를 적고, 문단 끝의 단추를 누르면 왜 그렇게 풀었는지 명반의 근거를 보여 드려요.',\n  '삶은 열 해마다 다른 방을 지나가요.")
+    "  '사람의 한평생에도 봄·여름·가을·겨울이 있어요. 칠성님이 계절마다 이 사람의 별자리를 열어 보고, 그때 어떤 꽃이 피고 어떤 바람이 부는지 들려줄게요. 문단 끝의 별 표시를 누르면 칠성님이 어느 방의 어떤 별을 보았는지 알려 줘요.',\n  '삶은 열 해마다 다른 방을 지나가요.")
 # 올해 운세 책 '올해의 장면들' 끝에 사람·길 쪽 붙이기
 rep("  return out.join('')}\nfunction ringSVG", "  try{out.push(yearPeople())}catch(e){console.error(e)}\n  return out.join('')}\nfunction ringSVG")
 rep("'전체 풀이 1~8장'", "'전체 풀이 1~9장'")
