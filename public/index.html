@@ -454,6 +454,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 .band-note .bn-sw button{background:#1a2247;border:1px solid rgba(232,196,118,.4);color:#f4f1e6;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}.band-note .bn-sw button small{font-weight:500;color:#b9bed6}
 .basis{border-left:3px solid #e8c476;background:rgba(232,196,118,.08);border-radius:0 10px 10px 0;padding:8px 12px!important;margin:.7em 0 .2em!important;color:#e9e4d4!important;font-size:13.5px!important;line-height:1.65;font-family:"Noto Sans KR",sans-serif}
 .basis b{color:#e8c476}.basis .pl{color:#7fe0c3}.basis .mi{color:#ff9db8}
+#land .pick-body{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;font-size:14px;line-height:1.7;color:var(--ink)}#land .pick-body .pk-t{font-weight:900;color:var(--gold);margin-bottom:6px}#land .pick-body .pk-t small{font-weight:500;color:var(--dim)}#land .pick-body p{margin:.45em 0}#land .pick-body .tone{display:none}#land .pk-n{font-size:13px;color:var(--sub);margin:10px 0 0}#land .pk-n b{color:var(--gold)}
 #land .jump{display:inline-block;margin-top:10px;background:var(--gold);color:#241a04;border:0;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:900;cursor:pointer}
 #land .share-btns.three{grid-template-columns:1.3fr 1fr 1fr}
 #land .sc-band{margin-top:10px;font-size:11.5px;color:var(--gold)}
@@ -676,7 +677,7 @@ function build(v){
   const ds=t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate();
   return {a:iztro.astro.bySolar(ds,hourIdx(t.getUTCHours(),t.getUTCMinutes()),v.sex,true,'ko-KR'),ds,t};
 }
-let A=null,sel=null,NT=null,BANDV=null;
+let A=null,sel=null,NT=null,BANDV=null,FIELDS=[];
 // 잡성 이름이 귀인 천월(天鉞)·주성 천상(天相)과 겹치는 것: 잡성 쪽에 한자를 붙여 구분
 // 14주성을 『봉신연의』 인물에 빗댄 이야기 (월정 강의 정리)
 const LEGEND={'자미':['백읍고','존귀함을 맡은 별이에요. 품격 있고 자존심이 세지만 귀가 얇고 마음이 여려서, 곁에서 돕는 별이 있어야 크게 쓰여요.'],'천기':['강태공','지혜와 전략의 별이에요. 늦게 인정받는 만발형이라, 과정을 거치고 숙련된 뒤에 빛나요. 손재주와 기술의 뜻도 있어요.'],'태양':['비간','모두를 고루 비추는 광명정대의 별이에요. 원칙을 지키고 대중 앞에 서는 일, 이름을 알리는 일에 강해요.'],'무곡':['무왕','재물과 무용의 별이에요. 노력한 만큼 얻는 실속 있는 돈이고, 끝까지 해내는 실천력이 있지만 고독할 수 있어요.'],'천동':['문왕','복과 조화의 별이에요. 온순하고 잘 어울리며 편안함을 누리지만, 끝까지 밀어붙이는 힘은 약한 편이에요.'],'염정':['비중','관록과 집착의 별이에요. 좋게 나오면 조직에서 권위를 얻고, 화기·살성을 만나면 관재·구설을 조심해야 해요.'],'천부':['강황후','재물 창고와 자비의 별이에요. 마음이 넉넉해 어려움을 잘 견디고, 땅·부동산과 인연이 있어요.'],'태음':['가부인','청결과 집(전택)의 별이에요. 감성과 예술적 영감이 풍부하고, 어머니와 여성 가족을 뜻하기도 해요.'],'탐랑':['달기','욕망과 재능, 사교성의 별이에요. 주변에 도화성이 많으면 화려한 재능으로, 공망성이 많으면 종교·철학으로 흘러요.'],'거문':['마천금','말과 시비의 별이에요. 좋게 나오면 핵심을 짚는 말솜씨와 연구력, 나쁘게 나오면 구설이에요.'],'천상':['문태사','충성과 도장의 별이에요. 문서·시험·인증과 인연이 있고, 옆에서 보좌하는 자리에서 빛나요. 양옆 궁의 영향을 크게 받아요.'],'칠살':['황비호','전쟁과 돌파의 별이에요. 저돌적이고 속전속결이라, 잘 다스리면 명마가 되고 못 다스리면 다치기 쉬워요.'],'천량':['이정','수명과 어른의 별이에요. 흉을 만나 길로 바꾸는 힘이 있어, 고생을 지나 덕을 베푸는 어른이 돼요.'],'파군':['주왕','소모와 파격의 별이에요. 낡은 틀을 깨는 창조성과 추진력이 있고, 동업·겸업처럼 나뉘는 일과 인연이 있어요.']};
@@ -1069,7 +1070,7 @@ function drawFields(){
   F.push(['자식운','자녀궁',a+'<p>'+(zs.some(n=>['고진','과숙','천형','타라','경양'].includes(n))?'자녀 인연이 조금 늦게 오거나, 서로 거리를 두며 지내는 편이에요. 각자의 시간을 존중하면 정이 오래가요.':'자녀 자리가 비교적 깨끗해 자녀와의 정이 무난하게 이어져요.')+' 자녀궁은 후배·제자·아랫사람으로도 읽어요.</p>'+src([s1]),tone(zi)])}
   {const qi=gk('질액');const m=mainOf(qi);const parts=[...new Set(m.st.map(s=>BODY[s.name]).filter(Boolean))];const bad=A.palaces[qi].minorStars.filter(s=>MINOR[s.name]==='b').length;const P=A.palaces[qi];
   F.push(['건강운','질액궁',(parts.length?'<p>'+esc('타고나기에 '+parts.join(', ')+' 쪽이 약한 편이에요. 이쪽을 정기적으로 검진하고 평소에 잘 챙기면 큰 탈 없이 지낼 거예요.')+'</p>':'')+'<p>'+(bad?'다치거나 갑자기 아픈 일이 생길 수 있으니 무리한 운동과 과로는 조심해요.':'큰 병치레는 적은 편이라, 잘 자고 잘 먹는 기본만 지켜도 건강을 유지해요.')+' 명궁과 신궁의 별이 밝을수록 회복력이 좋다고 봐요.</p><p class="note">전통 해석일 뿐 의학적 판단이 아니에요. 몸이 불편하면 꼭 병원에 가세요.</p>'+src([pname(P)+' '+m.st.map(s=>s.name).join('·')+(P.minorStars.length?' · '+P.minorStars.map(s=>s.name).join('·'):'')]),tone(qi)])}
-  $('fields').innerHTML=F.map(f=>fx(f[0],f[1],f[2],f[3])).join('');
+  FIELDS=F;$('fields').innerHTML=F.map(f=>fx(f[0],f[1],f[2],f[3])).join('');
 }
 function pick(i){
   sel=sel===i?null:i;
@@ -1475,8 +1476,17 @@ function taste(t){[...$('lChips').children].forEach(b=>b.classList.toggle('on',b
   const pn=i=>pname(A.palaces[i]);
   if(t==='year')s='가장 크게 열리는 달은 <b>'+YD.best.m+'월</b>('+esc(pn(YD.best.i))+'의 달), 조심할 달은 <b>'+YD.worst.m+'월</b>이에요. 달마다 무엇이 움직이는지는 전체 풀이 4장 맨 앞에 있어요.<br><button type="button" class="jump" data-ch="3">올해 운세 보기 (4장) →</button>';
   else{const G={money:['재백',MONEY,'재물운'],love:['부처',LOVE,'연애운'],work:['관록',JOB,'직업운']}[t];const b=YD.fm(G[0]),st=mainStarOf(G[0]);
-    s=G[2]+'이 가장 좋은 달은 <b>'+(b?b.m:'?')+'월</b>이에요. '+(st?(t==='work'?'어울리는 일은 '+esc(G[1][st]||'')+'.':esc(firstSent(G[1][st]))):'')+' 자세한 풀이와 점수 근거는 전체 풀이 5장에 있어요.<br><button type="button" class="jump" data-ch="4">분야별 운 보기 (5장) →</button>'}
+    s=G[2]+'이 가장 좋은 달은 <b>'+(b?b.m:'?')+'월</b>이에요. '+(st?(t==='work'?'어울리는 일은 '+esc(G[1][st]||'')+'.':esc(firstSent(G[1][st]))):'');
+    const pk=pickOf(),fd=FIELDS.find(f=>f[0]===PICKF[t]);
+    if(OPEN||pk===t){s+=fd?'<div class="pick-body"><div class="pk-t">'+(OPEN?'':'무료로 고른 분야 · ')+esc(fd[0])+' <small>'+esc(fd[1])+'</small></div>'+fd[2]+'</div>':'';if(!OPEN)s+='<p class="pk-n">다른 분야와 전체 풀이는 복채를 놓으면 열려요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>'}
+    else if(pk)s+='<p class="pk-n">무료로 하나 고를 수 있는 분야는 이미 <b>'+esc({money:'재물운',love:'연애운',work:'직업운'}[pk])+'</b>으로 골랐어요. '+esc(G[2])+' 자세한 풀이는 전체 풀이 5장에 있어요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>';
+    else s+='<p class="pk-n">재물·연애·직업 가운데 <b>한 분야</b>는 자세한 풀이를 무료로 열어 볼 수 있어요. 한 번 고르면 바꿀 수 없어요.</p><button type="button" class="jump" data-pick="'+t+'">'+esc(G[2])+' 자세한 풀이 무료로 열기 →</button>'}
   $('lTaste').innerHTML='<b>맛보기</b> · '+s}
+// 분야 하나 무료로 열기: 명반마다 하나 (이 기기에 기억)
+const PICKF={money:'재물운',love:'연애·결혼운',work:'직업·학업운'},PICKK='zwds-pick';
+const pickMap=()=>{try{return JSON.parse(localStorage.getItem(PICKK)||'{}')}catch(x){return{}}};
+const pickOf=()=>LAND&&LAND.v?pickMap()[openKey(LAND.v)]||'':'';
+function pickField(t){if(!LAND||pickOf())return;const m=pickMap();m[openKey(LAND.v)]=t;try{localStorage.setItem(PICKK,JSON.stringify(m))}catch(x){}taste(t)}
 function stickyFor(){const b=$('lStickyBtn'),n=document.querySelector('#lSticky .price-note');if(LAND&&OPEN){b.textContent='전체 풀이 펼치기';n.innerHTML='<b>열림</b>이 명반 전체'}else if(LAND){b.textContent=unlockLabel();n.innerHTML=PAY_ON?'<b>'+PRICE.toLocaleString()+'원</b>복채':'<b>무료</b>지금은 무료 기간'}else{b.textContent='내 명반 무료로 보기';n.innerHTML='<b>무료</b>요약 카드까지'}}
 // 2027년 월별 흐름 (책 3장에 들어감)
 function drawYMon(){if(!A){$('ymon').innerHTML='';return}const D=YD||yearData();
@@ -1517,7 +1527,7 @@ function landGo(v,sample){if(!run(v,!!sample&&false)){$('lErr').textContent='이
 $('lGo').onclick=()=>{const v=landRead();if(v)landGo(v)};
 $('lSample').onclick=()=>landGo({cal:'solar',date:'1997-6-14',time:'9:30',sex:'女',leap:false,kst:true,city:''},true);
 $('lChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)taste(b.dataset.t)});
-$('lResult').addEventListener('click',e=>{const j=e.target.closest('[data-ch]');if(j){openCh(+j.dataset.ch);return}if(e.target.closest('[data-read]'))reveal()});
+$('lResult').addEventListener('click',e=>{const pk=e.target.closest('[data-pick]');if(pk){pickField(pk.dataset.pick);return}const j=e.target.closest('[data-ch]');if(j){openCh(+j.dataset.ch);return}if(e.target.closest('[data-read]'))reveal()});
 (function(){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target)});$('lSticky').classList.toggle('off',seen.size>0)},{threshold:0});['lForm','lResult','lShare'].forEach(id=>{const el=$(id);if(el)io.observe(el)})})();
 $('lStickyBtn').onclick=()=>{if(LAND&&!OPEN)unlock();else if(LAND)reveal();else $('lForm').scrollIntoView({behavior:'smooth',block:'start'})};
 async function shareText(copyOnly){const t=LAND&&LAND.share;if(!t)return;
