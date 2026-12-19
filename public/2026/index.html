@@ -435,7 +435,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 #land .recent button{background:transparent;color:var(--sub);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;min-height:34px;font-size:12.5px}
 #land .sec-t{font-family:"Noto Serif KR",serif;font-size:18px;margin:34px 2px 12px;color:var(--ink)}
 #land #lSum{margin-top:30px}
-#land .book-card{margin-top:22px}
+#land .book-card{margin-top:22px}.menu-card{margin-top:22px}.menu-card h3{margin:0 0 4px;font-family:"Noto Serif KR",serif;font-size:19px}.menu-card .mn-sub{font-size:13px;color:var(--dim);margin:0 0 10px}.mn-row{display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding:11px 0}.mn-row .mn-i{font-size:22px;width:30px;text-align:center}.mn-row .mn-x{flex:1;min-width:0}.mn-row .mn-x b{display:block;font-size:15px}.mn-row .mn-x small{display:block;font-size:12.5px;color:var(--dim)}.mn-row .mn-p{font-size:11.5px;color:var(--dim);text-align:right;white-space:nowrap}.mn-row .mn-p s{opacity:.7}.mn-row button{margin:4px 0 0}.mn-row.on{background:rgba(232,196,118,.07)}#lMenuView{margin-top:4px}#lMenuView .mn-mon{list-style:none;padding:0;margin:8px 0}#lMenuView .mn-mon li{border-top:1px dashed var(--line);padding:6px 0;font-size:13.5px}#lMenuView .mn-mon li small{display:block;color:var(--dim);font-size:12.5px}
 #land .book-card h3{margin:0;font-family:"Noto Serif KR",serif;font-size:19px}
 #land .btn-share{background:var(--gold);color:#241a04}
 #land .copied{font-size:12.5px;color:var(--mint);text-align:center;min-height:1em;word-break:break-all}
@@ -548,6 +548,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
     </div>
     <div class="teaser-line" id="lTaste"></div>
     <section class="card book-card" id="lBook"></section>
+    <section class="card menu-card" id="lMenu"></section>
     <p class="err" id="lPayMsg" role="status"></p><div id="lPayHold"></div>
     <h3 class="sec-t">요약 한 장 저장·공유</h3>
     <div class="share-card" id="lShare"></div>
@@ -1515,7 +1516,7 @@ function renderLanding(v,sample){LAND={v,sample};OPEN=isOpen(v,sample);payMsg(''
     '<div class="keywords">'+kws.map(k=>'<span>#'+esc(k)+'</span>').join('')+'</div><p class="oneline">“'+esc(line)+'”</p>'+
     '<div class="bars">'+F.map(f=>'<div class="bar-row"><span class="nm">'+f[0]+'</span><div class="track"><div class="fill '+f[2]+'" style="width:'+f[1]+'%"></div></div><span class="val">'+f[1]+'</span></div>').join('')+'</div>'+
     '<p class="free-note">점수는 별 배치로 계산한 참고값이에요(50점이 보통). <b style="color:var(--ink)">분야마다 어떤 사람인지</b>는 전체 풀이 5장에, <b style="color:var(--ink)">달마다 무엇을 하면 좋은지</b>는 4장에 적어 두었어요.</p>';
-  taste('money');
+  taste('money');MSEL='';drawMenu();
   $('lBook').innerHTML='<h3>책처럼 긴 전체 풀이</h3><ul class="includes"><li><span class="ck">✓</span><span><b>명반 그림과 열두 궁 풀이</b> — 궁마다 별과 뜻을 하나씩</span></li><li><span class="ck">✓</span><span><b>'+LY+'년 월별 흐름</b> — 달마다 머무는 궁과 점수</span></li><li><span class="ck">✓</span><span><b>인생 그래프</b> — 10년 단위 대한 흐름</span></li><li><span class="ck">✓</span><span><b>분야별 운과 나와 맞는 꽃</b></span></li></ul>'+(OPEN?'<button type="button" class="cta" data-read>전체 풀이 펼치기</button><p class="cta-sub">'+(LAND.sample?'예시 결과는 전부 열려 있어요':'이 명반은 열려 있어요')+'</p>':priceLine()+'<button type="button" class="cta" data-unlock>'+unlockLabel()+'</button><button type="button" class="sample" data-read>1장 명반 그림 먼저 무료로 보기</button>');
   $('lShare').innerHTML='<div class="sc-top">✦ 칠 성 · 자 미 두 수 ✦</div><div class="sc-star">'+esc(c.label)+'의 사람</div><div class="sc-score">'+YD.total+'<small>점</small></div><p class="sc-line">'+LY+'년 '+top[0]+' '+top[1]+'점, 운이 가장 크게 열리는 달은 '+bm+'월.<br>당신 명반 중심별은 뭐예요?</p><div class="sc-kw">'+kws.map(k=>'<span>#'+esc(k)+'</span>').join('')+'</div><div class="sc-foot">무료로 내 명반 보기 → <b>chilseong.pages.dev</b></div>';
   LAND.sum={label:c.label,han:c.han,total:YD.total,kws,F,line,bm,wm:YD.worst.m,top,band:v.unk?'오후 1시 30분으로 계산 (태어난 시각 모름)':v.band&&BANDS[v.band]?tKo(v.time,v.band)+'으로 계산한 예시 (태어난 시각 모름)':''};
@@ -1532,6 +1533,35 @@ function taste(t){[...$('lChips').children].forEach(b=>b.classList.toggle('on',b
     else if(pk)s+='<p class="pk-n">무료 맛보기는 이미 <b>'+esc({money:'재물운',love:'연애운',work:'직업운',health:'건강운'}[pk])+'</b>으로 봤어요. '+esc(G[2])+'도 보고 싶으면 이 분야만 따로 열 수 있어요.</p><p class="pk-n">복채 <s>'+PICK1+'원</s> <b>지금은 0원</b></p><button type="button" class="jump" data-buy="'+t+'">'+esc(G[2])+' 풀이 0원에 열기 →</button><p class="pk-n">네 분야와 전체 풀이를 한 번에 보려면 아래 전체 풀이를 열어 주세요.</p>';
     else s+='<p class="pk-n">재물·연애·직업·건강 가운데 <b>한 분야</b>는 자세한 풀이를 무료로 열어 볼 수 있어요.</p><button type="button" class="jump" data-pick="'+t+'">'+esc(G[2])+'으로 정하고 무료로 열기 →<small class="pk-w">결제처럼, 한 번 열면 바꿀 수 없어요</small></button>'}
   $('lTaste').innerHTML='<b>맛보기</b> · '+s}
+
+// ===== 따로 사는 운세 메뉴 (2026년 운세·직업·연애·자식·학업) =====
+const MENU=[['year','📅',LY+'년 운세','한 해 점수와 열두 달 흐름'],['work','💼','직업운','어울리는 일, 일이 풀리는 달'],['love','💞','연애운','인연의 모습, 인연이 오는 달'],['child','👶','자식운','자녀와의 인연, 챙길 때'],['study','📚','학업운','공부 스타일, 시험에 좋은 달']];
+const MENU_P=1900,MNK='zwds-menu-2026';let MSEL='';
+const mnMap=()=>{try{return JSON.parse(localStorage.getItem(MNK)||'{}')}catch(x){return{}}};
+const mnOf=()=>LAND&&LAND.v?(LAND.sample?MENU.map(x=>x[0]):mnMap()[openKey(LAND.v)]||[]):[];
+const STUDY={'자미':'스스로 목표를 세우고 이끌 때 공부가 잘 돼요. 반장·조장처럼 책임을 맡으면 더 열심히 해요.','천기':'머리 회전이 빠르고 이해력이 좋아요. 대신 금방 질리니 과목을 번갈아 가며 공부하면 좋아요.','태양':'남에게 설명하면서 배우는 타입이에요. 스터디를 이끌거나 가르쳐 보면 실력이 쑥 늘어요.','무곡':'한 번 정한 목표는 끝까지 파고들어요. 숫자·기술·자격증 공부에 강해요.','천동':'즐거워야 공부가 돼요. 압박보다 편한 분위기와 작은 보상이 맞아요.','염정':'규칙과 계획표가 있으면 집중이 잘 돼요. 경쟁이 있을 때 힘이 나요.','천부':'차근차근 쌓는 공부에 강해요. 기초를 꼼꼼히 다지면 오래 가요.','태음':'조용한 곳에서 혼자 할 때 집중이 잘 돼요. 정리 노트를 만들면 효과가 커요.','탐랑':'관심 있는 것엔 무섭게 몰입해요. 예체능·외국어처럼 즐길 수 있는 분야가 맞아요.','거문':'파고들고 따지는 공부에 강해요. 토론·논술·연구처럼 말과 글을 쓰는 공부가 맞아요.','천상':'선생님이나 좋은 선배를 따라가면 잘해요. 계획을 함께 세워 줄 사람이 있으면 좋아요.','천량':'원리부터 이해해야 머리에 남아요. 의학·법·교육처럼 깊이 있는 공부가 맞아요.','칠살':'짧고 굵게 몰아서 하는 타입이에요. 마감과 목표 점수가 있으면 힘이 나요.','파군':'틀에 박힌 공부는 지루해해요. 새로운 방식이나 실습 위주 공부가 맞아요.'};
+function monOf(g){const p=palBy(g);if(!p||!YD)return null;const i=idxOf(p);const a=YD.months.map(o=>({m:o.m,v:palScore(i,o.mm)}));const sb=[...a].sort((x,y)=>y.v-x.v);return {b:sb[0],w:sb[sb.length-1]}}
+function mstar(g){const p=palBy(g);if(!p)return '';const m=mainOf(idxOf(p));return m.st[0]?m.st[0].name:''}
+function fbody(n){const f=FIELDS.find(x=>x[0]===n);return f?f[2]:''}
+function menuDetail(t){const mo=g=>{const o=monOf(g);return o?'<p>가장 좋은 달은 <b>'+o.b.m+'월</b>('+o.b.v+'점), 조심할 달은 <b>'+o.w.m+'월</b>('+o.w.v+'점)이에요.</p>':''};
+  if(t==='year'){const li=YD.months.map(o=>'<li><b>'+o.m+'월</b> · '+esc(pname(A.palaces[o.i]))+'의 달 · '+o.v+'점'+(o===YD.best?' · 최고의 달':o===YD.worst?' · 조심할 달':'')+'<small>'+esc(mtip(A.palaces[o.i],o.v))+'</small></li>').join('');
+    return '<p>'+LY+'년 전체운 점수는 <b>'+YD.total+'점</b>이에요(50점이 보통). 운이 가장 크게 열리는 달은 <b>'+YD.best.m+'월</b>, 조심할 달은 <b>'+YD.worst.m+'월</b>이에요.</p><ul class="mn-mon">'+li+'</ul>'}
+  if(t==='work')return fbody('직업·학업운')+mo('관록');
+  if(t==='love')return fbody('연애·결혼운')+mo('부처');
+  if(t==='child')return fbody('자식운')+mo('자녀');
+  if(t==='study'){const gi=idxOf(palBy('관록')),pi=idxOf(palBy('부모')),mi=A.palaces.findIndex(p=>p.name==='명궁');const set=[mi,gi,pi];
+    const stars=set.flatMap(i=>[...A.palaces[i].majorStars,...A.palaces[i].minorStars]);const has=n=>stars.some(x=>x.name===n);const hua=h=>stars.find(x=>x.mutagen===h);
+    const st=mstar('관록')||mstar('명궁');let h='<p>'+esc(STUDY[st]||'자기 속도대로 꾸준히 할 때 실력이 쌓여요.')+'</p>';
+    h+='<p>'+(has('문창')||has('문곡')?'문창·문곡이 비춰 글과 시험에 강해요. 자격증·시험 공부에서 성과를 내기 좋아요.':'시험 점수보다 실력으로 인정받는 편이에요. 실습과 경험을 곁들이면 더 잘 남아요.')+'</p>';
+    if(hua('과'))h+='<p>'+esc(hua('과').name)+' 화과가 공부 자리에 있어 이름을 알리는 시험·발표 운이 있어요.</p>';
+    if(hua('기'))h+='<p>'+esc(hua('기').name)+' 화기가 공부 자리에 있어 시험에서 실수하기 쉬워요. 실전 연습과 검토를 꼭 하세요.</p>';
+    h+='<p>'+(tone(pi)==='굴곡이 있는 편'?'서류·원서 일이 꼬이기 쉬우니 접수 마감은 미리미리 챙기세요.':'부모·선생님 자리가 편안해 윗사람의 도움을 받으며 공부하기 좋아요.')+'</p>';
+    const o=monOf('부모');if(o)h+='<p>시험·공부에 좋은 달은 <b>'+o.b.m+'월</b>, 컨디션 관리가 필요한 달은 <b>'+o.w.m+'월</b>이에요.</p>';return h}
+  return ''}
+function drawMenu(){const el=$('lMenu');if(!el)return;if(!YD){el.innerHTML='';return}const own=mnOf();
+  el.innerHTML='<h3>운세 골라 보기</h3><p class="mn-sub">궁금한 운세만 하나씩 따로 열어 볼 수 있어요. 전체 풀이와는 따로예요.</p>'+MENU.map(([k,ic,nm,d])=>{const o=own.includes(k);return '<div class="mn-row'+(MSEL===k?' on':'')+'"><span class="mn-i">'+ic+'</span><span class="mn-x"><b>'+esc(nm)+'</b><small>'+esc(d)+'</small></span>'+(o?'<button type="button" class="jump" data-mv="'+k+'">'+(MSEL===k?'접기':'보기')+'</button>':'<span class="mn-p"><s>'+MENU_P.toLocaleString()+'원</s> 지금 0원<br><button type="button" class="jump" data-mb="'+k+'">열기</button></span>')+'</div>'+(o&&MSEL===k?'<div class="pick-body" id="lMenuView"><div class="pk-t">'+esc(nm)+'</div>'+menuDetail(k)+'</div>':'')}).join('')}
+function buyMenu(k){if(!LAND)return;const v=LAND.v,nm=MENU.find(x=>x[0]===k)[2];fakePay(v,{title:nm+' 자세한 풀이',price:MENU_P,done:nm+' 풀이를 열었어요.',btn:nm+' 보기',ok:()=>{const m=mnMap(),key=openKey(v);m[key]=[...new Set([...(m[key]||[]),k])];try{localStorage.setItem(MNK,JSON.stringify(m))}catch(x){}MSEL=k;drawMenu();const e=$('lMenuView');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})}})}
+$('lMenu').addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(b){buyMenu(b.dataset.mb);return}const vv=e.target.closest('[data-mv]');if(vv){MSEL=MSEL===vv.dataset.mv?'':vv.dataset.mv;drawMenu()}});
 // 분야 하나 무료로 열기: 명반마다 하나 (이 기기에 기억)
 const PICKF={money:'재물운',love:'연애·결혼운',work:'직업·학업운',health:'건강운'},PICKK='zwds-pick-2026';
 const pickMap=()=>{try{return JSON.parse(localStorage.getItem(PICKK)||'{}')}catch(x){return{}}};
