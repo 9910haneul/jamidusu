@@ -1599,6 +1599,7 @@ function yearOne(k,fi,y){const by=birthYear(),age=y-by+1;let h;try{h=A.horoscope
     const ys2=(h.yearly.stars&&h.yearly.stars[fi]||[]).map(s=>String(s.name).replace(/\(.*\)/,''));
     const want=k==='love'||k==='child'?['홍란','천희']:k==='study'?['문창','문곡']:['천마','문창'];const got=ys2.filter(n=>want.includes(n));
     if(got.length){v+=k==='work'?2:4;why.push('그해 '+jo(got.join('·'),'이','가')+' 들어와요')}
+    const dd=decsOf().find(d=>d.r[0]<=age&&age<=d.r[1]);if(dd){const dv=fDecScore(fi,dd);v+=(dv-50)*.7}
     return {y,age,v:Math.max(12,Math.min(97,Math.round(v))),why}}
 function yearsOf(k,fi){const C=FBC[k],by=birthYear(),out=[];
   for(let j=0;j<12;j++){const y=LY+j,age=y-by+1;if(age<C.from+(k==='child'?10:k==='love'?5:0))continue;const o=yearOne(k,fi,y);if(o)out.push(o)}return out}
@@ -1614,7 +1615,7 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
   const Q={work:['나는 어떤 일을 타고났을까','어떤 일이 잘 맞을까','언제 옮기고 언제 버틸까'],love:['나는 어떤 인연을 타고났을까','어떤 사람과 맺어질까','인연은 언제 올까'],child:['나는 어떤 자녀 인연을 타고났을까','자녀는 어떤 아이일까','자녀 경사는 언제일까'],study:['나는 어떤 공부 머리를 타고났을까','무엇을 어떻게 공부할까','시험은 언제가 좋을까']}[k];
   // 1. 한눈에
   const kw=[KW[st0]?'#'+KW[st0]:'',huas[0]?'#'+huas[0].name+' 화'+huas[0].mutagen:'',(m.b?'#빈 궁':'#'+tone(fi))];
-  P.push(['한눈에 보기','','<div class="card"><h3>타고난 '+nm+' '+base+'점</h3>'+fbChips(kw)+'<p class="fbl"><b>보는 자리</b> '+esc(pname(p))+(mn.length?' · 중심별 '+esc(mn.join('·'))+(m.b?'(빌려 옴)':''):'')+'<br><b>전성기</b> '+hi.d.r[0]+'–'+hi.d.r[1]+'세 · <b>조심</b> '+lo.d.r[0]+'–'+lo.d.r[1]+'세'+(cur?'<br><b>지금</b> '+cur.d.r[0]+'–'+cur.d.r[1]+'세 구간 · '+cur.v+'점':'')+(good.length?'<br><b>좋은 해</b> '+good.map(o=>o.y+'년').join(', '):'')+'<br><b>'+LY+'년</b> '+lyV+'점 · 좋은 달 '+mb.m+'월</p><p class="lg">점수는 별 배치로 계산한 참고값이에요(50점이 보통).</p></div>']);
+  P.push(['한눈에 보기','','<div class="card"><h3>타고난 '+nm+' '+base+'점</h3>'+fbChips(kw)+'<p class="fbl"><b>보는 자리</b> '+esc(pname(p))+(mn.length?' · 중심별 '+esc(mn.join('·'))+(m.b?'(빌려 옴)':''):'')+'<br><b>가장 좋은 구간</b> '+hi.d.r[0]+'–'+hi.d.r[1]+'세<br><b>조심할 구간</b> '+lo.d.r[0]+'–'+lo.d.r[1]+'세'+(cur?'<br><b>지금</b> '+cur.d.r[0]+'–'+cur.d.r[1]+'세 구간 · '+cur.v+'점':'')+(good.length?'<br><b>'+(good.some(o=>o.v>=50)?'앞으로 좋은 해':'그나마 나은 해')+'</b> '+good.map(o=>o.y+'년').join(', '):'')+'<br><b>'+LY+'년</b> '+lyV+'점 · 좋은 달 '+mb.m+'월</p><p class="lg">점수는 별 배치로 계산한 참고값이에요(50점이 보통).</p></div>']);
   // 2. 타고난
   const brs=m.b?[]:m.st.map(x=>({n:x.name,v:(LV[x.brightness]||[])[1]||4,l:(LV[x.brightness]||['?'])[0]}));
   let b='<p>'+(m.b?'주성이 없는 빈 궁이라 맞은편의 '+esc(mn.join('·'))+'을 빌려 와요. 빌려 온 별은 힘이 반쯤이라 환경에 따라 모습이 많이 바뀌어요. ':'')+mn.map(n=>esc((DEEP[k]||{})[n]||'')).filter(Boolean).join(' ')+brs.map(x=>x.v>=6?' '+esc(x.n)+'이 밝은 자리('+x.l+')라 좋은 점이 잘 드러나요.':x.v<=2?' '+esc(x.n)+'이 어두운 자리('+x.l+')라 좋은 점이 늦게 드러나요.':'').join('')+'</p>';
