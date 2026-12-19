@@ -145,7 +145,7 @@ main .grid{border:1px solid #3a4b6e;box-shadow:0 0 0 6px #0f1a2e,0 0 40px #1d356
 .pb hr{border:0;text-align:center;margin:.8em 0}.pb hr::after{content:"✦  ✦  ✦";color:#5d6b88;font-size:12px}
 .pb .what,.pb .lg,.pb .note{color:#93a1b8;font-size:14px;font-family:"Noto Sans KR"}
 .pb .tone{display:inline-block;font:700 13px "Noto Sans KR";border-radius:999px;padding:2px 10px;margin:2px 0;background:#22304f;color:#ffd1c2}
-.pb .unit{padding-bottom:.6em}.pb .fimg{text-align:center;margin:4px 0}.myfw .fimg,.pb .myfw .fimg{float:left;margin:2px 14px 6px 0;text-align:left}.myfw::after{content:'';display:block;clear:both}.myfw .myf{margin-top:.2em}.fic{float:right;margin:-4px -4px 0 6px}.fphoto{width:auto;max-width:100%;display:inline-block;filter:drop-shadow(0 6px 14px #0008)}.pb p.more{color:#d3dae8}.pb .unit+.unit{border-top:1px dashed #1f2b44;padding-top:.3em}.pb .card{border:0;padding:0 0 6px}.pb .card h3{margin-top:.9em}
+.pb .unit{padding-bottom:.6em}.pb .fimg{text-align:center;margin:4px 0}.myfw .fimg,.pb .myfw .fimg{float:left;margin:2px 14px 6px 0;text-align:left}.myfw::after{content:'';display:block;clear:both}.myfw .myf{margin-top:.2em}.fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-top:4px}.fgrid2 .fr.sm{border-top:0;align-items:center}.fgrid2 .fic svg,.fgrid2 .fic img{width:22px!important;height:auto!important}.fr.sm{padding:3px 0;gap:6px;line-height:1.3}.fr.sm .m,.fr.sm .k{display:block}.fr.sm b{font-size:15px}.fr.sm .m{font-size:12.5px}.fr.sm .k{font-size:12px}.pb .fr.sm .fic{float:none;margin:0}.fic{float:right;margin:-4px -4px 0 6px}.fphoto{width:auto;max-width:100%;display:inline-block;filter:drop-shadow(0 6px 14px #0008)}.pb p.more{color:#d3dae8}.pb .unit+.unit{border-top:1px dashed #1f2b44;padding-top:.3em}.pb .card{border:0;padding:0 0 6px}.pb .card h3{margin-top:.9em}
 .pb .grid{margin:6px auto 0;font-family:"Noto Sans KR";font-size:15px;line-height:1.5}
 .pb .legend{font-family:"Noto Sans KR"}
 .pb #life svg{width:100%;height:auto}
@@ -442,7 +442,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 #land .foot{text-align:center;font-size:11.5px;color:var(--dim);margin:30px 0 0}
 #land [hidden]{display:none!important}
 .ymon h3{margin:18px 0 6px}.ymon .ymg svg{width:100%;height:auto;display:block;max-width:640px}
-.ymon .ymlist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.ymon li{border-top:1px dashed #2f3f60;padding-top:6px}
+.ymon .ymlist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.ymon.half .ymlist{gap:4px;margin:6px 0}.ymon.half li{padding-top:4px;line-height:1.5}.ymon.half li .lg{font-size:.86em}.ymon.half h3{margin:6px 0 2px}.ymon li{border-top:1px dashed #2f3f60;padding-top:6px}
 .lockbox{border:1px solid rgba(232,196,118,.45);background:rgba(232,196,118,.07);border-radius:16px;padding:16px 18px;font-family:"Noto Sans KR",sans-serif;font-size:15px;line-height:1.7}.lockbox .lk-t{color:#e8c476;font-weight:700;font-size:17px}.lockbox ul{margin:.4em 0;padding-left:1.2em;color:#c9d1ea}.lockbox .lk-p{color:#c9d1ea;font-size:14px}.lockbox .lk-p b{color:#e8c476}.lockbox .cta{display:block;width:100%;margin-top:10px;background:#e8c476;color:#241a04;border:0;border-radius:14px;padding:14px;font-weight:900;font-size:15px;cursor:pointer}
 #land .lk-p{font-size:13px;color:var(--sub);margin:12px 0 0}#land .lk-p b{color:var(--gold)}
 .ymon .tag-good,.ymon .tag-bad{font-size:12px;border-radius:999px;padding:1px 8px;font-weight:700}.ymon .tag-good{background:#e8c476;color:#241a04}.ymon .tag-bad{border:1px solid #9ab8ff;color:#9ab8ff}
@@ -825,11 +825,11 @@ function flowMatch(){const mine=sysOf();const sh=sihuaOf(A);const has=(f,n)=>!!n
   const gk=[0,1,2].find(k=>STAR[sh[k]]),good=gk==null?null:sh[gk],bad=STAR[sh[3]]?sh[3]:null;
   const ok=f=>f!==mine&&!(has(f,good)&&has(f,bad));
   return {mine,good,gk,bad,badRaw:sh[3],goodL:FLOW.filter(f=>ok(f)&&has(f,good)),badL:FLOW.filter(f=>ok(f)&&has(f,bad))}}
-function flowRow(f){return '<div class="fr"><span class="fic">'+flowerSVG(f[3],44)+'</span><div><b>'+esc(f[3])+'</b> <span class="m">'+esc(f[4])+'</span><div class="k">'+esc(f[0])+' · '+esc(f[1])+' 자리</div></div></div>'}
+function flowRow(f){return '<div class="fr sm"><span class="fic">'+flowerSVG(f[3],26)+'</span><div><b>'+esc(f[3])+'</b><div class="m">'+esc(f[4])+'</div><div class="k">'+esc(f[0])+' · '+esc(f[1])+'</div></div></div>'}
 function drawFlow(){if(!A){$('flow').innerHTML='';return}const o=flowMatch(),HN=['화록','화권','화과'];let h='';
   if(o.mine)h+='<div class="fg"><h3>나의 꽃</h3><div class="myfw"><div class="fimg">'+flowerSVG(o.mine[3],76)+'</div><p class="myf">'+esc(o.mine[3])+'</p><p><b>'+esc(o.mine[4])+'</b></p><p>'+esc(o.mine[0])+' · '+esc(o.mine[1])+' 성계. '+esc(o.mine[5])+'</p></div></div>';
-  h+='<div class="fg"><h3>나와 잘 맞는 꽃</h3>'+(o.good?'<p>내 생년 '+HN[o.gk]+' 별인 '+esc(jo(o.good,'이','가'))+' 명궁에 있는 사람의 꽃이에요. 만나면 서로 기회와 도움을 주고받기 쉬운 인연으로 봐요.</p>'+o.goodL.map(flowRow).join(''):'<p>이 해의 사화는 주성에 붙지 않아 잘 맞는 꽃을 따로 고르지 않았어요.</p>')+'</div>';
-  h+='<div class="fg"><h3>나와 잘 안 맞는 꽃</h3>'+(o.bad?'<p>내 생년 화기 별인 '+esc(jo(o.bad,'이','가'))+' 명궁에 있는 사람의 꽃이에요. 마음이 많이 쓰이고 부딪히기 쉬운 인연이라, 서로 한 번 더 배려하면 좋아요.</p>'+o.badL.map(flowRow).join(''):'<p>이 해의 화기는 '+esc(o.badRaw)+'에 붙어서, 명궁 주성으로 가리는 잘 안 맞는 꽃은 없어요.</p>')+'</div>';
+  h+='<div class="fg"><h3>나와 잘 맞는 꽃</h3>'+(o.good?'<p>내 생년 '+HN[o.gk]+' 별인 '+esc(jo(o.good,'이','가'))+' 명궁에 있는 사람의 꽃이에요. 만나면 서로 기회와 도움을 주고받기 쉬운 인연으로 봐요.</p>'+'<div class="fgrid2">'+o.goodL.map(flowRow).join('')+'</div>':'<p>이 해의 사화는 주성에 붙지 않아 잘 맞는 꽃을 따로 고르지 않았어요.</p>')+'</div>';
+  h+='<div class="fg"><h3>나와 잘 안 맞는 꽃</h3>'+(o.bad?'<p>내 생년 화기 별인 '+esc(jo(o.bad,'이','가'))+' 명궁에 있는 사람의 꽃이에요. 마음이 많이 쓰이고 부딪히기 쉬운 인연이라, 서로 한 번 더 배려하면 좋아요.</p>'+'<div class="fgrid2">'+o.badL.map(flowRow).join('')+'</div>':'<p>이 해의 화기는 '+esc(o.badRaw)+'에 붙어서, 명궁 주성으로 가리는 잘 안 맞는 꽃은 없어요.</p>')+'</div>';
   h+='<div class="fg"><p class="note">잘 맞는 꽃과 잘 안 맞는 꽃은 태어난 해의 사화로 쉽게 가려 본 것이라, 실제 궁합은 두 사람의 명반을 함께 봐야 해요. 꽃말은 나라와 출처마다 조금씩 달라요.</p></div>';
   $('flow').innerHTML=h}
 
@@ -1078,7 +1078,7 @@ function drawFields(){
   const peach=['홍란','천희','함지','천요','탐랑','염정'];
   const gk=g=>{const p=palBy(g);return p?idxOf(p):-1};
   const src=(a,g)=>'<p class="basis"><b>근거</b> · '+esc(a.filter(Boolean).join(' / '))+(g&&YD?fieldWhy(g):'')+'</p>';
-  {const [a,s1]=prose('명궁','성격',true);F.push(['성격','명궁 · 신궁',a+'<p>'+esc('나이가 들수록 '+(PS[pk(A.palaces.find(p=>p.isBodyPalace).name)]||'')+' 쪽에 마음이 쏠려요. 신궁이 '+pname(A.palaces.find(p=>p.isBodyPalace))+'에 있기 때문이에요.')+'</p>'+src([s1]),tone(mi)])}
+  {const [a,s1]=prose('명궁','성격',true);F.push(['성격','근거 · '+(s1||'명궁'),'<p>'+a.replace(/<\/p>\s*<p>/g,' ').replace(/^<p>|<\/p>$/g,'')+'</p>',tone(mi)])}
   {const gi=gk('관록');const cg=[...A.palaces[mi].minorStars,...A.palaces[gi].minorStars].some(s=>['문창','문곡'].includes(s.name));const [a,s1]=prose('관록','직업',true);
   F.push(['직업·학업운','관록궁',a+'<p>'+(cg?'문창·문곡이 비춰 시험과 자격증, 글쓰기로 길을 여는 힘이 있어요. 공부를 미루지 않으면 결과가 따라와요.':'시험보다는 실무와 경험으로 크는 편이에요. 현장에서 직접 부딪혀 배우면 실력이 빨리 늘어요.')+'</p>'+src([s1],'관록'),tone(gi)])}
   {const ji=gk('재백');const all=[gk('재백'),gk('전택'),gk('복덕')].flatMap(i=>[...A.palaces[i].majorStars,...A.palaces[i].minorStars]);const lu=all.some(s=>s.name==='록존'||s.mutagen==='록'),jj=all.some(s=>s.mutagen==='기'),kg=all.some(s=>['지공','지겁'].includes(s.name));
@@ -1169,14 +1169,14 @@ async function unlock(){const v=LAND&&LAND.v;if(!v)return;
   await loadPrice();$('lPayHold').appendChild($('paybox'));openPay()}
 function markOpen(v){const l=openList().filter(x=>x!==openKey(v));l.unshift(openKey(v));try{localStorage.setItem(OPENK,JSON.stringify(l.slice(0,50)))}catch(x){}OPEN=true}
 // 지금은 0원: 진짜 결제처럼 결제 화면을 보여 주고, 누르면 결제된 것처럼 연다 (돈은 나가지 않음)
-let PAYV=null,PAYM='kakao';const PMN={kakao:'카카오페이',toss:'토스페이',card:'신용·체크카드'};
+let PAYV=null,PAYM='kakao',PAYO=null;const PMN={kakao:'카카오페이',toss:'토스페이',card:'신용·체크카드'};
 function paySheet(open){$('payVeil').classList.toggle('open',open);$('paySheet').classList.toggle('open',open)}
-function fakePay(v){PAYV=v;const who=vLabel(v);
-  $('payIn').innerHTML='<div class="grab"></div><h3 id="payT">복채 놓기</h3><div class="order"><div>전체 풀이 1~8장<small>'+esc(who)+'</small></div><div class="amt"><s>'+PRICE.toLocaleString()+'원</s><b>0원</b><small>무료 기간 할인</small></div></div>'+
+function fakePay(v,o){PAYV=v;PAYO=o||{title:'전체 풀이 1~8장',price:PRICE,done:'이제 이 명반의 전체 풀이를 모두 볼 수 있어요.',btn:'전체 풀이 보기',ok:()=>{markOpen(v);afterOpen()}};const who=vLabel(v);
+  $('payIn').innerHTML='<div class="grab"></div><h3 id="payT">복채 놓기</h3><div class="order"><div>'+esc(PAYO.title)+'<small>'+esc(who)+'</small></div><div class="amt"><s>'+PAYO.price.toLocaleString()+'원</s><b>0원</b><small>무료 기간 할인</small></div></div>'+
   '<p class="lbl">결제 수단</p><div class="pm">'+Object.keys(PMN).map(k=>'<button type="button" data-pm="'+k+'" class="'+(k===PAYM?'on':'')+'">'+PMN[k]+'</button>').join('')+'</div>'+
   '<label class="agree"><input type="checkbox" id="payAgree"><span>주문 내용을 확인했고, 결제에 동의해요</span></label><p class="err" id="payErr"></p>'+
   '<button type="button" class="go" id="payGo">0원 결제하기</button><button type="button" class="cancel" id="payCancel">다음에 할게요</button>'+
-  '<p class="fine">지금은 무료 기간이라 실제로 돈이 나가지 않아요. 무료 기간이 끝나면 복채 '+PRICE.toLocaleString()+'원으로 바뀌어요.</p>';
+  '<p class="fine">지금은 무료 기간이라 실제로 돈이 나가지 않아요. 무료 기간이 끝나면 '+PAYO.price.toLocaleString()+'원으로 바뀌어요.</p>';
   paySheet(true);setTimeout(()=>$('payGo').focus(),60)}
 $('paySheet').addEventListener('click',e=>{const pm=e.target.closest('[data-pm]');
   if(pm){PAYM=pm.dataset.pm;$('paySheet').querySelectorAll('[data-pm]').forEach(b=>b.classList.toggle('on',b===pm));return}
@@ -1184,10 +1184,10 @@ $('paySheet').addEventListener('click',e=>{const pm=e.target.closest('[data-pm]'
   if(e.target.id==='payGo'){if(!$('payAgree').checked){$('payErr').textContent='결제 동의에 체크해 주세요.';return}
     const b=e.target;b.disabled=true;b.textContent='결제하는 중…';$('payErr').textContent='';
     setTimeout(()=>{const no='CS'+Date.now().toString(36).toUpperCase(),d=new Date();
-      $('payIn').innerHTML='<div class="grab"></div><div class="done"><div class="ok">✓</div><h3 id="payT">복채가 놓였어요</h3><p>이제 이 명반의 전체 풀이를 모두 볼 수 있어요.</p>'+
+      $('payIn').innerHTML='<div class="grab"></div><div class="done"><div class="ok">✓</div><h3 id="payT">복채가 놓였어요</h3><p>'+esc(PAYO.done)+'</p>'+
       '<div class="receipt">결제 금액<span>0원</span><br>결제 수단<span>'+PMN[PAYM]+'</span><br>주문 번호<span>'+no+'</span><br>결제 시각<span>'+d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</span></div>'+
-      '<button type="button" class="go" id="payDone">전체 풀이 보기</button></div>';setTimeout(()=>$('payDone').focus(),60)},1200);return}
-  if(e.target.id==='payDone'){paySheet(false);if(PAYV){markOpen(PAYV);afterOpen()}}});
+      '<button type="button" class="go" id="payDone">'+esc(PAYO.btn)+'</button></div>';setTimeout(()=>$('payDone').focus(),60)},1200);return}
+  if(e.target.id==='payDone'){paySheet(false);if(PAYV&&PAYO)PAYO.ok()}});
 $('payVeil').onclick=()=>{if(!$('payDone'))paySheet(false)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('paySheet').classList.contains('open')&&!$('payDone'))paySheet(false)});
 function afterOpen(){const reading=document.body.classList.contains('reading');if(LAND)renderLanding(LAND.v,LAND.sample);if(CH.length&&reading)layout();if(!reading)reveal()}
@@ -1368,7 +1368,7 @@ const DECTIPK={'명궁':['아이의 타고난 성격이 그대로 드러나는 �
 '전택':['집안 분위기가 아이 마음에 그대로 스며드는 때예요. 편안한 집이 가장 큰 복이에요.','자기만의 공간이나 책상을 마련해 주면 안정감이 커져요.'],
 '복덕':['상상력과 취미가 자라는 때예요. 좋아하는 놀이를 마음껏 하게 해 주세요.','혼자 생각하는 시간이 필요한 아이일 수 있어요. 조용히 쉬는 시간도 존중해 주세요.'],
 '부모':['부모님과 선생님의 영향이 가장 큰 때예요. 칭찬과 믿음이 아이의 그릇을 키워 줘요.','학교생활과 공부에서 어른의 도움을 많이 받아요. 좋은 선생님을 만나는 복이 있어요.']};
-const FMORE={'성격':['명궁은 나를 비추는 거울이에요. 다만 명궁 하나만으로 사람을 다 말할 수는 없어서, 맞은편 천이궁과 삼방의 재백·관록궁까지 함께 봐야 온전한 모습이 보여요.','타고난 성격에는 장점과 약점이 늘 함께 있어요. 약점을 고치려 애쓰기보다 장점이 잘 드러나는 자리를 찾는 것이 자미두수가 말하는 지혜예요.'],
+const FMORE={
 '직업·학업운':['관록궁은 일하는 방식과 공부하는 태도를 보여 줘요. 어떤 직업이 맞는지보다 어떻게 일할 때 힘이 나는지를 읽는 자리예요.','같은 별이라도 시대에 따라 어울리는 직업은 달라져요. 별이 말하는 기질을 지금의 일에 맞게 옮겨 생각해 보세요.'],
 '재물운':['재백궁은 돈을 버는 방식, 전택궁은 모아 두는 그릇, 복덕궁은 돈을 쓰는 마음을 보여 줘요. 세 궁을 함께 보면 재물의 흐름이 보여요.','재물운이 좋아도 새는 곳이 있으면 쌓이지 않아요. 내 별에 맞는 저축 방법 하나를 정해 꾸준히 지키는 것이 가장 확실한 재물운이에요.'],
 '연애·결혼운':['부처궁은 내가 끌리는 사람과 나에게 맞는 사람을 함께 보여 줘요. 둘이 같지 않을 때가 많아서, 끌림과 편안함을 구분해 보는 게 좋아요.','결혼 시기는 대한과 유년에서 부처궁이 움직일 때 많이 봐요. 시기별 흐름 장에서 부처궁 대한이 언제인지도 함께 살펴보세요.'],
@@ -1395,7 +1395,7 @@ function intros(){const mi=A.palaces.findIndex(p=>p.name==='명궁');const m=A.p
   '이 사람의 이야기는 명궁에서 시작돼요. 명궁에는 '+(m.majorStars.length?jo(ms,'이','가')+' 자리 잡고 있어요.':'주성이 없어 맞은편의 '+jo(ms,'을','를')+' 빌려 와요.')+' 먼저 큰 줄기부터 살펴보고, 이 명반에서만 보이는 특별한 무늬도 함께 찾아볼게요.',
   '삶은 열 해마다 다른 방을 지나가요. 어떤 방에서는 별이 환하게 빛나고, 어떤 방에서는 구름이 끼지요. 그 흐름을 한 줄로 이어 그리면 이런 모양이 돼요.',
   '먼저 올해 '+LY+'년을 달마다 짚어 보고, 그다음 어린 시절부터 노년까지 한 시기씩 천천히 걸어가 볼게요. 열 해마다 머무는 방과 그때 찾아오는 별들의 이야기예요.',
-  '이번에는 시간 대신 삶의 갈래를 따라가 볼게요. 성격과 일, 돈, 사랑, 가족, 자녀, 그리고 몸의 이야기예요.',
+  '이번에는 시간 대신 삶의 갈래를 따라가 볼게요.',
   '마지막으로 열두 개의 방을 하나씩 열어 볼게요. 방마다 어떤 별이 머물고 있는지, 그 별이 무슨 이야기를 하는지 들어 보세요.',
   '명궁에 모인 별마다 성격에 어울리는 꽃을 하나씩 골라 두었어요.'+(fw?' 이 사람의 꽃은 「'+fw[3]+'」, 꽃말은 "'+fw[4]+'"예요.':'')+' 태어난 해의 사화로 나와 잘 맞는 꽃과 잘 안 맞는 꽃도 찾아봤어요.',
   '이 책을 덮기 전에, 몇 가지만 기억해 주세요.']}
@@ -1526,26 +1526,27 @@ function renderLanding(v,sample){LAND={v,sample};OPEN=isOpen(v,sample);payMsg(''
 function taste(t){[...$('lChips').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(!YD)return;let s='';
   const pn=i=>pname(A.palaces[i]);
   {const G={money:['재백',MONEY,'재물운'],love:['부처',LOVE,'연애운'],work:['관록',JOB,'직업운'],health:['질액',null,'건강운']}[t];const b=YD.fm(G[0]),st=mainStarOf(G[0]);
-    const pk=pickOf(),fd=FIELDS.find(f=>f[0]===PICKF[t]);
+    const pk=pickOf(),fd=FIELDS.find(f=>f[0]===PICKF[t]),own=OPEN||pk===t||pbOf().includes(t);
     const hl=()=>{const p=palBy('질액'),i=idxOf(p),w=YD.months.map(o=>({m:o.m,v:palScore(i,o.mm)})).sort((a,b)=>a.v-b.v)[0];return '몸을 가장 챙겨야 할 달은 <b>'+w.m+'월</b>이에요.'};
-    s=(OPEN||pk===t)?t==='health'?hl():G[2]+'이 가장 좋은 달은 <b>'+(b?b.m:'?')+'월</b>이에요. '+(st?(t==='work'?'어울리는 일은 '+esc(G[1][st]||'')+'.':esc(firstSent(G[1][st]))):''):'🔒 '+G[2];
-    if(OPEN||pk===t){s+=fd?'<div class="pick-body"><div class="pk-t">'+(OPEN?'':'무료로 고른 분야 · ')+esc(fd[0])+' <small>'+esc(fd[1])+'</small></div>'+fd[2]+'</div>':'';if(!OPEN)s+='<p class="pk-n">다른 분야와 전체 풀이는 복채를 놓으면 열려요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>'}
-    else if(pk)s+='<p class="pk-n">무료로 하나 고를 수 있는 분야는 이미 <b>'+esc({money:'재물운',love:'연애운',work:'직업운',health:'건강운'}[pk])+'</b>으로 골랐어요. '+esc(G[2])+'은 전체 풀이를 열면 볼 수 있어요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>';
+    s=own?t==='health'?hl():G[2]+'이 가장 좋은 달은 <b>'+(b?b.m:'?')+'월</b>이에요. '+(st?(t==='work'?'어울리는 일은 '+esc(G[1][st]||'')+'.':esc(firstSent(G[1][st]))):''):'🔒 '+G[2];
+    if(own){s+=fd?'<div class="pick-body"><div class="pk-t">'+(OPEN?'':pk===t?'무료로 고른 분야 · ':'복채로 연 분야 · ')+esc(fd[0])+' <small>'+esc(fd[1])+'</small></div>'+fd[2]+'</div>':'';if(!OPEN)s+='<p class="pk-n">다른 분야와 전체 풀이는 복채를 놓으면 열려요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>'}
+    else if(pk)s+='<p class="pk-n">무료 맛보기는 이미 <b>'+esc({money:'재물운',love:'연애운',work:'직업운',health:'건강운'}[pk])+'</b>으로 봤어요. '+esc(G[2])+'도 보고 싶으면 이 분야만 따로 열 수 있어요.</p><p class="pk-n">복채 <s>'+PICK1+'원</s> <b>지금은 0원</b></p><button type="button" class="jump" data-buy="'+t+'">'+esc(G[2])+' 풀이 0원에 열기 →</button><p class="pk-n">네 분야와 전체 풀이를 한 번에 보려면 아래 전체 풀이를 열어 주세요.</p>';
     else s+='<p class="pk-n">재물·연애·직업·건강 가운데 <b>한 분야</b>는 자세한 풀이를 무료로 열어 볼 수 있어요. 한 번 고르면 바꿀 수 없어요.</p><button type="button" class="jump" data-pick="'+t+'">'+esc(G[2])+' 자세한 풀이 무료로 열기 →</button>'}
   $('lTaste').innerHTML='<b>맛보기</b> · '+s}
 // 분야 하나 무료로 열기: 명반마다 하나 (이 기기에 기억)
 const PICKF={money:'재물운',love:'연애·결혼운',work:'직업·학업운',health:'건강운'},PICKK='zwds-pick';
 const pickMap=()=>{try{return JSON.parse(localStorage.getItem(PICKK)||'{}')}catch(x){return{}}};
 const pickOf=()=>LAND&&LAND.v?pickMap()[openKey(LAND.v)]||'':'';
+const PICK1=490,PBK='zwds-pick-paid';const pbMap=()=>{try{return JSON.parse(localStorage.getItem(PBK)||'{}')}catch(x){return{}}};const pbOf=()=>LAND&&LAND.v?pbMap()[openKey(LAND.v)]||[]:[];
+function buyField(t){if(!LAND)return;const v=LAND.v,nm={money:'재물운',love:'연애운',work:'직업운',health:'건강운'}[t];fakePay(v,{title:'맛보기 · '+nm+' 자세한 풀이',price:PICK1,done:nm+' 자세한 풀이를 열었어요.',btn:nm+' 풀이 보기',ok:()=>{const m=pbMap(),k=openKey(v);m[k]=[...new Set([...(m[k]||[]),t])];try{localStorage.setItem(PBK,JSON.stringify(m))}catch(x){}taste(t);$('lTaste').scrollIntoView({behavior:'smooth',block:'start'})}})}
 function pickField(t){if(!LAND||pickOf())return;const m=pickMap();m[openKey(LAND.v)]=t;try{localStorage.setItem(PICKK,JSON.stringify(m))}catch(x){}taste(t)}
 function stickyFor(){const b=$('lStickyBtn'),n=document.querySelector('#lSticky .price-note');if(LAND&&OPEN){b.textContent='전체 풀이 펼치기';n.innerHTML='<b>열림</b>이 명반 전체'}else if(LAND){b.textContent=unlockLabel();n.innerHTML=PAY_ON?'<b>'+PRICE.toLocaleString()+'원</b>복채':'<b>무료</b>지금은 무료 기간'}else{b.textContent='내 명반 무료로 보기';n.innerHTML='<b>무료</b>요약 카드까지'}}
 // 2027년 월별 흐름 (책 3장에 들어감)
 function drawYMon(){if(!A){$('ymon').innerHTML='';return}const D=YD||yearData();
   const li=o=>{const p=A.palaces[o.i];return '<li><b>'+o.m+'월</b> · '+esc(pname(p))+'의 달 · '+o.v+'점'+(o===D.best?' <span class="tag-good">가장 열리는 달</span>':o===D.worst?' <span class="tag-bad">조심할 달</span>':'')+'<br><span class="lg">'+esc(firstSent(PAL[p.name.replace('궁','')]||PAL[p.name]||''))+'</span></li>'};
-  const grp=[0,4,8].map(k=>'<div class="ymon"><ul class="ymlist">'+D.months.slice(k,k+4).map(li).join('')+'</ul></div>').join('');
+  const grp=[[0,'상반기 · 1~6월'],[6,'하반기 · 7~12월']].map(([k,t])=>'<div class="ymon half"><h3>'+t+'</h3><ul class="ymlist">'+D.months.slice(k,k+6).map(li).join('')+'</ul></div>').join('');
   let yh='';try{yh=yearHua()}catch(e){console.error(e)}
-  $('ymon').innerHTML='<div class="ymon"><h3>올해 운세 · '+LY+'년 월별 흐름</h3><div class="ymg">'+monthSVG(D.months,true)+'</div><p class="lg">세로축은 점수예요(100점 만점, 50점이 보통). 달은 양력 15일 무렵에 머무는 궁(유월)을 봐요.</p></div>'+grp+yh+
-    '<div class="ymon"><p class="basis"><b>'+D.best.m+'월 '+D.best.v+'점의 근거</b> · '+esc(pname(A.palaces[D.best.i]))+'과 삼방사정 · '+whyHTML(D.best.i,D.best.mm)+'</p><p class="basis"><b>'+D.worst.m+'월 '+D.worst.v+'점의 근거</b> · '+esc(pname(A.palaces[D.worst.i]))+'과 삼방사정 · '+whyHTML(D.worst.i,D.worst.mm)+'</p></div>'}
+  $('ymon').innerHTML='<div class="ymon"><h3>올해 운세 · '+LY+'년 월별 흐름</h3><div class="ymg">'+monthSVG(D.months,true)+'</div><p class="lg">세로축은 점수예요(100점 만점, 50점이 보통). 달은 양력 15일 무렵에 머무는 궁(유월)을 봐요.</p></div>'+grp+yh}
 // 입력 폼
 function segVal(id){const b=$(id).querySelector('.on');return b?b.dataset.v:''}
 function segSet(id,v){[...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
@@ -1584,7 +1585,7 @@ $('lLoginVeil').onclick=()=>loginSheet(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('lLoginSheet').classList.contains('open'))loginSheet(false)});
 $('lSample').onclick=()=>landGo({cal:'solar',date:'1997-6-14',time:'9:30',sex:'女',leap:false,kst:true,city:''},true);
 $('lChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)taste(b.dataset.t)});
-$('lResult').addEventListener('click',e=>{const pk=e.target.closest('[data-pick]');if(pk){pickField(pk.dataset.pick);return}const j=e.target.closest('[data-ch]');if(j){openCh(+j.dataset.ch);return}if(e.target.closest('[data-read]'))reveal()});
+$('lResult').addEventListener('click',e=>{const pk=e.target.closest('[data-pick]');if(pk){pickField(pk.dataset.pick);return}const by=e.target.closest('[data-buy]');if(by){buyField(by.dataset.buy);return}const j=e.target.closest('[data-ch]');if(j){openCh(+j.dataset.ch);return}if(e.target.closest('[data-read]'))reveal()});
 (function(){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target)});$('lSticky').classList.toggle('off',seen.size>0)},{threshold:0});['lForm','lResult','lShare'].forEach(id=>{const el=$(id);if(el)io.observe(el)})})();
 $('lStickyBtn').onclick=()=>{if(LAND&&!OPEN)unlock();else if(LAND)reveal();else $('lForm').scrollIntoView({behavior:'smooth',block:'start'})};
 async function shareText(copyOnly){const t=LAND&&LAND.share;if(!t)return;
