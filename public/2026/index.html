@@ -1532,7 +1532,7 @@ function taste(t){[...$('lChips').children].forEach(b=>b.classList.toggle('on',b
     s=own?t==='health'?hl():G[2]+'이 가장 좋은 달은 <b>'+(b?b.m:'?')+'월</b>이에요. '+(st?(t==='work'?'어울리는 일은 '+esc(G[1][st]||'')+'.':esc(firstSent(G[1][st]))):''):'🔒 '+G[2];
     if(own){s+=fd?'<div class="pick-body"><div class="pk-t">'+(OPEN?'':pk===t?'무료로 고른 분야 · ':'복채로 연 분야 · ')+esc(fd[0])+' <small>'+esc(fd[1])+'</small></div>'+fd[2]+'</div>':'';if(!OPEN)s+='<p class="pk-n">다른 분야와 전체 풀이는 복채를 놓으면 열려요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>'}
     else if(pk)s+='<p class="pk-n">무료 맛보기는 이미 <b>'+esc({money:'재물운',love:'연애운',work:'직업운',health:'건강운'}[pk])+'</b>으로 봤어요. '+esc(G[2])+'도 보고 싶으면 이 분야만 따로 열 수 있어요.</p><p class="pk-n">복채 <s>'+PICK1+'원</s> <b>지금은 0원</b></p><button type="button" class="jump" data-buy="'+t+'">'+esc(G[2])+' 풀이 0원에 열기 →</button><p class="pk-n">네 분야와 전체 풀이를 한 번에 보려면 아래 전체 풀이를 열어 주세요.</p>';
-    else s+='<p class="pk-n">재물·연애·직업·건강 가운데 <b>한 분야</b>는 자세한 풀이를 무료로 열어 볼 수 있어요.</p><button type="button" class="jump" data-pick="'+t+'">'+esc(G[2])+'으로 정하고 무료로 열기 →<small class="pk-w">결제처럼, 한 번 열면 바꿀 수 없어요</small></button>'}
+    else s+='<p class="pk-n">재물·연애·직업·건강 가운데 <b>한 분야</b>는 자세한 풀이를 무료로 열어 볼 수 있어요.</p><button type="button" class="jump" data-pick="'+t+'">'+esc(G[2])+'으로 정하고 무료로 열기 →<small class="pk-w">한 번 결제하면 바꿀 수 없어요</small></button>'}
   $('lTaste').innerHTML='<b>맛보기</b> · '+s}
 
 
