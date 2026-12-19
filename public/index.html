@@ -1477,10 +1477,10 @@ function taste(t){[...$('lChips').children].forEach(b=>b.classList.toggle('on',b
   const pn=i=>pname(A.palaces[i]);
   if(t==='year')s='가장 크게 열리는 달은 <b>'+YD.best.m+'월</b>('+esc(pn(YD.best.i))+'의 달), 조심할 달은 <b>'+YD.worst.m+'월</b>이에요. 달마다 무엇이 움직이는지는 전체 풀이 4장 맨 앞에 있어요.<br><button type="button" class="jump" data-ch="3">올해 운세 보기 (4장) →</button>';
   else{const G={money:['재백',MONEY,'재물운'],love:['부처',LOVE,'연애운'],work:['관록',JOB,'직업운']}[t];const b=YD.fm(G[0]),st=mainStarOf(G[0]);
-    s=G[2]+'이 가장 좋은 달은 <b>'+(b?b.m:'?')+'월</b>이에요. '+(st?(t==='work'?'어울리는 일은 '+esc(G[1][st]||'')+'.':esc(firstSent(G[1][st]))):'');
     const pk=pickOf(),fd=FIELDS.find(f=>f[0]===PICKF[t]);
+    s=(OPEN||pk===t)?G[2]+'이 가장 좋은 달은 <b>'+(b?b.m:'?')+'월</b>이에요. '+(st?(t==='work'?'어울리는 일은 '+esc(G[1][st]||'')+'.':esc(firstSent(G[1][st]))):''):'🔒 '+G[2];
     if(OPEN||pk===t){s+=fd?'<div class="pick-body"><div class="pk-t">'+(OPEN?'':'무료로 고른 분야 · ')+esc(fd[0])+' <small>'+esc(fd[1])+'</small></div>'+fd[2]+'</div>':'';if(!OPEN)s+='<p class="pk-n">다른 분야와 전체 풀이는 복채를 놓으면 열려요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>'}
-    else if(pk)s+='<p class="pk-n">무료로 하나 고를 수 있는 분야는 이미 <b>'+esc({money:'재물운',love:'연애운',work:'직업운'}[pk])+'</b>으로 골랐어요. '+esc(G[2])+' 자세한 풀이는 전체 풀이 5장에 있어요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>';
+    else if(pk)s+='<p class="pk-n">무료로 하나 고를 수 있는 분야는 이미 <b>'+esc({money:'재물운',love:'연애운',work:'직업운'}[pk])+'</b>으로 골랐어요. '+esc(G[2])+'은 전체 풀이를 열면 볼 수 있어요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>';
     else s+='<p class="pk-n">재물·연애·직업 가운데 <b>한 분야</b>는 자세한 풀이를 무료로 열어 볼 수 있어요. 한 번 고르면 바꿀 수 없어요.</p><button type="button" class="jump" data-pick="'+t+'">'+esc(G[2])+' 자세한 풀이 무료로 열기 →</button>'}
   $('lTaste').innerHTML='<b>맛보기</b> · '+s}
 // 분야 하나 무료로 열기: 명반마다 하나 (이 기기에 기억)
