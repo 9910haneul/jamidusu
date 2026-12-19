@@ -558,6 +558,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
   <p class="foot">점수는 명반의 별 배치로 계산한 참고용 값이에요. 운명을 단정하지 않아요.</p>
 </div>
 <div class="veil" id="lLoginVeil"></div><div class="sheet" id="lLoginSheet" role="dialog" aria-modal="true" aria-labelledby="lLoginT"><div class="in"><div class="grab"></div><h3 id="lLoginT">로그인하지 않으면 오늘만 볼 수 있어요</h3><p class="fine" style="text-align:left;font-size:13.5px;color:var(--sub);margin:10px 0 16px">로그인하지 않으면 <b>오늘(24시간)만</b> 이 기기에서 다시 볼 수 있어요. 카카오로 로그인하면 마이페이지에 저장돼서 <b>계속</b> 다시 볼 수 있어요.</p><button type="button" class="cta" id="lLoginYes">카카오로 로그인하고 보기</button><button type="button" class="sample" id="lLoginNo">저장 없이 그냥 볼게요</button></div></div>
+<div class="veil" id="mtVeil"></div><div class="sheet" id="mtSheet" role="dialog" aria-modal="true" aria-labelledby="mtT"><div class="in"><div class="grab"></div><h3 id="mtT">궁합을 볼 상대의 생일을 알려 주세요</h3><p class="fine" style="text-align:left;font-size:13.5px;color:var(--sub);margin:10px 0 14px">양력 생년월일이 필요해요. 태어난 시각을 모르면 띠와 생년 사화로 보는 부분만 정확해요.</p><div style="display:grid;gap:10px"><div><label for="mtBirth">상대 생년월일 (양력)</label><input type="date" id="mtBirth" min="1900-01-01" max="2100-12-31"></div><div class="trow"><select id="mtHour" aria-label="상대 태어난 시"><option value="">시각 모름</option></select><div class="seg" id="mtSex"><button type="button" data-v="女">여성</button><button type="button" class="on" data-v="男">남성</button></div></div><p class="fine" id="mtErr" style="color:#ff9a9a;margin:0;min-height:1em"></p></div><button type="button" class="cta" id="mtGo" style="margin-top:8px">이 사람과 궁합 보기</button><button type="button" class="sample" id="mtNo">닫기</button></div></div>
 <div class="sticky" id="lSticky"><div class="in"><div class="price-note"><b>무료</b>요약 카드까지</div><button type="button" id="lStickyBtn">내 명반 무료로 보기</button></div></div>
 </div>
 
@@ -1319,7 +1320,7 @@ async function showResult(){
 function reveal(){if(location.hash!=='#read')location.hash='read';else readView()}
 function readView(){if(!CH.length){history.replaceState(null,'',location.pathname);return}
   document.body.classList.remove('mine');$('mypage').hidden=true;document.body.classList.add('reading');$('out').hidden=false;
-  $('rtitle').textContent=FB?(MENU.find(x=>x[0]===FB)||['','','',''])[2]+(FB==='year'?' 책':' 평생운 책'):A?(A.solarDate.replace(/-/g,'.')+' · '+A.time+' 의 명반'+(BANDV?' (시각 모름 예시)':'')):NT?(NT.ds.replace(/-/g,'.')+' · 시각 모름'):'';$('ntbar').hidden=!NT;
+  $('rtitle').textContent=FB?(MENU.find(x=>x[0]===FB)||['','','',''])[2]+(FB==='year'||FB==='match'?' 책':' 평생운 책'):A?(A.solarDate.replace(/-/g,'.')+' · '+A.time+' 의 명반'+(BANDV?' (시각 모름 예시)':'')):NT?(NT.ds.replace(/-/g,'.')+' · 시각 모름'):'';$('ntbar').hidden=!NT;
   layout();show(0,true);if(window._goCh!=null){const i=BP.findIndex(p=>+p.dataset.ch===window._goCh);window._goCh=null;if(i>=0)show(i,true)}scrollTo(0,0)}
 function openCh(k){window._goCh=k;reveal()}
 function chatView(){document.body.classList.remove('reading');$('out').hidden=true;
@@ -1599,6 +1600,7 @@ function fbHTML(k){const P=[];
      P.push(['분야별 올해 운','분야마다 올해 점수와 좋은 달이에요.','<div class="ymon half"><ul class="ymlist">'+FL.slice(0,3).map(fr).join('')+'</ul></div><div class="ymon half"><ul class="ymlist">'+FL.slice(3).map(fr).join('')+'</ul></div>'])}
     let yh='';try{yh=yearHua()}catch(e){}if(yh)P.push(['올해 사화','올해 하늘이 바꿔 놓는 네 가지 기운이에요.',yh.replace(/class="ymon"/g,'class="yhx"')]);
     return P}
+  if(k==='match')return matchBook();
   return fieldDeep(k)}
 // ----- 분야 책 심화 자료 (강의노트 성요론·궁선·사화 바탕) -----
 const STEMH={'갑':['염정','파군','무곡','태양'],'을':['천기','천량','자미','태음'],'병':['천동','천기','문창','염정'],'정':['태음','천동','천기','거문'],'무':['탐랑','태음','우필','천기'],'기':['무곡','탐랑','천량','문곡'],'경':['태양','무곡','태음','천동'],'신':['거문','태양','문곡','문창'],'임':['천량','자미','좌보','무곡'],'계':['파군','거문','태음','탐랑']};
@@ -1752,7 +1754,7 @@ function openFieldBook(k){if(!A||!YD)return;if(!FB)MAINCH=CH;FB=k;const P=fbHTML
   CH=P.map(([t,intro,html],n)=>{const d=mk('div',null,html);return {t,intro,b:units(d).map(u=>u.filter(Boolean)).filter(u=>u.length),scroll:false,free:false}});
   finishCH();pgI=0;reveal()}
 // ===== 따로 사는 운세 메뉴 (2027년 운세·직업·연애·자식·학업) =====
-const MENU=[['year','📅',LY+'년 운세','한 해 점수 · 열두 달 · 분야별 올해 운 · 올해 사화'],['work','💼','직업운','맞는 일 · 직장형/사업형 · 평생 흐름 · 옮기기 좋은 해'],['love','💞','연애운','배우자 모습 · 만나는 곳 · 결혼 시기 · 인연이 오는 해'],['child','👶','자식운','자녀 성향 · 자녀 인연 시기 · 자녀 경사가 있는 해'],['study','📚','학업운','공부법 · 맞는 전공 · 시험운 · 합격에 좋은 해'],['health','🌿','건강운','타고난 체질 · 챙길 곳 · 마음 건강 · 몸을 아낄 해']];
+const MENU=[['year','📅',LY+'년 운세','한 해 점수 · 열두 달 · 분야별 올해 운 · 올해 사화'],['work','💼','직업운','맞는 일 · 직장형/사업형 · 평생 흐름 · 옮기기 좋은 해'],['love','💞','연애운','배우자 모습 · 만나는 곳 · 결혼 시기 · 인연이 오는 해'],['child','👶','자식운','자녀 성향 · 자녀 인연 시기 · 자녀 경사가 있는 해'],['study','📚','학업운','공부법 · 맞는 전공 · 시험운 · 합격에 좋은 해'],['health','🌿','건강운','타고난 체질 · 챙길 곳 · 마음 건강 · 몸을 아낄 해'],['match','💑','궁합','통하는 별 · 띠로 본 인연 · 서로 주고받는 것 · 함께 좋은 해']];
 const MENU_P=1900,MNK='zwds-menu';let MSEL='';
 const mnMap=()=>{try{return JSON.parse(localStorage.getItem(MNK)||'{}')}catch(x){return{}}};
 const mnOf=()=>LAND&&LAND.v?(LAND.sample?MENU.map(x=>x[0]):mnMap()[openKey(LAND.v)]||[]):[];
@@ -1776,9 +1778,88 @@ function menuDetail(t){const mo=g=>{const o=monOf(g);return o?'<p>가장 좋은 
     const o=monOf('부모');if(o)h+='<p>시험·공부에 좋은 달은 <b>'+o.b.m+'월</b>, 컨디션 관리가 필요한 달은 <b>'+o.w.m+'월</b>이에요.</p>';return h}
   return ''}
 function drawMenu(){const el=$('lMenu');if(!el)return;if(!YD){el.innerHTML='';return}const own=mnOf();
-  el.innerHTML='<h3>운세 골라 보기</h3><p class="mn-sub">궁금한 운세만 하나씩 따로 열어 책으로 볼 수 있어요. 전체 풀이와는 따로예요.</p>'+MENU.map(([k,ic,nm,d])=>{const o=own.includes(k);return '<div class="mn-row'+(MSEL===k?' on':'')+'"><span class="mn-i">'+ic+'</span><span class="mn-x"><b>'+esc(nm)+'</b><small>'+esc(d)+'</small></span>'+(o?'<button type="button" class="jump" data-mv="'+k+'">책 펼치기</button>':'<span class="mn-p"><s>'+MENU_P.toLocaleString()+'원</s> 지금 0원<br><button type="button" class="jump" data-mb="'+k+'">열기</button></span>')+'</div>'}).join('')}
-function buyMenu(k){if(!LAND)return;const v=LAND.v,nm=MENU.find(x=>x[0]===k)[2];fakePay(v,{title:nm+' 자세한 풀이',price:MENU_P,done:nm+' 풀이를 열었어요.',btn:nm+' 책 펼치기',ok:()=>{const m=mnMap(),key=openKey(v);m[key]=[...new Set([...(m[key]||[]),k])];try{localStorage.setItem(MNK,JSON.stringify(m))}catch(x){}drawMenu();openFieldBook(k)}})}
-$('lMenu').addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(b){buyMenu(b.dataset.mb);return}const vv=e.target.closest('[data-mv]');if(vv){openFieldBook(vv.dataset.mv)}});
+  el.innerHTML='<h3>운세 골라 보기</h3><p class="mn-sub">궁금한 운세만 하나씩 따로 열어 책으로 볼 수 있어요. 전체 풀이와는 따로예요.</p>'+MENU.map(([k,ic,nm,d])=>{const o=own.includes(k);return '<div class="mn-row'+(MSEL===k?' on':'')+'"><span class="mn-i">'+ic+'</span><span class="mn-x"><b>'+esc(nm)+'</b><small>'+esc(d)+'</small></span>'+(o?'<button type="button" class="jump" data-mv="'+k+'">책 펼치기</button>'+(k==='match'?'<br><button type="button" class="jump" data-mate="1" style="margin-top:6px">상대 바꾸기</button>':''):'<span class="mn-p"><s>'+MENU_P.toLocaleString()+'원</s> 지금 0원<br><button type="button" class="jump" data-mb="'+k+'">열기</button></span>')+'</div>'}).join('')}
+function buyMenu(k){if(!LAND)return;if(k==='match'&&!MATE_GO){mateSheet(true);return}MATE_GO=false;const v=LAND.v,nm=MENU.find(x=>x[0]===k)[2];fakePay(v,{title:nm+' 자세한 풀이',price:MENU_P,done:nm+' 풀이를 열었어요.',btn:nm+' 책 펼치기',ok:()=>{const m=mnMap(),key=openKey(v);m[key]=[...new Set([...(m[key]||[]),k])];try{localStorage.setItem(MNK,JSON.stringify(m))}catch(x){}drawMenu();openFieldBook(k)}})}
+$('lMenu').addEventListener('click',e=>{if(e.target.closest('[data-mate]')){mateSheet(true);return}const b=e.target.closest('[data-mb]');if(b){buyMenu(b.dataset.mb);return}const vv=e.target.closest('[data-mv]');if(vv){openFieldBook(vv.dataset.mv)}});
+
+// ===== 궁합 (김명희 「중급 2권 궁합편」: 상계·태세입괘) =====
+const MTK='zwds-mate';let MATE_GO=false;
+const mateMap=()=>{try{return JSON.parse(localStorage.getItem(MTK)||'{}')}catch(x){return{}}};
+const mateOf=()=>LAND&&LAND.v?mateMap()[openKey(LAND.v)]||null:null;
+(()=>{const h=$('mtHour');for(let i=0;i<24;i++)h.insertAdjacentHTML('beforeend','<option value="'+i+'">'+(i<12?'오전 ':'오후 ')+((i%12)||12)+'시</option>')})();
+function mateSheet(open){$('mtVeil').classList.toggle('open',open);$('mtSheet').classList.toggle('open',open);if(open){const m=mateOf();if(m){$('mtBirth').value=m.date;$('mtHour').value=m.h===''?'':String(m.h);[...$('mtSex').children].forEach(b=>b.classList.toggle('on',b.dataset.v===m.sex))}$('mtErr').textContent=''}}
+$('mtSex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('mtSex').children].forEach(x=>x.classList.toggle('on',x===b))});
+$('mtVeil').onclick=()=>mateSheet(false);$('mtNo').onclick=()=>mateSheet(false);
+$('mtGo').onclick=()=>{const d=$('mtBirth').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){$('mtErr').textContent='생년월일을 골라 주세요.';return}
+  const sx=([...$('mtSex').children].find(b=>b.classList.contains('on'))||{dataset:{v:'男'}}).dataset.v,h=$('mtHour').value;
+  const m=mateMap();m[openKey(LAND.v)]={date:d,h,sex:sx};try{localStorage.setItem(MTK,JSON.stringify(m))}catch(x){}
+  mateSheet(false);const own=mnOf().includes('match');if(own){openFieldBook('match');return}MATE_GO=true;buyMenu('match')};
+function mateChart(m){const v={date:m.date,time:m.h===''?'13:30':String(m.h).padStart(2,'0')+':00',sex:m.sex,cal:'solar',kst:true,city:'서울'};return build(v).a}
+const LUCKY=[['무곡','파군','버는 사람과 쓰는 사람'],['천부','천상','창고와 도장'],['칠살','천동','부지런함과 느긋함'],['천기','천량','지혜와 어른스러움'],['염정','자미','둘 다 일을 중시'],['자미','칠살','이끄는 사람과 따르며 힘을 보태는 사람'],['태양','태음','해와 달']];
+const SAMEX={'천부':'둘 다 굽히지 않아 말다툼이 잦을 수 있어요','태음':'둘 다 꼼꼼하고 느려 결정이 늦어질 수 있어요','무곡':'둘 다 일에 바빠 함께하는 재미를 챙겨야 해요','염정':'자존심이 부딪히기 쉬워요'};
+function matchBook(){const me=A,m=mateOf();if(!m)return [['궁합','상대 생일이 필요해요.','<p>운세 골라 보기에서 궁합의 "상대 바꾸기"로 생일을 넣어 주세요.</p>']];
+  const B=mateChart(m),nt=m.h==='';const P=[];
+  const role=(X,n)=>X.palaces.find(p=>pkey(p)===n||p.name===n);const ri=(X,n)=>X.palaces.indexOf(role(X,n));
+  const majors=(X,i)=>{const st=X.palaces[i].majorStars.map(x=>x.name);return st.length?st:X.palaces[(i+6)%12].majorStars.map(x=>x.name)};
+  const mi=X=>X.palaces.findIndex(p=>p.name==='명궁'),bi=X=>X.palaces.findIndex(p=>p.isBodyPalace);
+  const cores=X=>[...new Set([...majors(X,mi(X)),...majors(X,bi(X))])];
+  const spouse=X=>majors(X,ri(X,'부처'));
+  const ziw=X=>X.palaces.findIndex(p=>p.majorStars.some(x=>x.name==='자미'));
+  const yb=X=>X.chineseDate.split(' ')[0],stemOf=X=>yb(X)[0],brOf=X=>yb(X)[1];
+  const natJi=X=>X.palaces.flatMap(p=>[...p.majorStars,...p.minorStars].filter(x=>x.mutagen==='기').map(x=>x.name));
+  const whereIn=(X,n)=>X.palaces.findIndex(p=>[...p.majorStars,...p.minorStars].some(x=>x.name===n));
+  const myN='나',yoN='상대';let sc=50;const good=[],bad=[];
+  // 상계
+  const mC=cores(me),yC=cores(B),mS=spouse(me),yS=spouse(B);
+  const s1=mS.filter(n=>yC.includes(n)),s2=yS.filter(n=>mC.includes(n)),same=mC.filter(n=>yC.includes(n));
+  let a='';
+  if(s1.length){sc+=8;a+='<p><b>내 배우자 자리의 별이 상대에게 있어요</b> · 내 부처궁의 '+esc(s1.join('·'))+jo(s1.join('·'),'이','가').slice(s1.join('·').length)+' 상대의 명궁·신궁에 있어요. 내가 그리던 배우자의 모습을 상대가 지닌 셈이라 가장 좋게 보는 인연이에요.</p>';good.push('내가 그리던 짝의 별')}
+  if(s2.length){sc+=8;a+='<p><b>상대 배우자 자리의 별이 나에게 있어요</b> · 상대 부처궁의 '+esc(s2.join('·'))+jo(s2.join('·'),'이','가').slice(s2.join('·').length)+' 내 명궁·신궁에 있어요. 상대도 나에게서 바라던 모습을 봐요.'+(s1.length?' 서로 엇갈려 들어간 "내 명 속에 네가 있고 네 명 속에 내가 있는" 모양이에요.':'')+'</p>';good.push('상대가 그리던 짝의 별')}
+  if(same.length){const ex=same.filter(n=>SAMEX[n]);sc+=ex.length?2:5;a+='<p><b>같은 별을 지녔어요</b> · 두 사람 모두 명궁·신궁에 '+esc(same.join('·'))+jo(same.join('·'),'이','가').slice(same.join('·').length)+' 있어요. 말하지 않아도 통하고 취향이 비슷해요.'+(ex.length?' 다만 '+esc(SAMEX[ex[0]])+'.':'')+'</p>';good.push('같은 별')}
+  const zm=ziw(me),zy=ziw(B);if(zm===zy){sc+=6;a+='<p><b>명반 짜임이 같아요(동반)</b> · 두 사람의 자미가 같은 자리에 있어 열네 주성의 배치가 똑같아요. 서로의 습관을 잘 받아들여요.</p>';good.push('같은 짜임')}
+  else if((zm+6)%12===zy){sc+=4;a+='<p><b>명반 짜임이 마주 봐요(대반)</b> · 자미가 서로 마주 보는 자리라, 잘 어울리는 사람들에게 흔한 모양이에요.</p>';good.push('마주 보는 짜임')}
+  const lk=LUCKY.filter(([x,y])=>(mC.includes(x)&&yC.includes(y))||(mC.includes(y)&&yC.includes(x)));
+  if(lk.length){sc+=4;a+='<p><b>서로 채워 줘요</b> · '+lk.map(([x,y,t])=>esc(x)+'와 '+esc(y)+'('+esc(t)+')').join(', ')+'처럼 모자란 곳을 채워 주는 짝이에요.</p>';good.push('채워 주는 별')}
+  if(!a){const fl=X=>{const i=mi(X);return [...majors(X,(i+1)%12),...majors(X,(i+11)%12)]};const f1=fl(me).filter(n=>yC.includes(n)),f2=fl(B).filter(n=>mC.includes(n));
+    if(f1.length||f2.length){sc+=2;a='<p><b>곁에서 통해요</b> · 명궁에 같은 별은 없지만, 명궁 양옆의 별까지 넓혀 보면 '+esc([...new Set([...f1,...f2])].join('·'))+jo([...new Set([...f1,...f2])].join('·'),'으로','로').slice([...new Set([...f1,...f2])].join('·').length)+' 이어져요. 겉보기엔 달라도 함께 살면 맞는 데가 있어요.</p>'}
+    else{sc-=8;a='<p><b>통하는 별이 적어요</b> · 명궁·신궁·부처궁의 별이 서로 겹치지 않아요. 처음엔 다른 점에 끌려도 함께 지내면 생각 차이가 커질 수 있어요. 서로 다른 점을 "틀림"이 아닌 "다름"으로 받아들이는 연습이 필요해요.</p>';bad.push('통하는 별이 적음')}}
+  P.push(['서로 통하는 별','같은 기운끼리 끌리고 오래 가요. 명궁·신궁·부처궁의 별을 서로 비춰 봤어요.',a+(nt?'<p class="lg">상대의 태어난 시각을 몰라 오후 1시 30분으로 계산했어요. 이 장은 시각에 따라 달라질 수 있어요.</p>':'')]);
+  // 태세입괘: 띠
+  const band=(X,Y,who)=>{const b=brOf(Y),i=X.palaces.findIndex(p=>p.earthlyBranch===b);if(i<0)return '';const p=X.palaces[i],r=pkey(p),st=majors(X,i),ji=[...p.majorStars,...p.minorStars].find(x=>x.mutagen==='기'),oj=[...X.palaces[(i+6)%12].majorStars,...X.palaces[(i+6)%12].minorStars].find(x=>x.mutagen==='기'),lu=[...p.majorStars,...p.minorStars].some(x=>x.mutagen==='록'||x.name==='록존');
+    let t='<p><b>'+esc(who[1])+'의 띠('+esc(b)+')가 '+esc(who[0])+'의 '+esc(pname(p))+'에 들어요</b> · '+esc(who[0])+'에게 '+esc(who[1])+jo(who[1],'은','는').slice(who[1].length)+' '+esc(PN2[r]||r)+' 쪽 인연이에요'+(st.length?'('+esc(st.join('·'))+')':'')+'. ';
+    if(ji){sc-=6;t+='그런데 그 자리에 '+esc(who[0])+'의 '+esc(ji.name)+' 화기가 있어 함께 지내며 같은 일로 자꾸 부딪히기 쉬워요. '+esc(JIX[ji.name]||'')+'</p>';bad.push(who[1]+' 띠 자리의 화기')}
+    else if(oj){sc-=3;t+='맞은편에 '+esc(oj.name)+' 화기가 비쳐 가끔 서운함이 쌓일 수 있어요.</p>'}
+    else if(lu){sc+=3;t+='그 자리에 록이 있어 서로에게 득이 되는 인연이에요.</p>';good.push(who[1]+' 띠 자리의 록')}
+    else t+='그 자리가 깨끗해 무난해요.</p>';return t};
+  P.push(['띠로 본 인연','띠를 서로의 명반에 넣어 어떤 자리의 사람인지 봤어요.',band(me,B,['나','상대'])+band(B,me,['상대','나'])]);
+  // 태세입괘: 생년 사화
+  const give=(X,Y,who)=>{const sh=STEMH[stemOf(Y)];if(!sh)return '';const lu=sh[0],ki=sh[3],li=whereIn(X,lu),ki2=whereIn(X,ki),xj=natJi(X);let t='<p><b>'+(who[1]==='나'?'내가':'상대가')+' '+esc(who[0])+'에게</b> · ';
+    if(li>=0)t+=esc(who[1])+'의 화록('+esc(lu)+')은 '+esc(who[0])+'의 '+esc(pname(X.palaces[li]))+'에 들어 '+esc(PN2[pkey(X.palaces[li])]||'')+' 쪽에 도움을 줘요. ';
+    if(xj.includes(lu)){sc-=6;t+='다만 그 별이 '+esc(who[0])+'의 타고난 화기 별이라, 좋으려고 한 일이 묵은 고민을 건드리기 쉬워요. ';bad.push(who[1]+'의 록이 화기를 건드림')}
+    else if(li>=0&&['부처','명궁','복덕','재백'].includes(pkey(X.palaces[li]))){sc+=3;good.push(who[1]==='나'?'내가 주는 도움':'상대가 주는 도움')}
+    if(ki2>=0){t+=esc(who[1])+'의 화기('+esc(ki)+')는 '+esc(pname(X.palaces[ki2]))+'에 떨어져 '+esc(PN2[pkey(X.palaces[ki2])]||'')+' 쪽에 부담을 줄 수 있어요.';if(xj.includes(ki)){sc-=4;t+=' 타고난 화기와 겹쳐 이 부분은 특히 서로 조심해요.';bad.push(who[1]+'의 화기가 겹침')}}
+    return t+'</p>'};
+  P.push(['서로 주고받는 것','상대 생년의 사화를 내 명반에 얹어 누가 누구에게 무엇을 주는지 봤어요.',give(me,B,['나','상대'])+give(B,me,['상대','나'])]);
+  // 함께 좋은 해
+  sc=Math.max(25,Math.min(95,Math.round(sc)));
+  const yrs=(X)=>{const sv=A;A=X;try{const fi=ri(X,'부처');return [...Array(10)].map((_,k)=>{const y=LY+k;let v=50;try{v=yearOne('love',fi,y).v}catch(e){}return {y,v}})}finally{A=sv}};
+  const ym=yrs(me),yy=yrs(B),both=ym.map((o,k)=>({y:o.y,v:Math.round((o.v+yy[k].v)/2),a:o.v,b:yy[k].v}));
+  const gd=[...both].filter(o=>o.a>=50&&o.b>=50).sort((x,y)=>y.v-x.v).slice(0,3).sort((x,y)=>x.y-y.y),bd=[...both].filter(o=>!gd.includes(o)&&(o.a<47||o.b<47)).sort((x,y)=>x.v-y.v).slice(0,2).sort((x,y)=>x.y-y.y);
+  const li=o=>'<li><b>'+o.y+'년</b> · 함께 '+o.v+'점'+(gd.includes(o)?' <span class="tag-good">좋아요</span>':bd.includes(o)?' <span class="tag-bad">조심</span>':'')+'<span class="lg">나 '+o.a+'점 · 상대 '+o.b+'점</span></li>';
+  P.push(['함께 좋은 해','둘 다 점수가 좋은 해가 함께 움직이기 좋은 해예요.','<div class="ymon half brk"><h3>'+LY+'–'+(LY+4)+'년</h3><ul class="ymlist">'+both.slice(0,5).map(li).join('')+'</ul></div><div class="ymon half brk"><h3>'+(LY+5)+'–'+(LY+9)+'년</h3><ul class="ymlist">'+both.slice(5).map(li).join('')+'</ul></div>']);
+  // 오래 가는 법
+  const sp=X=>X.palaces[ri(X,'부처')],sal=X=>[...sp(X).minorStars].filter(x=>['경양','타라','화성','영성','지공','지겁'].includes(x.name)).map(x=>x.name),hasJ=X=>[...sp(X).majorStars,...sp(X).minorStars].some(x=>x.mutagen==='기');
+  let t='';const tips=[];
+  if(sal(me).length||sal(B).length)tips.push('부처궁에 '+[...new Set([...sal(me),...sal(B)])].join('·')+' 같은 센 별이 있어요. 다투고 나서 떨어지기보다, 미리 각자의 시간과 공간을 넉넉히 두면 오히려 오래가요.');
+  if(hasJ(me)||hasJ(B))tips.push('부처궁에 화기가 있어도 서로 통하는 별이 있으면 큰 탈 없이 사는 경우가 많아요. 서운한 일은 그날 풀어요.');
+  if(mC.includes('거문')||yC.includes('거문'))tips.push('거문을 지닌 사람은 말로 하는 일(가르치기·상담·판매)을 하면 집에서의 말다툼이 줄어요.');
+  tips.push(me.gender==='여자'?'나는 복덕궁(마음)이 편해야 부부 자리가 안정돼요. 내 취미와 쉼을 꼭 챙기세요.':'나는 명궁과 관록궁(일)이 안정돼야 관계도 편해져요. 일이 흔들릴 땐 먼저 털어놓으세요.');
+  tips.push('혼인의 길흉은 두 사람 명반을 함께 봐야 해요. 한쪽 명반만 보고 탓하지 않는 게 궁합 공부의 첫째 원칙이에요.');
+  P.push(['오래 가는 방법','궁합은 맞고 안 맞고보다 어떻게 맞춰 갈지가 중요해요.','<p>'+tips.map(esc).join('</p><p>')+'</p><p class="lg">자미두수 궁합 이론(상계·태세입괘)을 바탕으로 한 참고 풀이예요.</p>']);
+  const chips=[...good.slice(0,3).map(x=>'#'+x),...bad.slice(0,2).map(x=>'#'+x)];
+  P.unshift(['한눈에 보기','','<div class="card"><h3>두 사람의 궁합 '+sc+'점</h3>'+fbChips(chips)+'<p class="fbl"><b>나</b> '+esc(mC.join('·')||'빈 명궁')+' · '+esc(yb(me))+'년생<br><b>상대</b> '+esc(yC.join('·')||'빈 명궁')+' · '+esc(yb(B))+'년생 '+(m.sex==='女'?'여성':'남성')+(bad.length?'<br><b>조심할 점</b> '+esc(bad.slice(0,2).join(', ')):'')+(gd.length?'<br><b>함께 좋은 해</b> '+gd.map(o=>o.y+'년').join(', '):'')+'</p><p class="lg">점수는 참고값이에요(50점이 보통).'+(nt?' 상대 시각은 모름으로 계산했어요.':'')+'</p></div>']);
+  return P}
+const JIX={'무곡':'돈 거래는 따로 관리하세요.','문창':'문서·계약은 꼼꼼히 함께 확인하세요.','문곡':'문서·계약은 꼼꼼히 함께 확인하세요.','태양':'일과 체면 문제로 부딪히기 쉬워요.','염정':'감정과 집착이 얽히기 쉬워요.','태음':'서운함이 오래 남기 쉬워요.','천동':'감정 표현을 아끼지 마세요.','거문':'말 한마디를 조심하세요.','탐랑':'욕심과 질투를 조심하세요.','천기':'계획이 자주 바뀌지 않게 해요.'};
 // 분야 하나 무료로 열기: 명반마다 하나 (이 기기에 기억)
 const PICKF={money:'재물운',love:'연애·결혼운',work:'직업·학업운',health:'건강운'},PICKK='zwds-pick';
 const pickMap=()=>{try{return JSON.parse(localStorage.getItem(PICKK)||'{}')}catch(x){return{}}};
