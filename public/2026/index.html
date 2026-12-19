@@ -1645,6 +1645,20 @@ function yearOne(k,fi,y){const by=birthYear(),age=y-by+1;let h;try{h=A.horoscope
     if(got.length){v+=k==='health'?-4:k==='work'?2:4;why.push('그해 '+jo(got.join('·'),'이','가')+' 들어와요')}
     const dd=decsOf().find(d=>d.r[0]<=age&&age<=d.r[1]);if(dd){const dv=fDecScore(fi,dd);v+=(dv-50)*.7}
     return {y,age,v:Math.max(12,Math.min(97,Math.round(v))),why}}
+const PERSG={'자미':'자존심 있고 책임감이 강해요','천기':'똑똑하고 섬세해요','태양':'밝고 남을 잘 챙겨요','무곡':'실속 있고 독립적이에요','천동':'온화하고 다정해요','염정':'감정이 풍부하고 자존심이 강해요','천부':'안정적이고 살림을 잘해요','태음':'섬세하고 속정이 깊어요','탐랑':'사교적이고 재주가 많아요','거문':'말을 잘하고 분석적이에요','천상':'예의 바르고 공평해요','천량':'어른스럽고 잘 보살펴요','칠살':'추진력 있고 개성이 강해요','파군':'변화를 좋아하고 대담해요'};
+const LOOKG={'자미':'듬직하고 품위 있는 인상','천기':'마르고 날렵한 몸, 영리한 눈빛','태양':'시원하고 밝은 얼굴','무곡':'단단하고 다부진 체격','천동':'동글동글 부드러운 동안','염정':'눈썹이 짙고 개성 있는 얼굴','천부':'넉넉하고 점잖은 인상','태음':'곱고 하얀 피부, 차분한 분위기','탐랑':'화려하고 꾸미기를 좋아하는 멋쟁이','거문':'입매가 또렷하고 말투에 힘이 있음','천상':'단정하고 깔끔한 옷차림','천량':'어른스럽고 믿음직한 인상','칠살':'눈빛이 강하고 카리스마 있음','파군':'개성 강하고 자유로운 분위기'};
+function yearDeep(k,fi,o,nm){let h;try{h=A.horoscope(o.y+'-6-15')}catch(e){return ''}
+  const P=A.palaces,yi=h.yearly.index,ym=h.yearly.mutagen,yn=h.yearly.palaceNames,ys=i=>(h.yearly.stars&&h.yearly.stars[i]||[]).map(s=>String(s.name).replace(/\(.*\)/,''));
+  const ew=n=>EW[n]||PN2[n]||n,at=n=>whereStar(n);let t='<div class="brk"><h3>'+o.y+'년 · '+o.age+'세 '+esc(nm)+'</h3>';
+  t+='<p><b>그해의 무대</b> · 그해 운은 '+esc(pname(P[yi]))+'에 머물러 '+esc((DTH[pkey(P[yi])]||'').replace(/구간$/,'해'))+'예요.'+(yi===fi?' 바로 '+esc(nm)+' 자리라 이 분야 일이 한가운데 와요.':setOf(fi).includes(yi)?' '+esc(nm)+' 자리를 받쳐 주는 궁이라 힘이 실려요.':'')+'</p>';
+  const lu=at(ym[0]),ki=at(ym[3]);
+  t+='<p><b>들어오는 것</b> · 화록('+esc(ym[0])+')이 '+(lu>=0?esc(pname(P[lu])):'')+'에 들어 '+(lu===fi?esc(nm)+' 자리에 직접 기회가 와요.':esc(ew(pkey(P[lu])))+' 쪽에서 실마리가 풀려요.')+(ki>=0?' 화기('+esc(ym[3])+')는 '+esc(pname(P[ki]))+'에 떨어져 '+(ki===fi?esc(nm)+' 자리에서 애태우는 일도 함께 와요.':esc(ew(pkey(P[ki])))+' 쪽은 서두르지 마세요.'):'')+'</p>';
+  if(k==='love'){const sp=yn.indexOf('부처'),st=sp>=0?mainOf(sp).st.map(x=>x.name):[],hf=[fi,yi,sp].some(i=>i>=0&&ys(i).some(n=>['홍란','천희'].includes(n)));
+    if(st.length)t+='<p><b>그해 만날 사람</b> · 그해의 부처 자리에 '+esc(st.join('·'))+jo(st.join('·'),'이','가').slice(st.join('·').length)+' 있어 '+esc(PERSG[st[0]]||'')+'. 인상은 '+esc(LOOKG[st[0]]||'')+'이에요.</p>';
+    const MEET={'명궁':'내가 먼저 나서는 자리','천이':'여행·출장 같은 바깥','재백':'일로 돈이 오가는 자리','관록':'직장·일터','노복':'친구 모임','형제':'동료·형제의 소개','부모':'선배·윗사람의 소개','복덕':'취미 모임','전택':'집 근처·동네','자녀':'후배·아이와 관련된 모임','질액':'운동하는 곳','부처':'예전에 알던 사람'};const tw=yn.indexOf('천이'),pl=[...new Set([lu>=0?MEET[pkey(P[lu])]:'',tw>=0?MEET[pkey(P[tw])]:''].filter(Boolean))];t+='<p><b>만나는 곳</b> · '+esc(pl.join(', '))+'에서 인연이 닿기 쉬워요.'+(hf?' 그해 홍란·천희가 움직여 연애·혼사 소식이 생기기 좋아요.':'')+'</p>'}
+  const ms=[...Array(12)].map((_,m)=>{let H=h;try{H=A.horoscope(o.y+'-'+(m+1)+'-15')}catch(e){}return {m:m+1,v:palScore(fi,[[ym,1,'유년'],[H.monthly.mutagen,.8,'월']])+(H.monthly.index===fi?4:0)}}).sort((a,b)=>b.v-a.v);
+  t+='<p><b>좋은 달</b> · '+ms.slice(0,2).map(x=>x.m+'월').join('과 ')+'에 움직이면 좋아요. '+ms[11].m+'월에는 한 박자 쉬어 가세요.</p></div>';
+  return t}
 function yearsOf(k,fi){const C=FBC[k],by=birthYear(),out=[];
   for(let j=0;j<12;j++){const y=LY+j,age=y-by+1;if(age<C.from+(k==='child'?10:k==='love'?5:0))continue;const o=yearOne(k,fi,y);if(o)out.push(o)}return out}
 function decYears(k,fi,d){const by=birthYear(),out=[];for(let a=Math.max(d.r[0],1);a<=d.r[1];a++){const o=yearOne(k,fi,by+a-1);if(o)out.push(o)}return out}
@@ -1659,7 +1673,7 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
   const Q={health:['나는 어떤 몸을 타고났을까','어디를 챙겨야 할까','언제 몸을 아껴야 할까'],work:['나는 어떤 일을 타고났을까','어떤 일이 잘 맞을까','언제 옮기고 언제 버틸까'],love:['나는 어떤 인연을 타고났을까','어떤 사람과 맺어질까','인연은 언제 올까'],child:['나는 어떤 자녀 인연을 타고났을까','자녀는 어떤 아이일까','자녀 경사는 언제일까'],study:['나는 어떤 공부 머리를 타고났을까','무엇을 어떻게 공부할까','시험은 언제가 좋을까']}[k];
   // 1. 한눈에
   const kw=[KW[st0]?'#'+KW[st0]:'',huas[0]?'#'+huas[0].name+' 화'+huas[0].mutagen:'',(m.b?'#빈 궁':'#'+tone(fi))];
-  P.push(['한눈에 보기','','<div class="card"><h3>타고난 '+nm+' '+base+'점</h3>'+fbChips(kw)+'<p class="fbl"><b>보는 자리</b> '+esc(pname(p))+(mn.length?' · 중심별 '+esc(mn.join('·'))+(m.b?'(빌려 옴)':''):'')+'<br><b>가장 좋은 구간</b> '+hi.d.r[0]+'–'+hi.d.r[1]+'세<br><b>조심할 구간</b> '+lo.d.r[0]+'–'+lo.d.r[1]+'세'+(cur?'<br><b>지금</b> '+cur.d.r[0]+'–'+cur.d.r[1]+'세 구간 · '+cur.v+'점':'')+(good.length?'<br><b>'+(good.some(o=>o.v>=50)?'앞으로 좋은 해':'그나마 나은 해')+'</b> '+good.map(o=>o.y+'년').join(', '):'')+'<br><b>'+LY+'년</b> '+lyV+'점 · 좋은 달 '+mb.m+'월</p><p class="lg">점수는 별 배치로 계산한 참고값이에요(50점이 보통).</p></div>']);
+  P.push(['한눈에 보기','','<div class="card"><h3>타고난 '+nm+' '+base+'점</h3>'+fbChips(kw)+'<p class="fbl"><b>보는 자리</b> '+esc(pname(p))+(mn.length?' · 중심별 '+esc(mn.join('·'))+(m.b?'(빌려 옴)':''):'')+'<br><b>가장 좋은 구간</b> '+hi.d.r[0]+'–'+hi.d.r[1]+'세<br><b>조심할 구간</b> '+lo.d.r[0]+'–'+lo.d.r[1]+'세'+(cur?'<br><b>지금</b> '+cur.d.r[0]+'–'+cur.d.r[1]+'세 구간 · '+cur.v+'점':'')+(good.length?'<br><b>'+(good.some(o=>o.v>=50)?'앞으로 좋은 해':'그나마 나은 해')+'</b> '+good.map(o=>o.y+'년').join(', '):'')+'<br><b>'+LY+'년</b> '+lyV+'점 · 좋은 달 '+mb.m+'월</p><p class="lg">점수는 참고값이에요(50점이 보통).</p></div>']);
   // 2. 타고난
   const brs=m.b?[]:m.st.map(x=>({n:x.name,v:(LV[x.brightness]||[])[1]||4,l:(LV[x.brightness]||['?'])[0]}));
   let b='<p>'+(m.b?'주성이 없는 빈 궁이라 맞은편의 '+esc(mn.join('·'))+'을 빌려 와요. 빌려 온 별은 힘이 반쯤이라 환경에 따라 모습이 많이 바뀌어요. ':'')+mn.map(n=>esc((DEEP[k]||{})[n]||'')).filter(Boolean).join(' ')+brs.map(x=>x.v>=6?' '+esc(x.n)+'이 밝은 자리('+x.l+')라 좋은 점이 잘 드러나요.':x.v<=2?' '+esc(x.n)+'이 어두운 자리('+x.l+')라 좋은 점이 늦게 드러나요.':'').join('')+'</p>';
@@ -1738,6 +1752,7 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
     let w='<p>대한(10년)이 건드린 자리를 그해 운이 다시 밟을 때 일이 실제로 일어나기 쉬워요. 그 원리로 '+LY+'년부터 해마다 '+esc(nm)+'을 셈했어요.</p><p><b>'+esc(lab)+'</b> · '+good.map(o=>o.y+'년('+o.age+'세)').join(', ')+'</p>'+(bad.length?'<p><b>무리하지 말아야 할 해</b> · '+bad.map(o=>o.y+'년('+o.age+'세)').join(', ')+'</p>':'');
     const half=(a,t)=>a.length?'<div class="ymon half brk"><h3>'+t+'</h3><ul class="ymlist">'+a.map(li).join('')+'</ul></div>':'';
     w+=half(yrs.slice(0,6),yrs[0].y+'~'+yrs[Math.min(5,yrs.length-1)].y+'년')+half(yrs.slice(6),yrs.length>6?yrs[6].y+'~'+yrs[yrs.length-1].y+'년':'');
+    good.forEach(g=>{w+=yearDeep(k,fi,g,nm)});
     P.push([Q[2],'',w])}
   // 7. 올해 달마다
   const li=o=>'<li><b>'+o.m+'월</b> · '+o.v+'점'+(o===mb?' <span class="tag-good">최고의 달</span>':o===mw?' <span class="tag-bad">조심할 달</span>':'')+'<span class="lg">'+esc(C.mon[lv3(o.v)])+'</span></li>';
