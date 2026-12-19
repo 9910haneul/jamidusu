@@ -520,10 +520,10 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
     <section class="card teaser" id="lMyGraph"><div class="t-head"><b>내 2027년 전체운세 흐름</b><span id="lMyTag">내 결과</span></div><div class="graph-wrap" id="lMyG"></div><p class="q" id="lMyQ"></p></section>
     <h3 class="sec-t">지금 제일 궁금한 것부터</h3>
     <div class="chips" id="lChips">
-      <button type="button" class="chip on" data-t="year">올해 운세<small>2027년 월별 흐름</small></button>
-      <button type="button" class="chip" data-t="money">재물운<small>돈이 도는 달</small></button>
+            <button type="button" class="chip on" data-t="money">재물운<small>돈이 도는 달</small></button>
       <button type="button" class="chip" data-t="love">연애운<small>인연이 오는 때</small></button>
       <button type="button" class="chip" data-t="work">직업운<small>일이 풀리는 달</small></button>
+      <button type="button" class="chip" data-t="health">건강운<small>몸을 챙길 달</small></button>
     </div>
     <div class="teaser-line" id="lTaste"></div>
     <section class="card book-card" id="lBook"></section>
@@ -1466,7 +1466,7 @@ function renderLanding(v,sample){LAND={v,sample};OPEN=isOpen(v,sample);payMsg(''
     '<div class="keywords">'+kws.map(k=>'<span>#'+esc(k)+'</span>').join('')+'</div><p class="oneline">“'+esc(line)+'”</p>'+
     '<div class="bars">'+F.map(f=>'<div class="bar-row"><span class="nm">'+f[0]+'</span><div class="track"><div class="fill '+f[2]+'" style="width:'+f[1]+'%"></div></div><span class="val">'+f[1]+'</span></div>').join('')+'</div>'+
     '<p class="free-note">점수는 별 배치로 계산한 참고값이에요(50점이 보통). <b style="color:var(--ink)">왜 이런 점수가 나왔는지</b>는 전체 풀이 5장 분야별 운에, <b style="color:var(--ink)">달마다 무엇을 조심하면 좋은지</b>는 4장에 근거와 함께 적어 두었어요.</p>';
-  taste('year');
+  taste('money');
   $('lBook').innerHTML='<h3>책처럼 긴 전체 풀이</h3><ul class="includes"><li><span class="ck">✓</span><span><b>명반 그림과 열두 궁 풀이</b> — 궁마다 별과 뜻을 하나씩</span></li><li><span class="ck">✓</span><span><b>'+LY+'년 월별 흐름</b> — 달마다 머무는 궁과 점수</span></li><li><span class="ck">✓</span><span><b>인생 그래프</b> — 10년 단위 대한 흐름</span></li><li><span class="ck">✓</span><span><b>분야별 운과 나와 맞는 꽃</b></span></li></ul>'+(OPEN?'<button type="button" class="cta" data-read>전체 풀이 펼치기</button><p class="cta-sub">'+(LAND.sample?'예시 결과는 전부 열려 있어요':'이 명반은 열려 있어요')+'</p>':priceLine()+'<button type="button" class="cta" data-unlock>'+unlockLabel()+'</button><button type="button" class="sample" data-read>1장 명반 그림 먼저 무료로 보기</button>');
   $('lShare').innerHTML='<div class="sc-top">✦ 칠 성 · 자 미 두 수 ✦</div><div class="sc-star">'+esc(c.label)+'의 사람</div><div class="sc-score">'+YD.total+'<small>점</small></div><p class="sc-line">'+LY+'년 '+top[0]+' '+top[1]+'점, 운이 가장 크게 열리는 달은 '+bm+'월.<br>당신 명반 중심별은 뭐예요?</p><div class="sc-kw">'+kws.map(k=>'<span>#'+esc(k)+'</span>').join('')+'</div><div class="sc-foot">무료로 내 명반 보기 → <b>chilseong.pages.dev</b></div>';
   LAND.sum={label:c.label,han:c.han,total:YD.total,kws,F,line,bm,wm:YD.worst.m,top,band:v.band&&BANDS[v.band]?tKo(v.time,v.band)+'으로 계산한 예시 (태어난 시각 모름)':''};
@@ -1475,16 +1475,16 @@ function renderLanding(v,sample){LAND={v,sample};OPEN=isOpen(v,sample);payMsg(''
   stickyFor()}
 function taste(t){[...$('lChips').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(!YD)return;let s='';
   const pn=i=>pname(A.palaces[i]);
-  if(t==='year')s='가장 크게 열리는 달은 <b>'+YD.best.m+'월</b>('+esc(pn(YD.best.i))+'의 달), 조심할 달은 <b>'+YD.worst.m+'월</b>이에요. 달마다 무엇이 움직이는지는 전체 풀이 4장 맨 앞에 있어요.<br><button type="button" class="jump" data-ch="3">올해 운세 보기 (4장) →</button>';
-  else{const G={money:['재백',MONEY,'재물운'],love:['부처',LOVE,'연애운'],work:['관록',JOB,'직업운']}[t];const b=YD.fm(G[0]),st=mainStarOf(G[0]);
+  {const G={money:['재백',MONEY,'재물운'],love:['부처',LOVE,'연애운'],work:['관록',JOB,'직업운'],health:['질액',null,'건강운']}[t];const b=YD.fm(G[0]),st=mainStarOf(G[0]);
     const pk=pickOf(),fd=FIELDS.find(f=>f[0]===PICKF[t]);
-    s=(OPEN||pk===t)?G[2]+'이 가장 좋은 달은 <b>'+(b?b.m:'?')+'월</b>이에요. '+(st?(t==='work'?'어울리는 일은 '+esc(G[1][st]||'')+'.':esc(firstSent(G[1][st]))):''):'🔒 '+G[2];
+    const hl=()=>{const p=palBy('질액'),i=idxOf(p),w=YD.months.map(o=>({m:o.m,v:palScore(i,o.mm)})).sort((a,b)=>a.v-b.v)[0];return '몸을 가장 챙겨야 할 달은 <b>'+w.m+'월</b>이에요.'};
+    s=(OPEN||pk===t)?t==='health'?hl():G[2]+'이 가장 좋은 달은 <b>'+(b?b.m:'?')+'월</b>이에요. '+(st?(t==='work'?'어울리는 일은 '+esc(G[1][st]||'')+'.':esc(firstSent(G[1][st]))):''):'🔒 '+G[2];
     if(OPEN||pk===t){s+=fd?'<div class="pick-body"><div class="pk-t">'+(OPEN?'':'무료로 고른 분야 · ')+esc(fd[0])+' <small>'+esc(fd[1])+'</small></div>'+fd[2]+'</div>':'';if(!OPEN)s+='<p class="pk-n">다른 분야와 전체 풀이는 복채를 놓으면 열려요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>'}
-    else if(pk)s+='<p class="pk-n">무료로 하나 고를 수 있는 분야는 이미 <b>'+esc({money:'재물운',love:'연애운',work:'직업운'}[pk])+'</b>으로 골랐어요. '+esc(G[2])+'은 전체 풀이를 열면 볼 수 있어요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>';
-    else s+='<p class="pk-n">재물·연애·직업 가운데 <b>한 분야</b>는 자세한 풀이를 무료로 열어 볼 수 있어요. 한 번 고르면 바꿀 수 없어요.</p><button type="button" class="jump" data-pick="'+t+'">'+esc(G[2])+' 자세한 풀이 무료로 열기 →</button>'}
+    else if(pk)s+='<p class="pk-n">무료로 하나 고를 수 있는 분야는 이미 <b>'+esc({money:'재물운',love:'연애운',work:'직업운',health:'건강운'}[pk])+'</b>으로 골랐어요. '+esc(G[2])+'은 전체 풀이를 열면 볼 수 있어요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>';
+    else s+='<p class="pk-n">재물·연애·직업·건강 가운데 <b>한 분야</b>는 자세한 풀이를 무료로 열어 볼 수 있어요. 한 번 고르면 바꿀 수 없어요.</p><button type="button" class="jump" data-pick="'+t+'">'+esc(G[2])+' 자세한 풀이 무료로 열기 →</button>'}
   $('lTaste').innerHTML='<b>맛보기</b> · '+s}
 // 분야 하나 무료로 열기: 명반마다 하나 (이 기기에 기억)
-const PICKF={money:'재물운',love:'연애·결혼운',work:'직업·학업운'},PICKK='zwds-pick';
+const PICKF={money:'재물운',love:'연애·결혼운',work:'직업·학업운',health:'건강운'},PICKK='zwds-pick';
 const pickMap=()=>{try{return JSON.parse(localStorage.getItem(PICKK)||'{}')}catch(x){return{}}};
 const pickOf=()=>LAND&&LAND.v?pickMap()[openKey(LAND.v)]||'':'';
 function pickField(t){if(!LAND||pickOf())return;const m=pickMap();m[openKey(LAND.v)]=t;try{localStorage.setItem(PICKK,JSON.stringify(m))}catch(x){}taste(t)}
