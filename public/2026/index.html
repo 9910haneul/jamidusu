@@ -442,7 +442,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 #land .foot{text-align:center;font-size:11.5px;color:var(--dim);margin:30px 0 0}
 #land [hidden]{display:none!important}
 .ymon h3{margin:18px 0 6px}.ymon .ymg svg{width:100%;height:auto;display:block;max-width:640px}
-.ymon .ymlist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.ymon.half .ymlist{gap:0;margin:4px 0}.ymon.half li{padding:16px 0 14px;line-height:1.5;font-size:17px}.ymon.half li .lg{font-size:.9em;display:block;margin-top:6px}.ymon.half h3{margin:6px 0 2px}.ymon li{border-top:1px dashed #2f3f60;padding-top:6px}
+.ymon .ymlist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.ymon.half .ymlist{gap:0;margin:4px 0}.ymon.half li{padding:3px 0 2px;line-height:1.25;font-size:16px}.ymon.half li .lg{font-size:.8em;display:block}.ymon.half h3{margin:6px 0 2px}.ymon li{border-top:1px dashed #2f3f60;padding-top:6px}
 .lockbox{border:1px solid rgba(232,196,118,.45);background:rgba(232,196,118,.07);border-radius:16px;padding:16px 18px;font-family:"Noto Sans KR",sans-serif;font-size:15px;line-height:1.7}.lockbox .lk-t{color:#e8c476;font-weight:700;font-size:17px}.lockbox ul{margin:.4em 0;padding-left:1.2em;color:#c9d1ea}.lockbox .lk-p{color:#c9d1ea;font-size:14px}.lockbox .lk-p b{color:#e8c476}.lockbox .cta{display:block;width:100%;margin-top:10px;background:#e8c476;color:#241a04;border:0;border-radius:14px;padding:14px;font-weight:900;font-size:15px;cursor:pointer}
 #land .lk-p{font-size:13px;color:var(--sub);margin:12px 0 0}#land .lk-p b{color:var(--gold)}
 .ymon .tag-good,.ymon .tag-bad{font-size:12px;border-radius:999px;padding:1px 8px;font-weight:700}.ymon .tag-good{background:#e8c476;color:#241a04}.ymon .tag-bad{border:1px solid #9ab8ff;color:#9ab8ff}
@@ -1076,8 +1076,8 @@ function drawFields(){
   const mi=A.palaces.findIndex(p=>p.name==='명궁');const F=[];
   const peach=['홍란','천희','함지','천요','탐랑','염정'];
   const gk=g=>{const p=palBy(g);return p?idxOf(p):-1};
-  const src=(a,g)=>'<p class="basis"><b>근거</b> · '+esc(a.filter(Boolean).join(' / '))+'</p>';
-  {const [a,s1]=prose('명궁','성격',true,true);F.push(['성격','근거 · 명궁 '+(()=>{const m=mainOf(mi);return m.st.map(x=>x.name).join('·')+(m.b?'(맞은편)':'')})(),'<p>'+a.replace(/<\/p>\s*<p>/g,' ').replace(/^<p>|<\/p>$/g,'')+'</p>',tone(mi)])}
+  const src=()=>'';
+  {const [a,s1]=prose('명궁','성격',true,true);F.push(['성격','명궁','<p>'+a.replace(/<\/p>\s*<p>/g,' ').replace(/^<p>|<\/p>$/g,'')+'</p>',tone(mi)])}
   {const gi=gk('관록');const cg=[...A.palaces[mi].minorStars,...A.palaces[gi].minorStars].some(s=>['문창','문곡'].includes(s.name));const [a,s1]=prose('관록','직업',true);
   F.push(['직업·학업운','관록궁',a+'<p>'+(cg?'문창·문곡이 비춰 시험과 자격증, 글쓰기로 길을 여는 힘이 있어요. 공부를 미루지 않으면 결과가 따라와요.':'시험보다는 실무와 경험으로 크는 편이에요. 현장에서 직접 부딪혀 배우면 실력이 빨리 늘어요.')+'</p>'+src([s1],'관록'),tone(gi)])}
   {const ji=gk('재백');const all=[gk('재백'),gk('전택'),gk('복덕')].flatMap(i=>[...A.palaces[i].majorStars,...A.palaces[i].minorStars]);const lu=all.some(s=>s.name==='록존'||s.mutagen==='록'),jj=all.some(s=>s.mutagen==='기'),kg=all.some(s=>['지공','지겁'].includes(s.name));
@@ -1514,7 +1514,7 @@ function renderLanding(v,sample){LAND={v,sample};OPEN=isOpen(v,sample);payMsg(''
   $('lSum').innerHTML='<div class="result-head"><div><div class="who">'+who+'</div><h2>당신의 명반 중심별은<br><span class="hl">'+esc(c.label)+(c.han?'('+c.han+')':'')+'</span></h2>'+(c.own?'':'<div class="who">명궁이 비어 맞은편 궁의 별을 빌려 써요</div>')+'</div><div class="big-score"><b>'+YD.total+'</b><span>'+LY+' 총운 점수</span></div></div>'+
     '<div class="keywords">'+kws.map(k=>'<span>#'+esc(k)+'</span>').join('')+'</div><p class="oneline">“'+esc(line)+'”</p>'+
     '<div class="bars">'+F.map(f=>'<div class="bar-row"><span class="nm">'+f[0]+'</span><div class="track"><div class="fill '+f[2]+'" style="width:'+f[1]+'%"></div></div><span class="val">'+f[1]+'</span></div>').join('')+'</div>'+
-    '<p class="free-note">점수는 별 배치로 계산한 참고값이에요(50점이 보통). <b style="color:var(--ink)">왜 이런 점수가 나왔는지</b>는 전체 풀이 5장 분야별 운에, <b style="color:var(--ink)">달마다 무엇을 조심하면 좋은지</b>는 4장에 근거와 함께 적어 두었어요.</p>';
+    '<p class="free-note">점수는 별 배치로 계산한 참고값이에요(50점이 보통). <b style="color:var(--ink)">분야마다 어떤 사람인지</b>는 전체 풀이 5장에, <b style="color:var(--ink)">달마다 무엇을 하면 좋은지</b>는 4장에 적어 두었어요.</p>';
   taste('money');
   $('lBook').innerHTML='<h3>책처럼 긴 전체 풀이</h3><ul class="includes"><li><span class="ck">✓</span><span><b>명반 그림과 열두 궁 풀이</b> — 궁마다 별과 뜻을 하나씩</span></li><li><span class="ck">✓</span><span><b>'+LY+'년 월별 흐름</b> — 달마다 머무는 궁과 점수</span></li><li><span class="ck">✓</span><span><b>인생 그래프</b> — 10년 단위 대한 흐름</span></li><li><span class="ck">✓</span><span><b>분야별 운과 나와 맞는 꽃</b></span></li></ul>'+(OPEN?'<button type="button" class="cta" data-read>전체 풀이 펼치기</button><p class="cta-sub">'+(LAND.sample?'예시 결과는 전부 열려 있어요':'이 명반은 열려 있어요')+'</p>':priceLine()+'<button type="button" class="cta" data-unlock>'+unlockLabel()+'</button><button type="button" class="sample" data-read>1장 명반 그림 먼저 무료로 보기</button>');
   $('lShare').innerHTML='<div class="sc-top">✦ 칠 성 · 자 미 두 수 ✦</div><div class="sc-star">'+esc(c.label)+'의 사람</div><div class="sc-score">'+YD.total+'<small>점</small></div><p class="sc-line">'+LY+'년 '+top[0]+' '+top[1]+'점, 운이 가장 크게 열리는 달은 '+bm+'월.<br>당신 명반 중심별은 뭐예요?</p><div class="sc-kw">'+kws.map(k=>'<span>#'+esc(k)+'</span>').join('')+'</div><div class="sc-foot">무료로 내 명반 보기 → <b>chilseong.pages.dev</b></div>';
@@ -1556,7 +1556,7 @@ const MT={'명궁':['내 힘이 커지는 달이에요. 하고 싶던 일을 직
 const mtip=(p,v)=>{const t=MT[p.name]||MT[p.name.replace('궁','')];return t?t[v>=55?0:v<45?2:1]:''};
 function drawYMon(){if(!A){$('ymon').innerHTML='';return}const D=YD||yearData();
   const li=o=>{const p=A.palaces[o.i];return '<li><b>'+o.m+'월</b> · '+esc(pname(p))+'의 달 · '+o.v+'점'+(o===D.best?' <span class="tag-good">최고의 달</span>':o===D.worst?' <span class="tag-bad">조심할 달</span>':'')+'<span class="lg">'+esc(mtip(p,o.v))+'</span></li>'};
-  const grp=[[0,'1분기 · 1~3월'],[3,'2분기 · 4~6월'],[6,'3분기 · 7~9월'],[9,'4분기 · 10~12월']].map(([k,t])=>'<div class="ymon half"><h3>'+t+'</h3><ul class="ymlist">'+D.months.slice(k,k+3).map(li).join('')+'</ul></div>').join('');
+  const grp=[[0,'상반기 · 1~6월'],[6,'하반기 · 7~12월']].map(([k,t])=>'<div class="ymon half"><h3>'+t+'</h3><ul class="ymlist">'+D.months.slice(k,k+6).map(li).join('')+'</ul></div>').join('');
   let yh='';try{yh=yearHua()}catch(e){console.error(e)}
   $('ymon').innerHTML='<div class="ymon"><h3>올해 운세 · '+LY+'년 월별 흐름</h3><div class="ymg">'+monthSVG(D.months,true)+'</div><p class="lg">세로축은 점수예요(100점 만점, 50점이 보통). 달은 양력 15일 무렵에 머무는 궁(유월)을 봐요.</p></div>'+grp+yh}
 // 입력 폼
