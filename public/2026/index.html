@@ -442,7 +442,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 #land .foot{text-align:center;font-size:11.5px;color:var(--dim);margin:30px 0 0}
 #land [hidden]{display:none!important}
 .ymon h3{margin:18px 0 6px}.ymon .ymg svg{width:100%;height:auto;display:block;max-width:640px}
-.ymon .ymlist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.ymon.half .ymlist{gap:0;margin:4px 0}.ymon.half li{padding:3px 0 2px;line-height:1.25;font-size:16px}.ymon.half li .lg{font-size:.8em;display:block}.ymon.half h3{margin:6px 0 2px}.ymon li{border-top:1px dashed #2f3f60;padding-top:6px}
+.ymon .ymlist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.ymon.half .ymlist{gap:0;margin:4px 0}.ymon.half li{padding:7px 0 6px;line-height:1.3;font-size:16px}.ymon.half li .lg{font-size:.84em;display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ymon.half h3{margin:6px 0 2px}.ymon li{border-top:1px dashed #2f3f60;padding-top:6px}
 .lockbox{border:1px solid rgba(232,196,118,.45);background:rgba(232,196,118,.07);border-radius:16px;padding:16px 18px;font-family:"Noto Sans KR",sans-serif;font-size:15px;line-height:1.7}.lockbox .lk-t{color:#e8c476;font-weight:700;font-size:17px}.lockbox ul{margin:.4em 0;padding-left:1.2em;color:#c9d1ea}.lockbox .lk-p{color:#c9d1ea;font-size:14px}.lockbox .lk-p b{color:#e8c476}.lockbox .cta{display:block;width:100%;margin-top:10px;background:#e8c476;color:#241a04;border:0;border-radius:14px;padding:14px;font-weight:900;font-size:15px;cursor:pointer}
 #land .lk-p{font-size:13px;color:var(--sub);margin:12px 0 0}#land .lk-p b{color:var(--gold)}
 .ymon .tag-good,.ymon .tag-bad{font-size:12px;border-radius:999px;padding:1px 8px;font-weight:700}.ymon .tag-good{background:#e8c476;color:#241a04}.ymon .tag-bad{border:1px solid #9ab8ff;color:#9ab8ff}
@@ -1541,18 +1541,18 @@ function buyField(t){if(!LAND)return;const v=LAND.v,nm={money:'재물운',love:'
 function pickField(t){if(!LAND||pickOf())return;const m=pickMap();m[openKey(LAND.v)]=t;try{localStorage.setItem(PICKK,JSON.stringify(m))}catch(x){}taste(t)}
 function stickyFor(){const b=$('lStickyBtn'),n=document.querySelector('#lSticky .price-note');if(LAND&&OPEN){b.textContent='전체 풀이 펼치기';n.innerHTML='<b>열림</b>이 명반 전체'}else if(LAND){b.textContent=unlockLabel();n.innerHTML=PAY_ON?'<b>'+PRICE.toLocaleString()+'원</b>복채':'<b>무료</b>지금은 무료 기간'}else{b.textContent='내 명반 무료로 보기';n.innerHTML='<b>무료</b>요약 카드까지'}}
 // 2026년 월별 흐름 (책 3장에 들어감)
-const MT={'명궁':['내 힘이 커지는 달이에요. 하고 싶던 일을 직접 시작해 보세요.','나에게 눈이 가는 달이에요. 몸과 마음 상태를 한 번 돌아보세요.','마음이 쉽게 흔들리는 달이에요. 큰 결정은 한 박자 늦추세요.'],
-'형제':['형제·친구가 힘이 되는 달이에요. 먼저 연락해 보세요.','가까운 사람과 오가는 일이 많은 달이에요.','가까운 사이에서 말다툼이 나기 쉬운 달이에요. 돈거래는 피하세요.'],
-'부처':['연애와 인연이 잘 풀리는 달이에요. 만남을 미루지 마세요.','연인·배우자와의 일이 중심이 되는 달이에요.','연인·배우자와 부딪히기 쉬운 달이에요. 한 번 더 들어 주세요.'],
-'자녀':['자녀나 후배 일로 기쁜 소식이 생기는 달이에요.','자녀·후배를 챙길 일이 생기는 달이에요.','자녀·아랫사람 일로 속 쓰기 쉬워요. 기다려 주세요.'],
-'재백':['돈이 들어오기 좋은 달이에요. 정산·계약을 챙기세요.','돈이 들고 나는 일이 많은 달이에요. 가계부를 써 보세요.','지출이 늘기 쉬운 달이에요. 큰돈은 다음 달로 미루세요.'],
-'질액':['몸이 가벼운 달이에요. 운동을 새로 시작하기 좋아요.','몸에 신호가 오기 쉬운 달이에요. 잠과 식사를 챙기세요.','몸을 챙겨야 할 달이에요. 무리 말고 검진을 받아 보세요.'],
-'천이':['밖으로 나가면 운이 열리는 달이에요. 여행·출장·이사에 좋아요.','이동과 바깥 약속이 많은 달이에요.','밖에서 일이 꼬이기 쉬운 달이에요. 먼 이동은 꼼꼼히 준비하세요.'],
-'노복':['주변 사람이 도와주는 달이에요. 모임에 나가 보세요.','친구·동료와 어울릴 일이 많은 달이에요.','사람 때문에 손해 보기 쉬워요. 보증·돈 빌려주기는 피하세요.'],
-'관록':['일이 잘 풀리는 달이에요. 시험·면접·새 일에 힘을 실으세요.','일이 바빠지는 달이에요. 우선순위를 정해 두세요.','일이 막히기 쉬운 달이에요. 새로 벌이기보다 마무리하세요.'],
-'전택':['집과 부동산 일에 좋은 달이에요. 이사나 집 정리를 해 보세요.','집안일과 사는 곳에 신경 쓸 일이 생기는 달이에요.','집 문제로 골치 아프기 쉬워요. 계약서는 두 번 보세요.'],
-'복덕':['마음이 편하고 즐거운 달이에요. 취미나 휴식에 시간을 쓰세요.','마음 상태가 운을 좌우하는 달이에요. 쉬는 시간을 꼭 두세요.','걱정이 많아지는 달이에요. 혼자 끙끙대지 말고 털어놓으세요.'],
-'부모':['윗사람에게 도움받는 달이에요. 서류·시험·공부에도 좋아요.','부모님이나 윗사람과 얽힌 일이 생기는 달이에요.','윗사람과 부딪히거나 서류가 꼬이기 쉬워요. 도장은 신중히.']};
+const MT={'명궁':['내 힘이 커져요. 하고 싶던 일 시작!','나를 돌아보기 좋은 달이에요.','마음이 흔들려요. 큰 결정은 미루기'],
+'형제':['형제·친구가 힘이 돼요. 먼저 연락!','가까운 사람과 오갈 일이 많아요.','가까운 사이 말다툼 조심, 돈거래 X'],
+'부처':['연애·인연이 잘 풀려요. 만남 OK','연인·배우자 일이 중심이에요.','연인과 부딪히기 쉬워요. 들어 주기'],
+'자녀':['자녀·후배 일로 기쁜 소식이 와요.','자녀·후배 챙길 일이 생겨요.','아랫사람 일로 속 써요. 기다려 주기'],
+'재백':['돈이 들어와요. 정산·계약 챙기기','돈이 들고 나요. 가계부 쓰기','지출이 늘어요. 큰돈은 다음 달로'],
+'질액':['몸이 가벼워요. 운동 시작하기 좋아요','잠과 식사를 챙기세요.','몸을 챙길 달. 무리 말고 검진 받기'],
+'천이':['밖에서 운이 열려요. 여행·이사 OK','이동과 바깥 약속이 많아요.','밖에서 꼬이기 쉬워요. 이동은 꼼꼼히'],
+'노복':['주변이 도와줘요. 모임에 나가 보기','친구·동료와 어울릴 일이 많아요.','사람 때문에 손해 조심, 보증 X'],
+'관록':['일이 잘 풀려요. 시험·면접에 힘 싣기','일이 바빠요. 우선순위 정하기','일이 막혀요. 벌이기보다 마무리'],
+'전택':['집 일에 좋아요. 이사·집 정리 OK','집과 사는 곳에 신경 쓸 일이 생겨요.','집 문제 조심, 계약서 두 번 보기'],
+'복덕':['마음이 편해요. 취미·휴식 즐기기','쉬는 시간을 꼭 두세요.','걱정이 많아요. 털어놓고 쉬기'],
+'부모':['윗사람 도움이 와요. 서류·공부 OK','부모님·윗사람 일이 생겨요.','윗사람·서류 꼬임 조심, 도장 신중히']};
 const mtip=(p,v)=>{const t=MT[p.name]||MT[p.name.replace('궁','')];return t?t[v>=55?0:v<45?2:1]:''};
 function drawYMon(){if(!A){$('ymon').innerHTML='';return}const D=YD||yearData();
   const li=o=>{const p=A.palaces[o.i];return '<li><b>'+o.m+'월</b> · '+esc(pname(p))+'의 달 · '+o.v+'점'+(o===D.best?' <span class="tag-good">최고의 달</span>':o===D.worst?' <span class="tag-bad">조심할 달</span>':'')+'<span class="lg">'+esc(mtip(p,o.v))+'</span></li>'};
