@@ -752,11 +752,11 @@ function yearHua(full){const Y=A.horoscope(LY+'-7-1'),yn=Y.yearly,dn=Y.decadal;c
     const ex=k==='록'?EXL[na]:k==='기'?EXK[na]:(CHG[na]||[])[k==='권'?1:2];t+=sec('이 자리에서 생기는 일',esc(ex||''));
     let ov='';const nm=natM(i);
     if(k==='록')ov=nm.includes('록')?'타고난 화록과 겹친 쌍록이라 올해 가장 큰 복이에요. ':nm.includes('기')?'타고난 화기 자리에 화록이 들어가는 녹기전도 모양이라, 반갑게 시작한 일일수록 끝맺음을 꼼꼼히 해야 해요. ':'';
+    else if(k==='기')ov=nm.includes('기')?'타고난 화기와 겹친 쌍기라 올해 가장 조심할 곳이에요. ':nm.includes('록')?'타고난 화록 자리에 화기가 들어 얻은 것을 지키는 데 신경 써야 해요. ':'';
+    else if(nm.length)ov='타고난 화'+nm[0]+'와 같은 자리라 그 힘이 더 커져요. ';
     if(k==='록'&&whereStar(dn.mutagen[3])===i)ov+='지금 구간의 화기 자리에 올해 화록이 들어가요(녹기전도). 좋아 보이는 제안도 조건을 한 번 더 따져 보세요. ';
     if(k==='록'){const s2=second2(i,[...natPos('록'),lucunAt()]);if(s2>=0)ov+='타고난 록과 이어져 '+esc(pname(A.palaces[s2]))+'('+esc(LNW[pk2(A.palaces[s2].name)]||'')+')에서도 일이 생겨요(2차 발생). '}
     if(k==='기'){const j2=second2(i,[...natPos('기'),whereStar(dn.mutagen[3])]);if(j2>=0)ov+='타고난 화기나 구간의 화기와 이어져 '+esc(pname(A.palaces[j2]))+'('+esc(LNW[pk2(A.palaces[j2].name)]||'')+')에서 결과가 맺히기 쉬워요(2차 결과). '}
-    else if(k==='기')ov=nm.includes('기')?'타고난 화기와 겹친 쌍기라 올해 가장 조심할 곳이에요. ':nm.includes('록')?'타고난 화록 자리에 화기가 들어 얻은 것을 지키는 데 신경 써야 해요. ':'';
-    else if(nm.length)ov='타고난 화'+nm[0]+'와 같은 자리라 그 힘이 더 커져요. ';
     const inn=INNER.has(ln);ov+='지금 10년 구간으로 보면 '+esc(da==='명궁'?'대한 명궁':da+'궁')+(inn?'(안쪽 궁)':'(바깥 궁)')+'이라 '+(k==='록'?(inn?'들어온 좋은 것이 내 몫으로 남기 쉬워요.':'좋은 것이 나보다 남에게 흘러가기 쉬워요. 베푼 만큼 돌아온다고 보면 돼요.'):k==='기'?(inn?'내가 직접 감당할 일이 생기기 쉬워요.':'내 일보다 주변 사람의 일로 신경 쓰기 쉬워요.'):(inn?'그 힘이 내 일에 직접 쓰여요.':'그 힘이 주변 사람의 일에서 드러나요.'));
     const dk=whereStar(dn.mutagen[k==='기'?3:0]);if((k==='록'||k==='기')&&dk===i)ov+=' 이 구간의 화'+k+'와 같은 자리라 올해 그 일이 실제로 일어나기 쉬워요.';
     t+=sec('겹치는 기운',ov);
