@@ -1453,6 +1453,7 @@ function moreFor(u,k){const out=[];const t=u.map(x=>x.textContent||'').join(' ')
   else if(k===5){const c=u.find(x=>x.classList&&x.classList.contains('card'));if(c){const i=+c.id.slice(1);const tip=PTIP[pk(A.palaces[i].name)];if(tip)out.push(tip);const P=A.palaces[i],key=pk(P.name),r=P.decadal.range;if(r[0]<=83&&DECTIP[key])out.push(r[0]+'–'+r[1]+'세에는 이 궁이 대한이 되어 삶의 무대가 돼요. '+(r[0]<13?DECTIPK:DECTIP)[key][1])}}
   else if(k===1){const h=u.find(x=>x.tagName==='H3'&&x.textContent!=='이 명반만의 특징')||u.find(x=>x.tagName==='H3');if(h){const key=Object.keys(SUMMORE).find(f=>h.textContent.startsWith(f));if(key)out.push(...SUMMORE[key]);else out.push(SPMORE)}}
   return out}
+function moreOwn(u){const h=u.find(x=>x.dataset&&x.dataset.more!=null);return h&&typeof YMORE!=='undefined'?[...(YMORE[+h.dataset.more]||[])]:[]}
 function units(el){const out=[];[...el.children].forEach(c=>{
   if(c.classList.contains('card')||c.classList.contains('ymon'))out.push([c]);
   else if(c.tagName==='DIV'&&[...c.children].some(x=>/^(H3|P|UL|HR)$/.test(x.tagName))){let seg=[];[...c.children].forEach(x=>{if(x.tagName==='HR'){if(seg.length)out.push(seg);seg=[]}else if(x.tagName==='SPAN'){const p=mk('p');p.appendChild(x);seg.push(p)}else seg.push(x)});if(seg.length)out.push(seg)}
@@ -1492,15 +1493,15 @@ function layout1(){USED=new Set();
   CH.forEach((ch,k)=>{let pb=newPage(ch,k,true);pb.appendChild(mk('div','chap','제'+(k+1)+'장'));const h=mk('h2','ct');h.textContent=ch.t;pb.appendChild(h);if(!isLocked(k)&&ch.intro)pb.appendChild(ch.introEl);
     if(isLocked(k)){pb.appendChild(lockEl());BP[BP.length-1].classList.remove('on');return}
     const over=()=>{const l=pb.lastElementChild;if(!l)return false;const r=pb.getBoundingClientRect(),q=l.getBoundingClientRect();return q.bottom-r.top>pb.clientHeight-8||pb.scrollHeight>pb.clientHeight+1};
-    const fill=()=>{if(ch.scroll||ch.free)return;[...pb.querySelectorAll('.unit')].forEach(w=>{if(!w._more)return;while(w._more.length){const t=w._more[0];if(USED.has(t)){w._more.shift();continue}const p=mk('p','more');p.textContent=t;w.appendChild(p);if(over()){p.remove();break}USED.add(t);w._more.shift()}})};
+    const fill=()=>{if(ch.scroll||ch.free)return;[...pb.querySelectorAll('.unit')].forEach(w=>{if(!w._more)return;while(w._more.length){const t=w._more[0];if(USED.has(t)){w._more.shift();continue}const p=mk('p',w._mc||'more');p.textContent=t;w.appendChild(p);if(over()){p.remove();if(FB){w._more.shift();continue}break}USED.add(t);w._more.shift()}})};
     const turn=()=>{fill();BP[BP.length-1].classList.remove('on');pb=newPage(ch,k,false)};
-    ch.b.forEach(u=>{if(!ch.free&&u[0]&&u[0].classList&&u[0].classList.contains('brk')&&pb.children.length>2)turn();let w=mk('div','unit');w._more=FB?[]:moreFor(u,k);u.forEach(x=>w.appendChild(x));pb.appendChild(w);if(ch.scroll||ch.free)return;
+    ch.b.forEach(u=>{if(!ch.free&&u[0]&&u[0].classList&&u[0].classList.contains('brk')&&pb.children.length>2)turn();let w=mk('div','unit');w._more=FB?moreOwn(u):moreFor(u,k);w._mc=FB?'fbl more':'more';u.forEach(x=>w.appendChild(x));pb.appendChild(w);if(ch.scroll||ch.free)return;
       if(!over())return;
       if(pb.querySelectorAll('.unit').length>1||w.querySelector('.gloss,table')||(w.children.length===1&&pb.children.length>1&&w.firstElementChild.tagName==='P')){w.remove();turn();pb.appendChild(w)}
       if(!over())return;
       let nodes=[...w.children];if(nodes.length===1&&nodes[0].classList.contains('card')){const c=nodes[0].cloneNode(true);nodes=[...c.children]}w.innerHTML='';nodes.forEach(b=>{w.appendChild(b);
         if(over()&&w.children.length>1){const mv=[b];let prev=b.previousElementSibling;while(prev&&isHead(prev)){mv.unshift(prev);prev=prev.previousElementSibling}
-          mv.forEach(x=>x.remove());if(!w.children.length)w.remove();turn();const w2=mk('div','unit');w2._more=w._more;w._more=null;pb.appendChild(w2);mv.forEach(x=>w2.appendChild(x));w=w2}})});
+          mv.forEach(x=>x.remove());if(!w.children.length)w.remove();turn();const w2=mk('div','unit');w2._more=w._more;w2._mc=w._mc;w._more=null;pb.appendChild(w2);mv.forEach(x=>w2.appendChild(x));w=w2}})});
     fill();BP[BP.length-1].classList.remove('on')});
   BP.forEach((p,i)=>p.querySelector(':scope>.pn').textContent='— '+(i+1)+' —');
   pgI=Math.max(0,BP.findIndex(p=>+p.dataset.ch===cur));$('toc').innerHTML=CH.map((c,k)=>'<button type="button" data-k="'+k+'">'+(isLocked(k)?'🔒 ':'')+(k+1)+'. '+c.t+'</button>').join('');show(pgI,true)}
@@ -1624,19 +1625,24 @@ function decSVG(pts){const vv=pts.map(o=>o.v),y0=Math.min(...vv,50)-8,y1=Math.ma
   const hi=Math.max(...pts.map(o=>o.v)),lo=Math.min(...pts.map(o=>o.v));
   pts.forEach((o,k)=>{g+='<circle cx="'+X(k)+'" cy="'+Y(o.v)+'" r="'+(o.v===hi||o.v===lo?5.5:3.5)+'" fill="'+(o.v===hi?'#ffe9a8':o.v===lo?'#9ab8ff':'#ffd27a')+'"/><text x="'+X(k)+'" y="'+(Y(o.v)-9)+'" text-anchor="middle" font-size="17" fill="#e8ecff">'+o.v+'</text><text x="'+X(k)+'" y="'+(H-8)+'" text-anchor="middle" font-size="16" fill="#93a1b8">'+o.d.r[0]+'세</text>'});
   return g+'</svg>'}
-const EW={'명궁':'나 자신의 일','천이':'이동과 변화','재백':'돈의 출입','복덕':'마음먹은 일','관록':'일과 직장','부처':'배우자·연인','질액':'몸과 고장·수리','부모':'문서와 윗사람','형제':'동료와 협력','노복':'친구와 인간관계','자녀':'자녀와 아랫사람','전택':'집과 부동산'};
+const EW={'명궁':'나 자신의 일','천이':'이동과 변화','재백':'돈의 출입','복덕':'취미와 즐길 거리','관록':'일과 직장','부처':'배우자·연인','질액':'몸과 고장·수리','부모':'문서와 윗사람','형제':'동료와 협력','노복':'친구와 인간관계','자녀':'자녀와 아랫사람','전택':'집과 부동산'};
 const INN2=['명궁','천이','재백','복덕','부처','관록'];
+const EVX={'명궁':'새 일을 직접 시작하거나 이름을 걸고 나서는 일이 많아요. 이직·독립·이사처럼 내 삶의 틀을 바꾸는 결정이 생기기 쉬워요.','형제':'동료·형제·친한 친구와 함께하는 일이 늘어요. 같이 일을 벌이거나 형제 일에 손을 보태게 돼요.','부처':'연애·결혼·동업처럼 짝을 이루는 일이 한 해의 중심이 돼요. 만나는 사람이 있다면 관계를 정할 일이 생겨요.','자녀':'아이·후배·제자 일로 바쁜 해예요. 출산·입학, 후배를 가르치거나 새 팀원을 맡는 일이 생기기 쉬워요.','재백':'돈을 벌고 쓰는 일이 중심이에요. 연봉 협상, 부업, 큰 지출처럼 통장이 크게 움직이는 일이 생겨요.','질액':'몸과 일하는 환경을 돌볼 일이 많아요. 검진·운동 시작, 자리 이동이나 장비 교체 같은 일이 생기기 쉬워요.','천이':'출장·여행·이사·해외 일처럼 밖으로 움직일 일이 많아요. 집보다 밖에서 기회와 사람을 만나요.','노복':'친구·거래처·모임처럼 사람 만날 일이 많아요. 새 인맥이 생기고, 사람 사이 일로 마음 쓸 일도 생겨요.','관록':'일과 직장이 한 해의 한가운데 와요. 승진·이직·새 프로젝트처럼 일의 모양이 바뀌는 일이 생기기 쉬워요.','전택':'집과 가정 일이 중심이에요. 이사·집 계약·인테리어, 가족이 함께 정할 일이 생기기 쉬워요.','복덕':'마음과 취미에 시간을 쓰는 해예요. 배우고 싶던 것을 시작하거나 쉼과 여행으로 마음을 채우게 돼요.','부모':'서류와 윗사람 일이 많아요. 시험·자격증·계약서, 부모님이나 상사와 정할 일이 생기기 쉬워요.'};
+const EXL={'명궁':'하고 싶던 일을 시작하자마자 반응이 오거나, 먼저 연락한 일이 술술 풀려요.','형제':'동료와 같이 한 일에서 몫이 생기거나, 형제·친구가 좋은 기회를 이어 줘요.','부처':'연인·배우자 덕에 좋은 일이 생기거나, 동업·협업 제안이 들어와요.','자녀':'아이·후배 일로 기쁜 소식이 오거나, 아랫사람이 일을 잘 받쳐 줘요.','재백':'보너스·부수입·가격 협상처럼 돈이 실제로 늘어나는 일이 생겨요.','질액':'몸이 가벼워지고 일하는 자리나 장비가 좋아져요. 일이 손에 잘 붙어요.','천이':'출장·여행·이동 중에 좋은 사람을 만나거나 밖에서 일거리를 얻어요.','노복':'친구·거래처가 일을 소개해 주거나, 모임에서 쓸 만한 인맥이 생겨요.','관록':'맡은 일에서 성과가 나고 승진·이직 같은 좋은 제안이 오기 쉬워요.','전택':'집 문제가 잘 풀려요. 좋은 집을 구하거나 집 계약이 유리하게 흘러요.','복덕':'취미나 좋아하는 일이 작은 수입이 되거나, 마음 편한 일이 늘어요.','부모':'시험 합격, 계약 성사, 윗사람의 도움처럼 문서와 어른 쪽에서 좋은 일이 와요.'};
+const EXK={'명궁':'일이 잘 안 풀리면 내 탓으로 돌리며 혼자 지치기 쉬워요.','형제':'동료·형제와 돈이나 역할 문제로 서운한 일이 생기기 쉬워요.','부처':'연인·배우자와 말 한마디로 다투거나, 마음이 엇갈리는 일이 생기기 쉬워요.','자녀':'아이·후배 일로 걱정이 생기거나, 아랫사람 실수를 떠안기 쉬워요.','재백':'예상 못 한 지출이 생기거나, 받을 돈이 늦어지기 쉬워요.','질액':'피로가 쌓여 몸살·통증으로 나타나거나, 쓰던 물건이 자주 고장 나요.','천이':'이동 중에 일정이 꼬이거나, 밖에서 한 약속이 틀어지기 쉬워요.','노복':'믿었던 사람에게 실망하거나, 보증·돈 거래로 손해 보기 쉬워요.','관록':'업무 지시가 엇갈리거나, 결재·평가가 늦어져 애가 타기 쉬워요.','전택':'집 수리·이사·계약 일이 늘어지거나, 가족 사이에 신경 쓸 일이 생겨요.','복덕':'걱정이 많아져 잠을 설치거나, 쉬어도 쉰 것 같지 않은 날이 늘어요.','부모':'서류 실수나 윗사람과의 오해가 생기기 쉬워요.'};
+const MPREP={'명궁':'시작할 일 하나를 정하고 필요한 것을 적어 두세요.','형제':'함께할 사람에게 미리 이야기를 꺼내 두세요.','부처':'만날 약속이나 함께할 계획을 미리 잡아 두세요.','자녀':'아이·후배와 할 일을 미리 정해 두세요.','재백':'협상할 조건과 원하는 금액을 숫자로 적어 두세요.','질액':'검진 예약이나 운동 등록을 미리 해 두세요.','천이':'여행·출장 일정과 표를 미리 알아봐 두세요.','노복':'만나고 싶은 사람을 적고 미리 연락해 두세요.','관록':'제안서나 이력서를 미리 다듬어 두세요.','전택':'보고 싶은 집이나 고칠 곳을 미리 정리해 두세요.','복덕':'배우고 싶은 강좌나 가고 싶은 곳을 골라 두세요.','부모':'시험 일정·서류·계약서를 미리 확인해 두세요.'};
+let YMORE=[];const ymore=a=>{YMORE.push(a.filter(Boolean));return ' data-more="'+(YMORE.length-1)+'"'};
 function yearEvents(){const Y=YD.Y,P=A.palaces,yi=Y.yearly.index,oi=(yi+6)%12,nA=pkey(P[yi]),nO=pkey(P[oi]),dA=Y.decadal.palaceNames[yi],ew=n=>EW[n]||PN2[n]||n;
   const dRole=i=>Y.decadal.palaceNames[i],nat=i=>[...P[i].majorStars,...P[i].minorStars].filter(x=>x.mutagen).map(x=>x.mutagen);
   const L=[];
-  L.push('<b>올해의 무대</b> · 올해 운은 타고난 '+esc(pname(P[yi]))+'에 머물러요. '+esc((DTH[nA]||'').replace(/구간$/,'해'))+'예요. 지금 구간에서는 이 자리가 '+esc(dA==='명궁'?'대한 명궁':dA+'궁')+'이라 <b>'+esc(jo(ew(nA),'과','와'))+' '+esc(ew(dA))+'</b>'+esc(jo(ew(dA),'이','가').slice(ew(dA).length))+' 함께 움직여요. 맞은편 '+esc(pname(P[oi]))+'까지 한 줄이라 '+esc(jo(ew(nO),'도','도'))+' 같이 출렁여요.');
+  L.push('<b>올해의 무대</b> · 올해 운은 타고난 '+esc(pname(P[yi]))+'에 머물러요. '+esc((DTH[nA]||'').replace(/구간$/,'해'))+'예요. 예를 들면 '+esc(EVX[nA]||''));L.push('<b>10년 흐름과 함께</b> · 지금 10년 구간에서 보면 이 자리는 '+esc(dA==='명궁'?'대한 명궁':dA+'궁')+'이라 <b>'+esc(PN2[nA]||nA)+'</b> 일과 <b>'+esc(PN2[dA]||dA)+'</b> 일이 함께 움직여요. 맞은편 '+esc(pname(P[oi]))+'('+esc(PN2[nO]||nO)+')도 한 줄이라 같이 출렁여요.');
   const ym=Y.yearly.mutagen,dm=Y.decadal.mutagen;
   const one=(k)=>{const n=ym[k],wi=whereStar(n);if(wi<0)return null;const r=pkey(P[wi]),dr=dRole(wi),inn=INN2.includes(dr);return {n,wi,r,dr,inn}};
-  const lu=one(0);if(lu){let t='<b>들어오는 것 (화록 '+esc(lu.n)+')</b> · '+esc(pname(P[lu.wi]))+'에 들어 <b>'+esc(ew(lu.r))+'</b> 쪽에서 기회와 돈이 생겨요. ';
+  const lu=one(0);if(lu){let t='<b>들어오는 것 (화록 '+esc(lu.n)+')</b> · '+esc(pname(P[lu.wi]))+'에 들어 <b>'+esc(ew(lu.r))+'</b> 쪽에서 기회와 돈이 생겨요. '+(EXL[lu.r]?'예를 들면 '+esc(EXL[lu.r])+' ':'');
     t+=lu.inn?'지금 구간의 안쪽 자리라 실제로 내 손에 들어오는 쪽이에요.':'지금 구간의 바깥 자리라 내 몫보다 가족·주변을 위해 쓰거나 나가는 돈이 되기 쉬워요.';
     if(nat(lu.wi).includes('록'))t+=' 타고난 화록과 겹쳐 올해 가장 큰 기회예요.';if(nat(lu.wi).includes('기'))t+=' 타고난 화기 자리라 얻는 만큼 신경 쓸 일도 함께 와요.';L.push(t)}
   const kw=one(1),kg=one(2);if(kw||kg)L.push('<b>힘과 이름</b> · '+(kw?'화권('+esc(kw.n)+')이 '+esc(pname(P[kw.wi]))+'에 들어 '+esc(ew(kw.r))+' 쪽에서 책임과 결정권이 커져요. ':'')+(kg?'화과('+esc(kg.n)+')는 '+esc(pname(P[kg.wi]))+'에 들어 '+esc(ew(kg.r))+' 쪽에서 좋은 평판·도움을 받아요.':''));
-  const ki=one(3);if(ki){let t='<b>조심할 것 (화기 '+esc(ki.n)+')</b> · '+esc(pname(P[ki.wi]))+'에 들어 <b>'+esc(ew(ki.r))+'</b> 쪽에서 막히거나 애태우는 일이 생기기 쉬워요. ';
+  const ki=one(3);if(ki){let t='<b>조심할 것 (화기 '+esc(ki.n)+')</b> · '+esc(pname(P[ki.wi]))+'에 들어 <b>'+esc(ew(ki.r))+'</b> 쪽에서 막히거나 애태우는 일이 생기기 쉬워요. '+(EXK[ki.r]?'예를 들면 '+esc(EXK[ki.r])+' ':'');
     const dk=whereStar(dm[3]);if(nat(ki.wi).includes('기'))t+='타고난 화기와 겹친 자리(쌍기)라 올해 가장 신경 써야 할 곳이에요. ';else if(dk===ki.wi)t+='이 구간의 화기와 같은 자리라 오래 묵은 숙제가 올해 드러날 수 있어요. ';
     if(['명궁','천이'].includes(ki.r)||['명궁','천이'].includes(pkey(P[(ki.wi+6)%12])))t+='이 줄이 흔들리면 교통사고·넘어짐·삐끗함·감기 같은 일이 잦으니 이동할 때 한 번 더 살피세요.';
     else if(['질액','부모'].includes(ki.r))t+='몸 쪽 줄이라 미뤄 둔 검진을 올해 받아 두면 좋아요.';
@@ -1647,7 +1653,7 @@ function yearEvents(){const Y=YD.Y,P=A.palaces,yi=Y.yearly.index,oi=(yi+6)%12,nA
   const dl=whereStar(dm[0]),dk=whereStar(dm[3]);
   if(yi===dl||oi===dl)L.push('<b>큰 흐름과 만남</b> · 올해 자리가 지금 구간의 화록 자리와 한 줄이에요. 이 구간에 준비해 온 일이 올해 열매를 맺기 쉬워요.');
   else if(yi===dk||oi===dk)L.push('<b>큰 흐름과 만남</b> · 올해 자리가 지금 구간의 화기 자리와 한 줄이에요. 이 구간의 숙제가 올해 드러나니 무리하게 벌이기보다 정리하는 해로 쓰세요.');
-  return L.map(x=>'<p class="fbl">'+x+'</p>').join('')}
+  return L.flatMap(x=>x.split(' 예를 들면 ').map((y,j)=>j?'예를 들면 '+y:y)).map(x=>'<p class="fbl">'+x+'</p>').join('')}
 // ----- 올해의 장면들 (푸리식: 쪽마다 소제목 + 짧은 단락 셋, 명반으로 문장 고르기) -----
 function seedOf(){const s=String(A.solarDate)+'|'+String(A.time)+'|'+String(A.gender);let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 const vr=(arr,salt)=>arr[(seedOf()+(salt||0)*7919)%arr.length];
@@ -1668,38 +1674,38 @@ function scnP(lab,t){return '<p class="fbl"><b class="hl">'+esc(lab)+'</b> '+t+'
 function yearScenes(){const Y=YD.Y,P=A.palaces,yi=Y.yearly.index,ym=Y.yearly.mutagen;const ew=n=>EW[n]||PN2[n]||n;
   const wp=k=>{const w=whereStar(ym[k]);return w<0?null:{i:w,r:pkey(P[w]),n:ym[k]}};
   const m=mainOf(yi),s0=(m.st[0]||{}).name||'자미',grp=SGRP[s0]!==undefined?SGRP[s0]:2;const mins=P[yi].minorStars.map(x=>x.name);
-  const out=[],num=['하나','둘','셋'];
+  const out=[],num=['하나','둘','셋'];YMORE=[];const strip=t=>t.replace(/^[^.]{0,30}?(들어|있어) /,'');
   // 1. 망치기 쉬운 키워드
   {const L=[],ki=wp(3);if(ki&&KWP[ki.r])L.push(KWP[ki.r]);if(KWS[s0])L.push(KWS[s0]);const sh=mins.find(n=>KSHA[n]);if(sh)L.push(KSHA[sh]);
    if(L.length<3){const dk=whereStar(Y.decadal.mutagen[3]);if(dk>=0&&KWP[pkey(P[dk])]&&!L.includes(KWP[pkey(P[dk])]))L.push(KWP[pkey(P[dk])].map((x,j)=>j===1?'지금 구간의 '+x:x))}
-   out.push('<div class="brk"><h3>올해를 망치기 쉬운 키워드</h3>'+L.slice(0,3).map(o=>scnP('키워드: '+o[0]+'.',esc(o[1]+' '+o[2]))).join('')+'</div>')}
+   out.push('<div><h3 class="brk"'+ymore(['세 가지 중 하나만 기억해 둬도 같은 실수를 반 이상 피할 수 있어요.'])+'>올해를 망치기 쉬운 키워드</h3>'+L.slice(0,3).map(o=>scnP(o[0],esc(strip(o[1])+' '+o[2]))).join('')+'</div>')}
   // 2. 기대할 수 있는 변화
   {const L=[];[0,1,2].forEach(k=>{const o=wp(k);if(o&&CHG[o.r])L.push(scnP(['화록','화권','화과'][k]+' · '+o.n,esc(CHG[o.r][k])))});
-   if(L.length)out.push('<div class="brk"><h3>자연스럽게 기대할 수 있는 변화</h3>'+L.join('')+'</div>')}
+   if(L.length)out.push('<div><h3 class="brk"'+ymore(['화록이 들어온 쪽은 먼저 손을 내밀수록 커져요. 제안이 오면 일단 만나 보세요.','화권이 들어온 쪽은 책임이 따라와요. 맡겨지는 일을 피하지 말고 내 방식대로 정리해 보세요.','화과가 들어온 쪽은 기록이 힘이 돼요. 한 일을 글·사진·포트폴리오로 남겨 두세요.','이 변화는 억지로 만들지 않아도 찾아와요. 문을 열어 두는 것만으로 충분해요.'])+'>자연스럽게 기대할 수 있는 변화</h3>'+L.join('')+'</div>')}
   // 3. 다시 오지 않는 타이밍
   {const ms=[...YD.months].sort((a,b)=>b.v-a.v),b1=ms[0],b2=ms[1];const pk=o=>pkey(P[o.i]);
-   out.push('<div class="brk"><h3>다시 오지 않는 타이밍</h3>'+scnP(b1.m+'월','운이 '+esc(pname(P[b1.i]))+'에 머무는 달('+b1.v+'점)이에요. '+esc(MGOOD[pk(b1)]||''))+scnP(b2.m+'월','두 번째로 좋은 달('+b2.v+'점)이에요. '+esc(MGOOD[pk(b2)]||''))+'<p class="fbl">같은 기운이 같은 자리에 다시 오려면 한참 걸려요. 이 두 달을 위해 준비할 것을 미리 적어 두세요.</p></div>')}
+   const b3=ms[2],pm=b1.m===1?'작년 12월':(b1.m-1)+'월';out.push('<div><h3 class="brk"'+ymore([b1.m+'월 준비: '+(MPREP[pk(b1)]||''),b2.m+'월 준비: '+(MPREP[pk(b2)]||''),'준비는 '+pm+' 안에 마쳐 두면 좋은 달에 바로 움직일 수 있어요.',b3.m+'월도 세 번째로 좋은 달('+b3.v+'점)이에요. 앞의 두 달을 놓쳤다면 이때 이어 가세요.','좋은 달에는 작은 일이라도 먼저 시작하세요. 시작한 일만 흐름을 탈 수 있어요.'])+'>다시 오지 않는 타이밍</h3>'+scnP(b1.m+'월','운이 '+esc(pname(P[b1.i]))+'에 머무는 달('+b1.v+'점)이에요. '+esc(MGOOD[pk(b1)]||''))+scnP(b2.m+'월','두 번째로 좋은 달('+b2.v+'점)이에요. '+esc(MGOOD[pk(b2)]||''))+'<p class="fbl">같은 기운이 같은 자리에 다시 오려면 한참 걸려요. 이 두 달을 위해 준비할 것을 미리 적어 두세요.</p></div>')}
   // 4. 조심하면 피할 수 있는 선택
   {const ki=wp(3),w=YD.worst;if(ki&&SCN[ki.r]){const s=SCN[ki.r];
-    out.push('<div class="brk"><h3>조심하면 피할 수 있는 선택</h3>'+scnP('예시 하나.',esc(s[0]))+scnP('예시 둘.',esc(s[1]))+scnP(w.m+'월은',esc(pname(P[w.i]))+'의 달('+w.v+'점)이라 이런 일이 몰리기 쉬워요. 새로 벌이기보다 정리하는 달로 쓰세요.')+'</div>')}}
+    const w2=[...YD.months].sort((a,b)=>a.v-b.v)[1];out.push('<div><h3 class="brk"'+ymore([w2.m+'월도 점수가 낮은 달('+w2.v+'점)이라 큰 결정은 피하는 게 좋아요.','이런 선택이 떠오르면 "지금 꼭 정해야 하나?"부터 물어보세요. 대부분은 하루 미뤄도 괜찮아요.','가까운 사람 한 명에게 미리 말해 두면 멈출 수 있는 브레이크가 생겨요.'])+'>조심하면 피할 수 있는 선택</h3>'+scnP('예시 하나.',esc(s[0]))+scnP('예시 둘.',esc(s[1]))+scnP(w.m+'월은',esc(pname(P[w.i]))+'의 달('+w.v+'점)이라 이런 일이 몰리기 쉬워요. 새로 벌이기보다 정리하는 달로 쓰세요.')+'</div>')}}
   // 5. 이걸 하면 흐름이 달라진다
-  {const h=HAB[s0];if(h)out.push('<div class="brk"><h3>이걸 하면 흐름이 달라진다</h3>'+scnP('첫째,',esc(h[0]))+scnP('둘째,',esc(h[1]))+'<p class="fbl">올해 운이 머무는 자리의 별이 '+esc(m.st.map(x=>x.name).join('·'))+(m.b?'(맞은편에서 빌려 옴)':'')+'이라 고른 습관이에요. 둘 중 하나만 석 달 이어 가도 체감이 달라요.</p></div>')}
+  {const h=HAB[s0],s1=(m.st[1]||{}).name,h1=s1&&HAB[s1];if(h)out.push('<div><h3 class="brk"'+ymore([h1?'하나 더, '+h1[0]:'','새 습관은 달력에 체크 표시만 해도 이어 가기 쉬워요.','석 달이 지나면 처음과 지금을 비교해 적어 보세요. 달라진 게 눈에 보여요.'])+'>이걸 하면 흐름이 달라진다</h3>'+scnP('첫째,',esc(h[0]))+scnP('둘째,',esc(h[1]))+'<p class="fbl">올해 운이 머무는 자리의 별이 '+esc(m.st.map(x=>x.name).join('·'))+(m.b?'(맞은편에서 빌려 옴)':'')+'이라 고른 습관이에요. 둘 중 하나만 석 달 이어 가도 체감이 달라요.</p></div>')}
   // 6. 올해 머무는 곳
   {const g=PLG[grp],br=String(P[yi].earthlyBranch),d=DIRG[br]||'';
-   out.push('<div class="brk"><h3>올해 머무는 곳</h3><p class="fbl">'+esc(vr(g[0],3))+'</p><p class="fbl">'+esc(g[1])+'</p>'+(d?'<p class="fbl">방향으로는 <b class="hl">'+d+'</b>이 어울려요. 올해 운이 머무는 궁이 '+esc(br)+' 자리라서요. 책상이나 자주 앉는 자리를 그쪽으로 두면 좋아요.</p>':'')+'</div>')}
+   const g0=vr(g[0],3);out.push('<div><h3 class="brk"'+ymore([g[0].find(x=>x!==g0),'집에서도 한 자리를 올해의 자리로 정해 두면 마음이 쉽게 모여요.','자주 머무는 곳을 한 달에 한 번 정리해 주세요. 공간이 가벼우면 마음도 가벼워져요.'])+'>올해 머무는 곳</h3><p class="fbl">'+esc(g0)+'</p><p class="fbl">'+esc(g[1])+'</p>'+(d?'<p class="fbl">방향으로는 <b class="hl">'+d+'</b>이 어울려요. 올해 운이 머무는 궁이 '+esc(br)+' 자리라서요. 책상이나 자주 앉는 자리를 그쪽으로 두면 좋아요.</p>':'')+'</div>')}
   // 7. 하루가 흘러가는 방식
-  {const g=DAYG[grp];out.push('<div class="brk"><h3>올해 하루가 흘러가는 방식</h3><p class="fbl">'+esc(vr(g[0],5))+'</p><p class="fbl">'+esc(g[1])+'</p><p class="fbl">'+esc(g[2])+'</p><p class="fbl">'+esc(g[3])+'</p></div>')}
+  {const g=DAYG[grp],g0=vr(g[0],5);out.push('<div><h3 class="brk"'+ymore([g[0].find(x=>x!==g0),'주말에도 평일 리듬을 크게 바꾸지 마세요. 월요일이 훨씬 가벼워져요.','잠들기 전 휴대폰을 내려놓는 10분이 다음 날을 바꿔요.'])+'>올해 하루가 흘러가는 방식</h3><p class="fbl">'+esc(g0)+'</p><p class="fbl">'+esc(g[1])+'</p><p class="fbl">'+esc(g[2])+'</p><p class="fbl">'+esc(g[3])+'</p></div>')}
   // 8. 돈이 들어오고 빠지는 구조
   {const lu=wp(0),ki=wp(3),cj=idxOf(palBy('재백')),cs=(mainOf(cj).st[0]||{}).name;const r1=MRULE[cs]||MRULE['천부'],r2=vr(MRULE2,7),r3=vr(MRULE2.filter(x=>x!==r2),11);
-   out.push('<div class="brk"><h3>돈이 들어오고 빠지는 구조</h3>'+(lu?scnP('들어오는 길','올해 화록이 '+esc(pname(P[lu.i]))+'에 들어 <b>'+esc(ew(lu.r))+'</b> 쪽에서 돈이 생기기 쉬워요.'):'')+(ki?scnP('빠지는 길','화기가 '+esc(pname(P[ki.i]))+'에 들어 <b>'+esc(ew(ki.r))+'</b> 쪽으로 돈이 나가기 쉬워요.'):'')+scnP('기준 하나,',esc(r1))+scnP('기준 둘,',esc(r2))+scnP('기준 셋,',esc(r3))+'</div>')}
+   out.push('<div><h3 class="brk"'+ymore(['기준 셋, '+r3,'돈 기준은 많을수록 지키기 어려워요. 하나라도 꾸준히 지키는 게 가장 큰 힘이에요.'])+'>돈이 들어오고 빠지는 구조</h3>'+(lu?scnP('들어오는 길','올해 화록이 '+esc(pname(P[lu.i]))+'에 들어 <b>'+esc(ew(lu.r))+'</b> 쪽에서 돈이 생기기 쉬워요.'):'')+(ki?scnP('빠지는 길','화기가 '+esc(pname(P[ki.i]))+'에 들어 <b>'+esc(ew(ki.r))+'</b> 쪽으로 돈이 나가기 쉬워요.'):'')+scnP('기준 하나,',esc(r1))+scnP('기준 둘,',esc(r2))+'</div>')}
   return out.join('')}
 function ringSVG(v){const r=26,c=2*Math.PI*r,f=Math.max(0,Math.min(100,v))/100;return '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="#2f3f60" stroke-width="6"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="#e8c476" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="#e8ecff">'+v+'</text></svg>'}
 const grade=v=>v>=58?'A':v>=46?'B':'C';
 function fbHTML(k){const P=[];
   if(k==='year'){const D=YD;
     P.push(['한눈에 보기',LY+'년 한 해를 한눈에 살펴볼게요.','<h3>'+LY+'년 전체운 '+D.total+'점</h3><p>50점이 보통이에요. 운이 가장 크게 열리는 달은 <b>'+D.best.m+'월</b>, 조심할 달은 <b>'+D.worst.m+'월</b>이에요.</p><div class="ymg">'+monthSVG(D.months,true)+'</div><p class="lg">점수는 별 배치로 계산한 참고값이에요.</p>']);
-    {let ev='';try{ev=yearEvents()}catch(e){console.error(e)}if(ev)P.push(['올해 일어날 일','올해 운이 머무는 자리와 사화로 짚어 봤어요.',ev])}
-    {let sc='';try{sc=yearScenes()}catch(e){console.error(e)}if(sc)P.push(['올해의 장면들','올해만 일어나는 장면을 한 쪽에 하나씩 적었어요.',sc])}
+    {let ev='';try{ev=yearEvents()}catch(e){console.error(e)}if(ev)P.push(['올해 일어날 일','올해 생기기 쉬운 일을 무대, 들어오는 것, 힘이 실리는 곳, 조심할 것 순서로 짚어요.',ev])}
+    {let sc='';try{sc=yearScenes()}catch(e){console.error(e)}if(sc)P.push(['올해의 장면들','',sc])}
     const li=o=>'<li><b>'+o.m+'월</b> · '+esc(pname(A.palaces[o.i]))+'의 달 · '+o.v+'점'+(o===D.best?' <span class="tag-good">최고의 달</span>':o===D.worst?' <span class="tag-bad">조심할 달</span>':'')+'<span class="lg">'+esc(mtip(A.palaces[o.i],o.v))+'</span></li>';
     P.push(['달마다 흐름','달마다 운이 머무는 궁과 할 일을 적었어요.','<div class="ymon half brk"><h3>상반기 · 1~6월</h3><ul class="ymlist">'+D.months.slice(0,6).map(li).join('')+'</ul></div><div class="ymon half brk"><h3>하반기 · 7~12월</h3><ul class="ymlist">'+D.months.slice(6).map(li).join('')+'</ul></div>']);
     {const FL=[['재백','재물운'],['관록','직업운'],['부처','연애운'],['질액','건강운'],['자녀','자식운'],['부모','학업·문서운']];
