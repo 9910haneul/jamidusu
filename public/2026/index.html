@@ -1757,9 +1757,11 @@ const LOOKG={'자미':'듬직하고 품위 있는 인상','천기':'마르고 �
 function yearDeep(k,fi,o,nm){let h;try{h=A.horoscope(o.y+'-6-15')}catch(e){return ''}
   const P=A.palaces,yi=h.yearly.index,ym=h.yearly.mutagen,yn=h.yearly.palaceNames,ys=i=>(h.yearly.stars&&h.yearly.stars[i]||[]).map(s=>String(s.name).replace(/\(.*\)/,''));
   const ew=n=>EW[n]||PN2[n]||n,at=n=>whereStar(n);let t='<div class="brk"><h3>'+o.y+'년 · '+o.age+'세 '+esc(nm)+'</h3>';
-  t+='<p><b>그해의 무대</b> · 그해 운은 '+esc(pname(P[yi]))+'에 머물러 '+esc((DTH[pkey(P[yi])]||'').replace(/구간$/,'해'))+'예요.'+(yi===fi?' 바로 '+esc(nm)+' 자리라 이 분야 일이 한가운데 와요.':setOf(fi).includes(yi)?' '+esc(nm)+' 자리를 받쳐 주는 궁이라 힘이 실려요.':'')+'</p>';
-  const lu=at(ym[0]),ki=at(ym[3]);
-  t+='<p><b>들어오는 것</b> · 화록('+esc(ym[0])+')이 '+(lu>=0?esc(pname(P[lu])):'')+'에 들어 '+(lu===fi?esc(nm)+' 자리에 직접 기회가 와요.':esc(ew(pkey(P[lu])))+' 쪽에서 실마리가 풀려요.')+(ki>=0?' 화기('+esc(ym[3])+')는 '+esc(pname(P[ki]))+'에 떨어져 '+(ki===fi?esc(nm)+' 자리에서 애태우는 일도 함께 와요.':esc(ew(pkey(P[ki])))+' 쪽은 서두르지 마세요.'):'')+'</p>';
+  const G=(FBC[k]||{}).g,yf=G?yn.indexOf(G):-1,set=setOf(fi);
+  if(yf>=0){const st=mainOf(yf).st.map(x=>x.name);t+='<p><b>그해의 '+esc(nm.replace(/운$/,''))+' 자리</b> · 그해 '+esc(nm)+'은 원래 '+esc(pname(P[yf]))+' 자리에서 봐요'+(st.length?'('+esc(st.join('·'))+')':'')+'. '+(yf===fi?'타고난 '+esc(nm)+' 자리와 겹쳐 이 분야 일이 한 해의 한가운데 와요.':set.includes(yf)?'타고난 '+esc(nm)+' 자리를 받쳐 주는 궁이라 힘이 실려요.':esc(PN2[pkey(P[yf])]||'')+' 일과 얽혀 '+esc(nm)+'이 움직이기 쉬워요.')+'</p>'}
+  const hit=ym.map((n,hh)=>{const q=whereStar(n);if(q<0)return '';const on=q===fi||q===yf,side=!on&&(set.includes(q)||(yf>=0&&setOf(yf).includes(q)));if(!on&&!side)return '';return '화'+'록권과기'[hh]+'('+n+')'+jo(n,'이','가').slice(n.length)+' '+(on?esc(pname(P[q]))+'에 바로 들어 ':esc(pname(P[q]))+'에서 비춰 ')+esc(HD[k]?HD[k][hh]:'')+'.'}).filter(Boolean);
+  t+='<p><b>들어오는 것</b> · '+(hit.length?hit.join(' '):'그해 사화가 '+esc(nm)+' 자리를 직접 건드리지 않아 크게 흔들리지 않고 무난히 흘러가요.')+'</p>';
+  const lu=at(ym[0]);
   if(k==='love'){const sp=yn.indexOf('부처'),st=sp>=0?mainOf(sp).st.map(x=>x.name):[],hf=[fi,yi,sp].some(i=>i>=0&&ys(i).some(n=>['홍란','천희'].includes(n)));
     if(st.length)t+='<p><b>그해 만날 사람</b> · 그해의 부처 자리에 '+esc(st.join('·'))+jo(st.join('·'),'이','가').slice(st.join('·').length)+' 있어 '+esc(PERSG[st[0]]||'')+'. 인상은 '+esc(LOOKG[st[0]]||'')+'이에요.</p>';
     const MEET={'명궁':'내가 먼저 나서는 자리','천이':'여행·출장 같은 바깥','재백':'일로 돈이 오가는 자리','관록':'직장·일터','노복':'친구 모임','형제':'동료·형제의 소개','부모':'선배·윗사람의 소개','복덕':'취미 모임','전택':'집 근처·동네','자녀':'후배·아이와 관련된 모임','질액':'운동하는 곳','부처':'예전에 알던 사람'};const tw=yn.indexOf('천이'),pl=[...new Set([lu>=0?MEET[pkey(P[lu])]:'',tw>=0?MEET[pkey(P[tw])]:''].filter(Boolean))];t+='<p><b>만나는 곳</b> · '+esc(pl.join(', '))+'에서 인연이 닿기 쉬워요.'+(hf?' 그해 홍란·천희가 움직여 연애·혼사 소식이 생기기 좋아요.':'')+'</p>'}
