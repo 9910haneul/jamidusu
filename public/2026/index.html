@@ -1861,7 +1861,7 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
     const half=(a,t)=>a.length?'<div class="ymon half brk"><h3>'+t+'</h3><ul class="ymlist">'+a.map(li).join('')+'</ul></div>':'';
     w+=half(yrs.slice(0,6),yrs[0].y+'~'+yrs[Math.min(5,yrs.length-1)].y+'년')+half(yrs.slice(6),yrs.length>6?yrs[6].y+'~'+yrs[yrs.length-1].y+'년':'');
     if(k==='child'){const late=mn.some(n=>['천량','무곡','자미'].includes(n))||mins.includes('타라'),early=good.filter(o=>o.age<34);
-      if(late&&early.length)w+='<p class="lg">타고난 자녀궁은 자녀 인연이 조금 늦게 오는 편(늦둥이)이라고 봐요. 그래서 '+early.map(o=>o.y+'년('+o.age+'세)').join(', ')+'처럼 이른 나이의 좋은 해는 아이가 바로 오는 해라기보다 짝을 만나거나 가정을 꾸릴 준비가 무르익는 해로 읽고, 자녀 경사는 30대 중반 이후의 좋은 해에 더 무게를 둬요.</p>'}
+      if(late&&early.length)w+='<p class="lg">타고난 자녀궁에는 자녀 인연이 늦게까지 이어지는 기운(늦둥이)이 있어요. 그래서 '+early.map(o=>o.y+'년('+o.age+'세)').join(', ')+' 같은 이른 좋은 해에 첫아이가 오고, 늦게 오는 기운은 나중에 한 명 더 찾아오는 늦둥이로 봐요.</p>'}
     good.forEach(g=>{w+=yearDeep(k,fi,g,nm)});
     P.push([Q[2],'',w])}
   // 7. 올해 달마다
