@@ -735,15 +735,40 @@ const LNW={'명궁':'나 자신','형제':'형제·어머니·친구·동료, �
 const LINE=n=>({'명궁':'명천','천이':'명천','형제':'형노','노복':'형노','부처':'부관','관록':'부관','자녀':'자전','전택':'자전','재백':'재복','복덕':'재복','질액':'부질','부모':'부질'})[n.replace('궁','')==='명'?'명궁':n.replace(/궁$/,'')]||'';
 const INNER=new Set(['명천','재복','부관']);
 const HUA4={'록':['화록','일이 시작되는 자리(발생)예요.',' 쪽에서 돈이나 기회가 들어오고 새 일이 시작되기 쉬워요.'],'권':['화권','힘이 실리는 자리예요.',' 쪽에서 주도권을 쥐고 밀어붙이게 돼요. 고집이 세지는 것만 조심해요.'],'과':['화과','이름이 나는 자리예요.',' 쪽에서 평판이 좋아지거나 시험·문서·계약 일이 순하게 풀려요.'],'기':['화기','일이 귀결되는 자리(결과)예요.',' 쪽에 신경 쓸 일이 생기거나 매듭지어야 할 일이 와요. 무리하게 벌이기보다 정리하는 쪽이 좋아요.']};
-function yearHua(){const Y=A.horoscope(LY+'-7-1'),yn=Y.yearly,dn=Y.decadal;const pk2=n=>String(n).replace(/궁$/,'')==='명'?'명궁':String(n).replace(/궁$/,'');
+const STARHUA={'록':{'염정':'원칙 있게 일할수록 인정과 이익이 따라와요. 감정이 부드러워지고 사람들에게 호감을 얻어요.','천기':'머리 쓰는 일, 기획과 아이디어가 돈이 돼요. 변화와 이동 속에서 기회가 생겨요.','천동':'마음 편한 복이 들어와요. 즐기면서 하는 일이 저절로 풀려요.','태음':'조용히 쌓이는 돈이에요. 집·부동산이나 여성의 도움으로 이익이 생겨요.','탐랑':'사람을 만나고 즐기는 자리에서 기회가 와요. 재주와 사교성이 돈이 돼요.','무곡':'실제 돈이 들어오는 화록이에요. 숫자로 확인되는 이익이 생겨요.','태양':'베푸는 만큼 이름과 이익이 함께 와요. 윗사람·남성의 도움이 있어요.','거문':'말로 버는 해예요. 설명·상담·강의·영업에서 이익이 생겨요.','천량':'어른의 도움, 보험·복지 같은 보호의 혜택이 들어와요. 남을 도우며 이익을 봐요.','파군':'낡은 것을 바꾸고 새로 시작할 때 돈이 붙어요. 과감한 변화가 이익이 돼요.'},
+'권':{'파군':'바꾸고 뒤엎는 힘이 커져요. 새 판을 짜는 일을 맡게 돼요.','천량':'어른 역할, 책임지는 자리가 와요. 남을 지키는 일에서 발언권이 커져요.','천기':'계획을 세우고 판을 짜는 결정권이 생겨요. 생각이 실행으로 이어져요.','천동':'느긋하던 일에 추진력이 붙어요. 편안함을 지키는 쪽에서 주도권을 잡아요.','태음':'조용하지만 단단한 영향력이 생겨요. 돈이나 집 관리를 맡게 돼요.','탐랑':'욕심과 추진력이 커져요. 사람을 모으고 이끄는 힘이 생겨요.','무곡':'돈을 다루는 실권이 생겨요. 결단이 빨라지고 실행력이 커져요.','태양':'앞에 나서서 이끄는 자리가 와요. 이름을 걸고 책임지는 일이 늘어요.','자미':'위에서 이끄는 권위가 생겨요. 결정하는 자리에 서게 돼요.','거문':'말에 힘이 실려요. 설득·협상·논쟁에서 이기기 쉬워요.'},
+'과':{'무곡':'돈 관리를 잘한다는 평판이 생기고 신용이 올라가요.','자미':'품위와 체면이 서요. 윗사람과 귀인에게 인정받아요.','문창':'시험·문서·자격증에서 이름이 나요. 쓴 글이 칭찬받아요.','천기':'머리 좋다는 평이 나요. 기획과 아이디어로 이름을 얻어요.','우필':'주변의 숨은 도움으로 일이 풀려요. 조력자 덕에 평판이 좋아져요.','천량':'믿을 만한 어른이라는 평판이 생겨요. 위기에서 도움의 손길이 와요.','태음':'섬세하고 깔끔하다는 평을 들어요. 조용히 인정받아요.','문곡':'말솜씨와 예술 감각으로 이름이 나요. 발표나 공연에서 칭찬받아요.','좌보':'도와주는 사람이 많아져요. 협력이 좋은 평판으로 이어져요.'},
+'기':{'태양':'애써도 공이 잘 드러나지 않거나, 윗사람·아버지·남편 쪽 일로 신경 쓸 일이 생겨요. 눈 건강도 챙기세요.','태음':'돈·집 문제나 어머니·아내·딸 쪽 일로 마음 쓸 일이 생겨요. 감정을 혼자 삭이지 마세요.','염정':'감정이 날카로워지고 원칙과 부딪히기 쉬워요. 서류나 법적인 일을 조심하세요.','거문':'말 때문에 오해와 시비가 생기기 쉬워요. 말보다 글로 남기세요.','천기':'생각이 많아 결정이 흔들리고 계획이 자꾸 바뀌기 쉬워요.','문곡':'말실수나 서류·약속 착오를 조심하세요.','천동':'마음이 불편하고 쉬어도 쉰 것 같지 않기 쉬워요. 감정 소모를 줄이세요.','문창':'문서·계약·시험에서 실수하기 쉬워요. 꼼꼼히 확인하세요.','무곡':'돈이 묶이거나 빠듯해지기 쉬워요. 큰 투자는 미루세요.','탐랑':'욕심이 앞서 손해 보기 쉬워요. 즐길 거리와 인간관계에 선을 지키세요.'}};
+const HADV={'록':'들어온 기회는 미루지 말고 잡으세요. 다 쥐려 하기보다 나눌수록 오래가요.','권':'맡겨진 자리는 피하지 말되, 혼자 정하기 전에 한 번 더 물어보세요.','과':'잘한 일은 기록으로 남기고 알리세요. 좋은 평판이 다음 기회를 불러와요.','기':'서두르지 말고 정리부터 하세요. 막히는 일은 한 달 단위로 나눠 풀면 덜 지쳐요.'};
+function yearHua(full){const Y=A.horoscope(LY+'-7-1'),yn=Y.yearly,dn=Y.decadal;const pk2=n=>String(n).replace(/궁$/,'')==='명'?'명궁':String(n).replace(/궁$/,'');
   const st=yn.heavenlyStem+yn.earthlyBranch;const out=[];
   const mi=yn.index,nat=pk2(A.palaces[mi].name),dec=pk2(dn.palaceNames[mi]);
   out.push('<p><b>올해의 무대</b> · '+LY+'년('+esc(st)+'년)의 유년 명궁(한 해의 중심 자리)은 타고난 명반의 <b>'+esc(pname(A.palaces[mi]))+'</b> 자리예요. 그래서 올해는 '+esc(LNW[nat]||nat)+'에 관한 일이 한 해의 중심이 돼요. 이 자리는 지금 대한으로 보면 '+esc(dec==='명궁'?'대한 명궁':dec+'궁')+'이라, '+esc(LNW[dec]||dec)+' 쪽 일과도 함께 움직여요.</p>');
+  if(!full){
   (yn.mutagen||[]).forEach((n,h)=>{const i=whereStar(n);if(i<0)return;const k='록권과기'[h],H=HUA4[k],na=pk2(A.palaces[i].name),da=pk2(dn.palaceNames[i]),ln=LINE(da);
     let t='<p><b>'+H[0]+' · '+esc(n)+' → '+esc(pname(A.palaces[i]))+'</b> · '+H[1]+' '+esc(LNW[na]||na)+H[2];
     if(k==='록'||k==='기'){const inn=INNER.has(ln);t+=' 대한으로는 '+esc(da==='명궁'?'대한 명궁':da+'궁')+(inn?'(안쪽 궁)':'(바깥 궁)')+'이라 '+(k==='록'?(inn?'들어온 좋은 것이 내 몫으로 남기 쉬워요.':'좋은 것이 나보다 남에게 흘러가기 쉬워요. 베푼 만큼 돌아온다고 보면 돼요.'):(inn?'내가 직접 감당할 일이 생기기 쉬워요.':'내 일보다 주변 사람의 일로 신경 쓰기 쉬워요.'))}
     out.push(t+'</p>')});
   return '<div class="ymon"><h3>올해 사화가 건드리는 궁</h3><p class="lg">그해의 천간이 네 별에 화록·화권·화과·화기를 붙여요. 록은 일이 시작되는 자리, 기는 일이 귀결되는 자리로 보고, 지금 대한의 안쪽 궁(명천·재복·부관)인지 바깥 궁(형노·자전·부질)인지로 내 몫인지 남의 몫인지를 가려요.</p>'+out[0]+'</div>'+out.slice(1).map(x=>'<div class="ymon">'+x+'</div>').join('')}
+  const natM=i=>[...A.palaces[i].majorStars,...A.palaces[i].minorStars].filter(x=>x.mutagen).map(x=>x.mutagen);
+  (yn.mutagen||[]).forEach((n,h)=>{const i=whereStar(n);if(i<0)return;const k='록권과기'[h],H=HUA4[k],na=pk2(A.palaces[i].name),da=pk2(dn.palaceNames[i]),ln=LINE(da),oi=(i+6)%12,no=pk2(A.palaces[oi].name);
+    const sec=(l,t)=>t?'<p class="fbl"><b class="hl">'+esc(l)+'</b> '+t+'</p>':'';
+    let t=sec('뜻',H[1]+' <b>'+esc(LNW[na]||na)+'</b>'+H[2]);
+    t+=sec(jo(n,'이','가')+' '+jo(H[0],'을','를')+' 받으면',esc((STARHUA[k]||{})[n]||''));
+    const ex=k==='록'?EXL[na]:k==='기'?EXK[na]:(CHG[na]||[])[k==='권'?1:2];t+=sec('이 자리에서 생기는 일',esc(ex||''));
+    let ov='';const nm=natM(i);
+    if(k==='록')ov=nm.includes('록')?'타고난 화록과 겹친 쌍록이라 올해 가장 큰 복이에요. ':nm.includes('기')?'타고난 화기 자리에 화록이 들어 오래 묵은 걱정이 풀리는 계기가 될 수 있어요. ':'';
+    else if(k==='기')ov=nm.includes('기')?'타고난 화기와 겹친 쌍기라 올해 가장 조심할 곳이에요. ':nm.includes('록')?'타고난 화록 자리에 화기가 들어 얻은 것을 지키는 데 신경 써야 해요. ':'';
+    else if(nm.length)ov='타고난 화'+nm[0]+'와 같은 자리라 그 힘이 더 커져요. ';
+    const inn=INNER.has(ln);ov+='지금 10년 구간으로 보면 '+esc(da==='명궁'?'대한 명궁':da+'궁')+(inn?'(안쪽 궁)':'(바깥 궁)')+'이라 '+(k==='록'?(inn?'들어온 좋은 것이 내 몫으로 남기 쉬워요.':'좋은 것이 나보다 남에게 흘러가기 쉬워요. 베푼 만큼 돌아온다고 보면 돼요.'):k==='기'?(inn?'내가 직접 감당할 일이 생기기 쉬워요.':'내 일보다 주변 사람의 일로 신경 쓰기 쉬워요.'):(inn?'그 힘이 내 일에 직접 쓰여요.':'그 힘이 주변 사람의 일에서 드러나요.'));
+    const dk=whereStar(dn.mutagen[k==='기'?3:0]);if((k==='록'||k==='기')&&dk===i)ov+=' 이 구간의 화'+k+'와 같은 자리라 올해 그 일이 실제로 일어나기 쉬워요.';
+    t+=sec('겹치는 기운',ov);
+    const mo=(YD.months||[]).filter(o=>o.i===i);
+    const more=[k==='기'?'<b class="hl">맞은편 궁</b> 화기는 맞은편 '+esc(pname(A.palaces[oi]))+'을 충해요. '+esc(LNW[no]||no)+' 쪽 일도 흔들리기 쉬우니 함께 살피세요.':k==='록'?'<b class="hl">맞은편 궁</b> 맞은편 '+esc(pname(A.palaces[oi]))+'에도 좋은 기운이 비춰요. '+esc(LNW[no]||no)+' 쪽에서도 기회를 찾아보세요.':'',
+      mo.length?'<b class="hl">가장 뚜렷한 달</b> '+mo.map(o=>o.m+'월('+o.v+'점)').join(', ')+'에 운이 이 자리를 지나가 이 기운이 가장 뚜렷해요.':'',
+      '<b class="hl">이렇게 쓰세요</b> '+esc(HADV[k])];
+    out.push('<div><h3 class="brk"'+ymore(more)+'>'+H[0]+' · '+esc(n)+' → '+esc(pname(A.palaces[i]))+'</h3>'+t+'</div>')});
+  return '<div class="ymon"><h3>올해 사화가 건드리는 궁</h3><p class="lg">그해의 천간이 네 별에 화록·화권·화과·화기를 붙여요. 록은 일이 시작되는 자리, 기는 일이 귀결되는 자리로 보고, 지금 대한의 안쪽 궁(명천·재복·부관)인지 바깥 궁(형노·자전·부질)인지로 내 몫인지 남의 몫인지를 가려요.</p>'+out[0]+'</div>'+out.slice(1).join('')}
 // 시각 모름: 대략의 구간만 고르면 구간 가운데 시각으로 한 가지 예를 계산한다 (시각은 시진 가운데쯤, 서울 진태양시 기준으로 서로 다른 시진)
 const BANDS={dawn:{n:'새벽',r:'0~6시',t:['1:30','3:30','5:30']},am:{n:'오전',r:'6~12시',t:['7:30','9:30','11:30']},pm:{n:'오후',r:'12~18시',t:['13:30','15:30','17:30']},night:{n:'밤',r:'18~24시',t:['19:30','21:30','23:30']}};
 function tKo(t,b){const [h,m]=String(t).split(':').map(Number);return (b&&BANDS[b]?BANDS[b].n+' ':'')+((h%12)||12)+'시'+(m?' '+m+'분':'')}
@@ -1503,7 +1528,7 @@ function layout1(){USED=new Set();
   CH.forEach((ch,k)=>{let pb=newPage(ch,k,true);pb.appendChild(mk('div','chap','제'+(k+1)+'장'));const h=mk('h2','ct');h.textContent=ch.t;pb.appendChild(h);if(!isLocked(k)&&ch.intro)pb.appendChild(ch.introEl);
     if(isLocked(k)){pb.appendChild(lockEl());BP[BP.length-1].classList.remove('on');return}
     const over=()=>{const l=pb.lastElementChild;if(!l)return false;const r=pb.getBoundingClientRect(),q=l.getBoundingClientRect();return q.bottom-r.top>pb.clientHeight-8||pb.scrollHeight>pb.clientHeight+1};
-    const fill=()=>{if(ch.scroll||ch.free)return;[...pb.querySelectorAll('.unit')].forEach(w=>{if(!w._more)return;while(w._more.length){const t=w._more[0];if(USED.has(t)){w._more.shift();continue}const p=mk('p',w._mc||'more');if(t.startsWith('<b'))p.innerHTML=t;else p.textContent=t;w.appendChild(p);if(over()){p.remove();if(FB){w._more.shift();continue}break}USED.add(t);w._more.shift()}})};
+    const fill=()=>{if(ch.scroll||ch.free)return;[...pb.querySelectorAll('.unit')].forEach(w=>{if(!w._more)return;while(w._more.length){const t=w._more[0];if(USED.has(t)){w._more.shift();continue}const p=mk('p',w._mc||'more');if(t.startsWith('<b'))p.innerHTML=t;else p.textContent=t;w.appendChild(p);if(over()){p.remove();if(FB){(w._skip=w._skip||[]).push(w._more.shift());continue}break}USED.add(t);w._more.shift()}if(w._skip){w._more=w._skip;w._skip=null}})};
     const turn=()=>{fill();BP[BP.length-1].classList.remove('on');pb=newPage(ch,k,false)};
     ch.b.forEach(u=>{if(!ch.free&&u[0]&&u[0].classList&&u[0].classList.contains('brk')&&pb.children.length>2)turn();let w=mk('div','unit');w._more=FB?moreOwn(u):moreFor(u,k);w._mc=FB?'fbl more':'more';u.forEach(x=>w.appendChild(x));pb.appendChild(w);if(ch.scroll||ch.free)return;
       if(!over())return;
@@ -1511,7 +1536,7 @@ function layout1(){USED=new Set();
       if(!over())return;
       let nodes=[...w.children];if(nodes.length===1&&nodes[0].classList.contains('card')){const c=nodes[0].cloneNode(true);nodes=[...c.children]}w.innerHTML='';nodes.forEach(b=>{w.appendChild(b);
         if(over()&&w.children.length>1){const mv=[b];let prev=b.previousElementSibling;while(prev&&isHead(prev)){mv.unshift(prev);prev=prev.previousElementSibling}
-          mv.forEach(x=>x.remove());if(!w.children.length)w.remove();turn();const w2=mk('div','unit');w2._more=w._more;w2._mc=w._mc;w._more=null;pb.appendChild(w2);mv.forEach(x=>w2.appendChild(x));w=w2}})});
+          mv.forEach(x=>x.remove());if(!w.children.length)w.remove();const wm=w._more;w._more=null;turn();const w2=mk('div','unit');w2._more=wm;w2._mc=w._mc;pb.appendChild(w2);mv.forEach(x=>w2.appendChild(x));w=w2}})});
     fill();BP[BP.length-1].classList.remove('on')});
   BP.forEach((p,i)=>p.querySelector(':scope>.pn').textContent='— '+(i+1)+' —');
   pgI=Math.max(0,BP.findIndex(p=>+p.dataset.ch===cur));$('toc').innerHTML=CH.map((c,k)=>'<button type="button" data-k="'+k+'">'+(isLocked(k)?'🔒 ':'')+(k+1)+'. '+c.t+'</button>').join('');show(pgI,true)}
@@ -1887,7 +1912,7 @@ function fbHTML(k){const P=[];
     {const FL=[['재백','재물운'],['관록','직업운'],['부처','연애운'],['질액','건강운'],['자녀','자식운'],['부모','학업·문서운']];
      const fr=([g,n])=>{const p=palBy(g);if(!p)return '';const i=idxOf(p),v=palScore(i,D.yrM),o=monOf(g);return '<li><b>'+n+'</b> · '+v+'점'+(v>=58?' <span class="tag-good">좋아요</span>':v<46?' <span class="tag-bad">조심</span>':'')+'<span class="lg">좋은 달 '+(o?o.b.m:'-')+'월 · 조심할 달 '+(o?o.w.m:'-')+'월</span></li>'};
      P.push(['분야별 올해 운','','<div class="ymon half yfl"><ul class="ymlist">'+FL.map(fr).join('')+'</ul></div>'])}
-    let yh='';try{yh=yearHua()}catch(e){}if(yh)P.push(['올해 사화','올해 하늘이 바꿔 놓는 네 가지 기운이에요.',yh.replace(/class="ymon"/g,'class="yhx"')]);
+    let yh='';try{yh=yearHua(true)}catch(e){console.error(e)}if(yh)P.push(['올해 사화','올해 하늘이 바꿔 놓는 네 가지 기운이에요.',yh.replace(/class="ymon"/g,'class="yhx"')]);
     return P}
   if(k==='match')return matchBook();
   return fieldDeep(k)}
