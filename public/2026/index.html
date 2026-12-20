@@ -1187,10 +1187,11 @@ function drawFields(){
   F.push(['자식운','자녀궁',a+'<p>'+(zs.some(n=>['고진','과숙','천형','타라','경양'].includes(n))?'자녀 인연이 늦게까지 이어지거나, 서로 거리를 두며 지내는 편이에요. 각자의 시간을 존중하면 정이 오래가요.':'자녀 자리가 비교적 깨끗해 자녀와의 정이 무난하게 이어져요.')+' 자녀궁은 후배·제자·아랫사람으로도 읽어요.</p>'+src([s1]),tone(zi)])}
   {const qi=gk('질액');const m=mainOf(qi);const parts=[...new Set(m.st.map(s=>BODY[s.name]).filter(Boolean))];const bad=A.palaces[qi].minorStars.filter(s=>MINOR[s.name]==='b').length;const P=A.palaces[qi];
   F.push(['건강운','질액궁',(parts.length?'<p>'+esc('타고나기에 '+parts.join(', ')+' 쪽이 약한 편이에요. 이쪽을 정기적으로 검진하고 평소에 잘 챙기면 큰 탈 없이 지낼 거예요.')+'</p>':'')+'<p>'+(bad?'다치거나 갑자기 아픈 일이 생길 수 있으니 무리한 운동과 과로는 조심해요.':'큰 병치레는 적은 편이라, 잘 자고 잘 먹는 기본만 지켜도 건강을 유지해요.')+' 명궁과 신궁의 별이 밝을수록 회복력이 좋다고 봐요.</p><p class="note">전통 해석일 뿐 의학적 판단이 아니에요. 몸이 불편하면 꼭 병원에 가세요.</p>'+src([pname(P)+' '+m.st.map(s=>s.name).join('·')+(P.minorStars.length?' · '+P.minorStars.map(s=>s.name).join('·'):'')]),tone(qi)])}
-  const peak=(g,minA)=>{const fi=gk(g);if(fi<0)return '';const by=birthYear();let best=null;for(let j=0;j<12;j++){const y=LY+j,age=y-by+1;if(age<minA)continue;let h;try{h=A.horoscope(y+'-6-15')}catch(e){continue}
+  const HC={},hOf=y=>{if(!(y in HC)){try{HC[y]=A.horoscope(y+'-6-15')}catch(e){HC[y]=null}}return HC[y]};
+  const peak=(g,minA)=>{const fi=gk(g);if(fi<0)return '';const by=birthYear();let best=null;for(let age=minA;age<=90;age++){const y=by+age-1;const h=hOf(y);if(!h)continue;
       let v=palScore(fi,[[h.yearly.mutagen,1,'유년'],[h.decadal.mutagen,.6,'대한']]);if(h.yearly.index===fi)v+=4;else if(setOf(fi).includes(h.yearly.index))v+=2;
       if(!best||v>best.v)best={y,age,v,on:h.yearly.index===fi,lu:whereStar(h.yearly.mutagen[0])===fi}}
-    return best?'<p class="peak"><b class="hl">가장 강한 해</b> <b>'+best.y+'년</b>('+best.age+'세) · 앞으로 12년 중</p>':''};
+    return best?'<p class="peak"><b class="hl">가장 강한 해</b> <b>'+best.y+'년</b>('+best.age+'세) · 평생 중</p>':''};
   const PK={'직업·학업운':['관록',15],'재물운':['재백',15],'연애·결혼운':['부처',18],'가족운':['부모',1],'자식운':['자녀',20],'건강운':['질액',1]};
   F.forEach(f=>{const q=PK[f[0]];if(q)try{f[2]=peak(q[0],q[1])+f[2]}catch(e){console.error(e)}});
   FIELDS=F;$('fields').innerHTML=F.map(f=>fx(f[0],f[1],f[2],f[3])).join('');
