@@ -116,7 +116,7 @@ main .grid{border:1px solid #3a4b6e;box-shadow:0 0 0 6px #0f1a2e,0 0 40px #1d356
 .bot::before{content:"✦ 칠성님";display:block;font-size:12px;color:#ffb59f;margin-bottom:2px}
 #log .me{background:#ff8a6b;color:#1a0f0c;border-top-right-radius:4px;align-self:flex-end}
 #chips{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-#paybox{background:#fff;color:#191f28;border-radius:16px;padding:14px 10px 12px;margin:10px 0}#paytop{display:flex;justify-content:space-between;align-items:center;padding:2px 14px 6px}#paytop b{font-size:17px}#paycancel{background:none;border:0;color:#6b7684;min-height:36px}#paybtn{display:block;width:calc(100% - 28px);margin:8px auto 0;min-height:52px;border:0;border-radius:12px;background:#ff8a6b;color:#fff;font-size:17px;font-weight:700}.paynote{text-align:center;color:#8b95a1;font-size:12px;margin:8px 0 0}
+#paybox{background:#fff;color:#191f28;border-radius:16px;padding:14px 10px 12px;margin:10px 0}#paytop{display:flex;justify-content:space-between;align-items:center;padding:2px 14px 6px}#paytop b{font-size:17px}#paycancel{background:none;border:0;color:#6b7684;min-height:36px}#paybtn{display:block;width:calc(100% - 28px);margin:8px auto 0;min-height:52px;border:0;border-radius:12px;background:#03c75a;color:#fff;font-size:17px;font-weight:700}#paybtn b{font-weight:900;margin-right:4px}#paykp{display:block;width:calc(100% - 28px);margin:8px auto 0;min-height:52px;border:0;border-radius:12px;background:#fee500;color:#191919;font-size:17px;font-weight:700}#paykp b{font-weight:900;margin-right:4px}.payorder{display:flex;justify-content:space-between;padding:8px 14px;color:#4e5968;font-size:14px}.paynote{text-align:center;color:#8b95a1;font-size:12px;margin:8px 0 0}
 #chips button{background:transparent;color:#ffd1c2;border:1px solid #ff8a6b;border-radius:999px;min-height:40px;padding:6px 14px;font-weight:500}
 #cf{display:flex;gap:8px;margin-top:6px}#cf input{flex:1}
 .sm{font-size:13px;color:#93a1b8;margin-top:8px}
@@ -575,7 +575,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 <div id="chat">
 <div id="log" aria-live="polite"></div>
 <div id="chips"></div>
-<div id="paybox" hidden><div id="paytop"><b>복채 <span id="price"></span>원</b><button type="button" id="paycancel">닫기</button></div><div id="payment-method"></div><div id="agreement"></div><button type="button" id="paybtn">결제하기</button><p class="paynote">결제 후 바로 전체 풀이가 열려요.</p></div>
+<div id="paybox" hidden><div id="paytop"><b>복채 <span id="price"></span>원</b><button type="button" id="paycancel">닫기</button></div><div class="payorder"><span>칠성님 명반 풀이</span><span id="paywho"></span></div><button type="button" id="paybtn"><b>N</b>네이버페이로 결제하기</button><button type="button" id="paykp"><b>pay</b>카카오페이로 결제하기</button><p class="paynote">고른 결제 창에서 결제 수단을 고르고 비밀번호를 넣으면 끝나요. 결제 후 바로 전체 풀이가 열려요.</p></div>
 <form id="cf" autocomplete="off"><input id="ci" aria-label="답하기" placeholder="예: 2000.01.01 양력 12:34 여자 서울"><button type="submit">보내기</button></form>
 <div class="chatfoot"><label class="chk sm"><input id="kst" type="checkbox" checked> 태어난 곳 기준 진태양시 보정 (경도·균시차)</label><button type="button" class="restart" id="restart">처음부터</button></div>
 </div>
@@ -625,7 +625,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 <script src="https://cdn.jsdelivr.net/npm/iztro@2.6.5/dist/iztro.min.js"></script>
 <script src="solar.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="https://js.tosspayments.com/v2/standard"></script>
+<script src="https://nsp.pay.naver.com/sdk/js/naverpay.min.js"></script>
 <script>
 /* ?reset: 이 기기에 남은 기록(열람·맛보기·메뉴·최근 본 명반·입력값)을 모두 지움 */try{if(/[?&]reset\b/.test(location.search)){Object.keys(localStorage).filter(k=>k.startsWith('zwds-')).forEach(k=>localStorage.removeItem(k));Object.keys(sessionStorage).filter(k=>k.startsWith('zwds-')).forEach(k=>sessionStorage.removeItem(k));history.replaceState(null,'',location.pathname);alert('이 기기의 기록을 모두 지웠어요.')}}catch(e){}
 {
@@ -1240,15 +1240,18 @@ async function saveCloud(v){if(!SB||!ME)return;const input=inpOf(v);
 async function initAuth(){if(!SB){drawAcct();return}
   const {data}=await SB.auth.getSession();ME=data.session?data.session.user:null;await loadCloud();drawAcct();resume();
   SB.auth.onAuthStateChange(async(ev,ses)=>{const was=!!ME;ME=ses?ses.user:null;if(!!ME!==was){await loadCloud();drawAcct();if(st!==3&&st!==4)start(true)}})}
-// ===== 복채(토스페이먼츠 결제위젯) =====
-const TOSS_CK='test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm';
-let PRICE=3900,WG=null,BOOT=null;const PK='zwds-pending';
+// ===== 복채(네이버페이 결제형 간편결제 + 카카오페이 단건결제) =====
+// 카카오페이는 비밀 키가 필요해서 결제 준비·승인 모두 서버(confirm-payment)가 한다. 사이트에는 넣을 값이 없다.
+// NPAY_CID: 네이버페이 가입 후 받은 Client ID (공개돼도 되는 값). Client Secret은 여기 넣지 말고 서버(confirm-payment) 비밀값에만.
+// NPAY_MODE: 검수 끝나기 전에는 'development'(test-pay.naver.com, 돈 안 나감), 검수 끝나면 'production'.
+const NPAY_CID='',NPAY_CHAIN='',NPAY_MODE='development';
+let PRICE=3900,WG=null,BOOT=null;const PK='zwds-pending',OIDK='zwds-oid';
 const inpOf=v=>({cal:v.cal,date:v.date,time:v.notime?'':v.time,sex:v.sex,leap:!!v.leap,kst:v.kst!==false,city:v.city||'',notime:!!v.notime,band:v.notime?'':(v.band||''),unk:!!v.unk,twn:v.twn>1?v.twn:0,two:v.twn>1?v.two:0});
 const openKey=v=>hlabel(inpOf(v.band&&BANDS[v.band]&&!v.unk?{...v,time:BANDS[v.band].t[1]}:v));
 const paid=v=>CLOUD.some(x=>openKey(x)===openKey(v));
 // ===== 복채(유료) 구조 =====
 // PAY_ON=false: 무료 기간. 잠긴 장(3~8장)은 "지금은 무료로 열기"를 누르면 바로 열린다.
-// PAY_ON=true 로 바꾸면: 카카오 로그인 → 토스 결제(복채 PRICE원) → 서버 승인 → 결제한 명반만 열린다. (setup_pay.sql, confirm-payment 함수 필요)
+// PAY_ON=true 로 바꾸면: 카카오 로그인 → 네이버페이 또는 카카오페이 결제(복채 PRICE원) → 서버 승인 → 결제한 명반만 열린다. (setup_pay.sql, confirm-payment 함수 필요)
 const PAY_ON=false;
 const FREE_CH=new Set([0]);   // 무료로 보여 주는 장: 1장 나의 명반 (명반 그림만)
 const OPENK='zwds-open';
@@ -1269,7 +1272,7 @@ async function unlock(){const v=LAND&&LAND.v;if(!v)return;
   await loadPrice();$('lPayHold').appendChild($('paybox'));openPay()}
 function markOpen(v){const l=openList().filter(x=>x!==openKey(v));l.unshift(openKey(v));try{localStorage.setItem(OPENK,JSON.stringify(l.slice(0,50)))}catch(x){}OPEN=true}
 // 지금은 0원: 진짜 결제처럼 결제 화면을 보여 주고, 누르면 결제된 것처럼 연다 (돈은 나가지 않음)
-let PAYV=null,PAYM='kakao',PAYO=null;const PMN={kakao:'카카오페이',toss:'토스페이',card:'신용·체크카드'};
+let PAYV=null,PAYM='naver',PAYO=null;const PMN={naver:'네이버페이',kakao:'카카오페이'};
 function paySheet(open){$('payVeil').classList.toggle('open',open);$('paySheet').classList.toggle('open',open)}
 function fakePay(v,o){PAYV=v;PAYO=o||{title:'전체 풀이 1~9장',price:PRICE,done:'이제 이 명반의 전체 풀이를 모두 볼 수 있어요.',btn:'전체 풀이 보기',ok:()=>{markOpen(v);afterOpen()}};const who=vLabel(v);
   $('payIn').innerHTML='<div class="grab"></div><h3 id="payT">복채 놓기</h3><div class="order"><div>'+esc(PAYO.title)+'<small>'+esc(who)+'</small></div><div class="amt"><s>'+PAYO.price.toLocaleString()+'원</s><b>0원</b><small>무료 기간 할인</small></div></div>'+
@@ -1297,29 +1300,45 @@ function savePend(){try{sessionStorage.setItem(PK,JSON.stringify(inpOf(cur)))}ca
 function getPend(){try{return JSON.parse(sessionStorage.getItem(PK)||'null')}catch(x){return null}}
 async function loadPrice(){if(!SB)return;const {data}=await SB.from('app_settings').select('price').eq('id',1).maybeSingle();if(data&&data.price)PRICE=data.price}
 async function openPay(){const box=$('paybox');$('price').textContent=PRICE.toLocaleString();box.hidden=false;
-  try{if(!window.TossPayments)throw new Error('no toss');if(!WG)WG=TossPayments(TOSS_CK).widgets({customerKey:ME.id});
-    await WG.setAmount({currency:'KRW',value:PRICE});
-    if(!openPay.drawn){await Promise.all([WG.renderPaymentMethods({selector:'#payment-method',variantKey:'DEFAULT'}),WG.renderAgreement({selector:'#agreement',variantKey:'AGREEMENT'})]);openPay.drawn=1}
+  // 네이버페이 SDK가 없거나 Client ID가 아직 없으면 네이버페이 버튼만 숨기고 카카오페이는 그대로 둔다.
+  try{if(!WG&&window.Naver&&Naver.Pay&&NPAY_CID){const o={mode:NPAY_MODE,clientId:NPAY_CID,payType:'normal',openType:'page'};if(NPAY_CHAIN)o.chainId=NPAY_CHAIN;WG=Naver.Pay.create(o)}
+    $('paybtn').hidden=!WG;
+    $('paywho').textContent=cur?vLabel(cur):'';
     box.scrollIntoView({behavior:'smooth',block:'start'})}
   catch(e){console.error(e);box.hidden=true;payMsg('결제 화면을 여는 데 문제가 생겼어요. 잠시 뒤 다시 해 주세요.')}}
-async function payNow(){if(!ME||!WG)return;const b=$('paybtn');b.disabled=true;
+async function newOrder(b){b.disabled=true;
   const oid='cs'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
   const {error}=await SB.from('payments').insert({order_id:oid,amount:PRICE,input:inpOf(cur)});
-  if(error){b.disabled=false;console.error(error);alert('주문을 만들지 못했어요. 새로고침한 뒤 다시 해 주세요.');return}
-  savePend();const md=ME.user_metadata||{};
-  try{await WG.requestPayment({orderId:oid,orderName:'칠성님 명반 풀이',successUrl:location.origin+location.pathname+'?pay=ok',failUrl:location.origin+location.pathname+'?pay=fail',customerName:(md.name||md.nickname||'').slice(0,20)||undefined})}
-  catch(e){console.error(e)}b.disabled=false}
+  if(error){b.disabled=false;console.error(error);alert('주문을 만들지 못했어요. 새로고침한 뒤 다시 해 주세요.');return null}
+  savePend();try{sessionStorage.setItem(OIDK,oid)}catch(x){}return oid}
+async function payKakao(){if(!ME)return;const b=$('paykp'),oid=await newOrder(b);if(!oid)return;
+  const {data,error}=await SB.functions.invoke('confirm-payment',{body:{action:'kakao-ready',orderId:oid}});
+  if(error||!data||!data.ok){let m='';try{m=(await error.context.json()).error||''}catch(x){}console.error(error,data);b.disabled=false;
+    return payMsg('카카오페이 결제 창을 열지 못했어요.'+(m?' ('+m+')':'')+' 잠시 뒤 다시 해 주세요.')}
+  location.href=(matchMedia('(pointer:coarse)').matches&&data.mobile)?data.mobile:data.pc}
+async function payNow(){if(!ME||!WG)return;const b=$('paybtn'),oid=await newOrder(b);if(!oid)return;
+  try{WG.open({merchantPayKey:oid,productName:'칠성님 명반 풀이',productCount:1,totalPayAmount:PRICE,taxScopeAmount:PRICE,taxExScopeAmount:0,
+    returnUrl:location.origin+location.pathname+'?pay=np',productItems:[{categoryType:'ETC',categoryId:'ETC',uid:'reading',name:'칠성님 명반 풀이',count:1}]})}
+  catch(e){console.error(e);alert('네이버페이 창을 열지 못했어요. 잠시 뒤 다시 해 주세요.')}b.disabled=false}
 async function resume(){const q=new URLSearchParams(location.search),pay=q.get('pay'),pend=getPend();
   if(!pay&&!(pend&&ME))return;if(BOOT)await BOOT;
   if(pay){history.replaceState(null,'',location.pathname+location.hash);
-    if(pay==='ok'&&ME){st=4;await bot('놓아 준 복채를 확인하고 있단다…',[],300);
-      const {data,error}=await SB.functions.invoke('confirm-payment',{body:{paymentKey:q.get('paymentKey'),orderId:q.get('orderId'),amount:+q.get('amount')}});
+    // 네이버페이는 returnUrl 뒤에 resultCode(Success/Fail), paymentId, resultMessage 를 붙여 돌려보낸다.
+    let oid='';try{oid=sessionStorage.getItem(OIDK)||'';sessionStorage.removeItem(OIDK)}catch(x){}
+    if(pay==='np'&&q.get('resultCode')!=='Success'){if(pend){setForm(pend);landGo(pend)}
+      const rm=q.get('resultMessage')||'';return payMsg(/cancel|취소/i.test(rm)?'복채 놓기를 멈췄어요. 마음이 정해지면 다시 눌러 주세요.':'결제가 되지 않았어요.'+(rm?' ('+rm+')':'')+' 다시 해 주세요.')}
+    // 카카오페이는 approval_url(?pay=kp&oid=…&pg_token=…), 취소는 pay=kpc, 실패는 pay=kpf 로 돌아온다.
+    if(pay==='kpc'||pay==='kpf'){if(pend){setForm(pend);landGo(pend)}
+      return payMsg(pay==='kpc'?'복채 놓기를 멈췄어요. 마음이 정해지면 다시 눌러 주세요.':'카카오페이 결제가 되지 않았어요. 다시 해 주세요.')}
+    if((pay==='np'||pay==='kp')&&ME){st=4;await bot('놓아 준 복채를 확인하고 있단다…',[],300);
+      const body=pay==='kp'?{provider:'kakao',orderId:q.get('oid')||oid,pgToken:q.get('pg_token')}:{provider:'naver',paymentId:q.get('paymentId'),orderId:oid};
+      const {data,error}=await SB.functions.invoke('confirm-payment',{body});
       if(error||!data||!data.ok){let m='';try{m=(await error.context.json()).error||''}catch(x){}console.error(error,data);if(pend){setForm(pend);landGo(pend)}
         return payMsg('복채가 제대로 놓이지 않았어요.'+(m?' ('+m+')':'')+' 다시 해 주세요.')}
       try{sessionStorage.removeItem(PK)}catch(x){}await loadCloud();drawAcct();const v=inpOf(data.input);setForm(v);landGo(v);return}
     if(pend){setForm(pend);landGo(pend);payMsg('복채 놓기를 멈췄어요. 마음이 정해지면 다시 눌러 주세요.')}return}
   try{sessionStorage.removeItem(PK)}catch(x){}setForm(pend);landGo(pend);if(PAY_ON&&!paid(pend)){$('lPayHold').appendChild($('paybox'));await loadPrice();openPay()}}
-$('paybtn').onclick=payNow;$('restart').onclick=()=>answer('처음부터');$('restart2').onclick=()=>{history.pushState(null,'',location.pathname);chatView();setTimeout(()=>$('lForm').scrollIntoView({block:'start'}),30)};$('paycancel').onclick=()=>{$('paybox').hidden=true};
+$('paybtn').onclick=payNow;$('paykp').onclick=payKakao;$('restart').onclick=()=>answer('처음부터');$('restart2').onclick=()=>{history.pushState(null,'',location.pathname);chatView();setTimeout(()=>$('lForm').scrollIntoView({block:'start'}),30)};$('paycancel').onclick=()=>{$('paybox').hidden=true};
 const KEYH='zwds-history';
 const hist=()=>{if(ME)return CLOUD;try{return JSON.parse(localStorage.getItem(KEYH)||'[]').filter(x=>fresh(x.at))}catch(x){return[]}};
 const hlabel=v=>v.date.replace(/-/g,'.')+' '+(v.cal==='lunar'?'음력':'양력')+' '+(v.notime||!v.time?'시각 모름':v.unk?'시각 모름(13:30으로 계산)':v.band&&BANDS[v.band]?BANDS[v.band].n+'(시각 모름, '+v.time.replace(/:(\d)$/,':0$1')+' 예시)':v.time.replace(/:(\d)$/,':0$1'))+' '+(v.sex==='女'?'여자':'남자')+(v.city&&v.city!=='서울'?' '+v.city:'')+(v.twn>1?' · '+(v.twn===3?'세쌍둥이':'쌍둥이')+' '+TWO[v.two-1]:'');

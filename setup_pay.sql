@@ -17,7 +17,7 @@ create table if not exists public.payments (
   amount int not null,
   input jsonb not null,
   status text not null default 'ready',
-  payment_key text,
+  payment_key text,              -- 네이버페이 결제번호(paymentId)
   method text,
   created_at timestamptz not null default now(),
   paid_at timestamptz
@@ -34,3 +34,7 @@ grant select, insert on public.payments to authenticated;
 -- 3) 풀이 기록은 이제 결제가 끝나면 서버 함수만 저장해요. (손님이 직접 넣지 못하게)
 drop policy if exists "own rows insert" on public.readings;
 revoke insert on public.readings from authenticated;
+
+-- 4) 네이버페이·카카오페이 (2026-12 추가). 이미 위를 실행했어도 이것만 다시 Run 하면 돼요.
+--    provider: naver / kakao,  payment_key: 네이버페이 paymentId 또는 카카오페이 tid
+alter table public.payments add column if not exists provider text;
