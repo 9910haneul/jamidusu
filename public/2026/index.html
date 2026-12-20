@@ -1772,7 +1772,7 @@ function decYears(k,fi,d){const by=birthYear(),out=[];for(let a=Math.max(d.r[0],
 function fbChips(a){return '<p class="fbk">'+a.filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')+'</p>'}
 function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];const nm=C.nm,F=FN[k];
   const mn=m.st.map(x=>x.name),st0=mn[0]||'';const mins=p.minorStars.map(x=>x.name);const huas=inPal(fi).filter(x=>x.mutagen);
-  const ds=decsOf().filter(d=>d.r[1]>=C.from),pts=ds.map(d=>({d,v:fDecScore(fi,d)}));const hi=pts.reduce((a,b)=>b.v>a.v?b:a),lo=pts.reduce((a,b)=>b.v<a.v?b:a);
+  const ds=decsOf().filter(d=>k==="child"?d.r[0]>=20:d.r[1]>=C.from),pts=ds.map(d=>({d,v:fDecScore(fi,d)}));const hi=pts.reduce((a,b)=>b.v>a.v?b:a),lo=pts.reduce((a,b)=>b.v<a.v?b:a);
   const yrs=yearsOf(k,fi),yb=[...yrs].sort((a,b)=>b.v-a.v),good=(yb.filter(o=>o.v>=50).slice(0,3).length?yb.filter(o=>o.v>=50).slice(0,3):yb.slice(0,1)).sort((a,b)=>a.y-b.y),bad=yb.slice(-2).filter(o=>o.v<48&&!good.includes(o)).sort((a,b)=>a.y-b.y);
   const ms=fieldMonths(fi);const mb=ms.reduce((a,b)=>b.v>a.v?b:a),mw=ms.reduce((a,b)=>b.v<a.v?b:a);
   const lyV=palScore(fi,YD.yrM),base=palScore(fi,[]);
