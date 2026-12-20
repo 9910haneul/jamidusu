@@ -1541,6 +1541,9 @@ function palWhy(i,muts){const set=setOf(i),out=[];const add=(t,d)=>{if(d)out.pus
   set.forEach((k,j)=>[...A.palaces[k].majorStars,...A.palaces[k].minorStars].forEach(s=>{const w=j===0?1:.6;const at=j===0?'':'(삼방)';if(s.mutagen==='록')add('타고난 '+s.name+' 화록'+at,5*w);else if(s.mutagen==='권'||s.mutagen==='과')add('타고난 '+s.name+' 화'+s.mutagen+at,3*w);else if(s.mutagen==='기')add('타고난 '+s.name+' 화기'+at,-6*w)}));
   (muts||[]).forEach(([list,wt,lab])=>(list||[]).forEach((n,h)=>{const j=set.indexOf(whereStar(n));if(j<0)return;add((lab||'')+' '+n+' 화'+'록권과기'[h]+(j===0?'':'(삼방)'),[8,5,5,-9][h]*(j===0?1:.6)*wt)}));
   return out}
+// 분야 달 점수: 그 달 궁(유월)이 분야 궁에 들면 오르고, 삼방·대궁이면 조금, 아니면 내려감. 해 전체 수준은 50 쪽으로 당기고 달 차이는 넓힘(2026-12-20 하늘)
+function fieldMonths(fi,months){months=months||YD.months;const set=setOf(fi),raw=months.map(o=>palScore(fi,o.mm)+(o.i===fi?8:set.includes(o.i)?3:-4));const av=raw.reduce((a,b)=>a+b,0)/raw.length,base=50+(av-50)*.7;
+  return months.map((o,k)=>({m:o.m,v:Math.round(Math.max(15,Math.min(97,base+(raw[k]-av)*2)))}))}
 function palScore(i,muts){const sc=50+palWhy(i,muts).reduce((a,x)=>a+x[1],0);return Math.round(Math.max(12,Math.min(97,sc)))}
 const sgn=d=>(d>0?'+':'−')+(Math.round(Math.abs(d)*10)/10);
 function whyHTML(i,muts){const w=palWhy(i,muts),v=palScore(i,muts);
@@ -1554,7 +1557,7 @@ function yearData(){const Y=A.horoscope(LY+'-7-1');const yrM=[[Y.yearly.mutagen,
   const fld=n=>{const p=palBy(n);return p?palScore(idxOf(p),yrM):50};
   const yearV=palScore(Y.yearly.index,yrM),avg=months.reduce((a,o)=>a+o.v,0)/12;
   const by=f=>[...months].sort(f)[0];
-  const fm=n=>{const p=palBy(n);if(!p)return null;const i=idxOf(p);return months.map(o=>({m:o.m,v:palScore(i,o.mm)})).sort((a,b)=>b.v-a.v)[0]};
+  const fm=n=>{const p=palBy(n);if(!p)return null;const i=idxOf(p);return fieldMonths(i,months).sort((a,b)=>b.v-a.v)[0]};
   return {Y,yrM,months,yearV,total:Math.round(yearV*.4+avg*.3+(fld('재백')+fld('부처')+fld('관록'))/3*.3),money:fld('재백'),love:fld('부처'),work:fld('관록'),best:by((a,b)=>b.v-a.v),worst:by((a,b)=>a.v-b.v),fm}}
 function worstWhy(){try{const w=YD.worst,k=(w.mm[2]&&w.mm[2][0]||[])[3],q=k?whereStar(k):-1;return q>=0?'('+w.m+'월의 화기가 '+pname(A.palaces[q])+'에 들어 그쪽 일이 막히기 쉬워요)':''}catch(e){return ''}}
 function monthSVG(months,ax){const W=480,H=ax?168:150,L0=ax?34:8,X=m=>L0+(W-L0-12)*(m-1)/11,Y=v=>140-(v-10)/90*128;
@@ -1606,7 +1609,7 @@ function taste(t){[...$('lChips').children].forEach(b=>b.classList.toggle('on',b
   const pn=i=>pname(A.palaces[i]);
   {const G={money:['재백',MONEY,'재물운'],love:['부처',LOVE,'연애운'],work:['관록',JOB,'직업운'],health:['질액',null,'건강운']}[t];const b=YD.fm(G[0]),st=mainStarOf(G[0]);
     const pk=pickOf(),fd=FIELDS.find(f=>f[0]===PICKF[t]),own=OPEN||pk===t||pbOf().includes(t);
-    const hl=()=>{const p=palBy('질액'),i=idxOf(p),w=YD.months.map(o=>({m:o.m,v:palScore(i,o.mm)})).sort((a,b)=>a.v-b.v)[0];return '몸을 가장 챙겨야 할 달은 <b>'+w.m+'월</b>이에요.'};
+    const hl=()=>{const p=palBy('질액'),i=idxOf(p),w=fieldMonths(i).sort((a,b)=>a.v-b.v)[0];return '몸을 가장 챙겨야 할 달은 <b>'+w.m+'월</b>이에요.'};
     s=own?t==='health'?hl():G[2]+'만 따로 보면 가장 좋은 달은 <b>'+(b?b.m:'?')+'월</b>이에요(위 그래프는 모든 분야를 합친 총운이라 달라 보일 수 있어요). '+(st?(t==='work'?'어울리는 일은 '+esc(G[1][st]||'')+'.':esc(firstSent(G[1][st]))):''):'🔒 '+G[2];
     if(own){s+=fd?'<div class="pick-body"><div class="pk-t">'+(OPEN?'':pk===t?'무료로 고른 분야 · ':'복채로 연 분야 · ')+esc(fd[0])+' <small>'+esc(fd[1])+'</small></div>'+fd[2]+'</div>':'';if(!OPEN)s+='<p class="pk-n">다른 분야와 전체 풀이는 복채를 놓으면 열려요.</p><button type="button" class="jump" data-unlock>'+unlockLabel()+'</button>'}
     else if(pk)s+='<p class="pk-n">무료 맛보기는 이미 <b>'+esc({money:'재물운',love:'연애운',work:'직업운',health:'건강운'}[pk])+'</b>으로 봤어요. '+esc(G[2])+'도 보고 싶으면 이 분야만 따로 열 수 있어요.</p><p class="pk-n">복채 <s>'+PICK1+'원</s> <b>지금은 0원</b></p><button type="button" class="jump" data-buy="'+t+'">'+esc(G[2])+' 풀이 0원에 열기 →</button><p class="pk-n">네 분야와 전체 풀이를 한 번에 보려면 아래 전체 풀이를 열어 주세요.</p>';
@@ -1946,7 +1949,7 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
   const mn=m.st.map(x=>x.name),st0=mn[0]||'';const mins=p.minorStars.map(x=>x.name);const huas=inPal(fi).filter(x=>x.mutagen);
   const ds=decsOf().filter(d=>d.r[1]>=C.from),pts=ds.map(d=>({d,v:fDecScore(fi,d)}));const hi=pts.reduce((a,b)=>b.v>a.v?b:a),lo=pts.reduce((a,b)=>b.v<a.v?b:a);
   const yrs=yearsOf(k,fi),yb=[...yrs].sort((a,b)=>b.v-a.v),good=(yb.filter(o=>o.v>=50).slice(0,3).length?yb.filter(o=>o.v>=50).slice(0,3):yb.slice(0,1)).sort((a,b)=>a.y-b.y),bad=yb.slice(-2).filter(o=>o.v<48&&!good.includes(o)).sort((a,b)=>a.y-b.y);
-  const ms=YD.months.map(o=>({m:o.m,v:palScore(fi,o.mm)}));const mb=ms.reduce((a,b)=>b.v>a.v?b:a),mw=ms.reduce((a,b)=>b.v<a.v?b:a);
+  const ms=fieldMonths(fi);const mb=ms.reduce((a,b)=>b.v>a.v?b:a),mw=ms.reduce((a,b)=>b.v<a.v?b:a);
   const lyV=palScore(fi,YD.yrM),base=palScore(fi,[]);
   const age=LY-birthYear()+1,cur=pts.find(o=>o.d.r[0]<=age&&age<=o.d.r[1]);
   const Q={health:['나는 어떤 몸을 타고났을까','어디를 챙겨야 할까','언제 몸을 아껴야 할까'],work:['나는 어떤 일을 타고났을까','어떤 일이 잘 맞을까','언제 옮기고 언제 버틸까'],love:['나는 어떤 인연을 타고났을까','어떤 사람과 맺어질까','인연은 언제 올까'],child:['나는 어떤 자녀 인연을 타고났을까','자녀는 어떤 아이일까','자녀 경사는 언제일까'],study:['나는 어떤 공부 머리를 타고났을까','무엇을 어떻게 공부할까','시험은 언제가 좋을까']}[k];
@@ -2032,6 +2035,8 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
     let w='<p>대한(10년)이 건드린 자리를 그해 운이 다시 밟을 때 일이 실제로 일어나기 쉬워요. 그 원리로 '+LY+'년부터 해마다 '+esc(nm)+'을 셈했어요.</p><p><b>'+esc(lab)+'</b> · '+good.map(o=>o.y+'년('+o.age+'세)').join(', ')+'</p>'+(bad.length?'<p><b>무리하지 말아야 할 해</b> · '+bad.map(o=>o.y+'년('+o.age+'세)').join(', ')+'</p>':'');
     const half=(a,t)=>a.length?'<div class="ymon half brk"><h3>'+t+'</h3><ul class="ymlist">'+a.map(li).join('')+'</ul></div>':'';
     w+=half(yrs.slice(0,6),yrs[0].y+'~'+yrs[Math.min(5,yrs.length-1)].y+'년')+half(yrs.slice(6),yrs.length>6?yrs[6].y+'~'+yrs[yrs.length-1].y+'년':'');
+    if(k==='child'){const late=mn.some(n=>['천량','무곡','자미'].includes(n))||mins.includes('타라'),early=good.filter(o=>o.age<34);
+      if(late&&early.length)w+='<p class="lg">타고난 자녀궁은 자녀 인연이 조금 늦게 오는 편(늦둥이)이라고 봐요. 그래서 '+early.map(o=>o.y+'년('+o.age+'세)').join(', ')+'처럼 이른 나이의 좋은 해는 아이가 바로 오는 해라기보다 짝을 만나거나 가정을 꾸릴 준비가 무르익는 해로 읽고, 자녀 경사는 30대 중반 이후의 좋은 해에 더 무게를 둬요.</p>'}
     good.forEach(g=>{w+=yearDeep(k,fi,g,nm)});
     P.push([Q[2],'',w])}
   // 7. 올해 달마다
@@ -2054,7 +2059,7 @@ const MENU_P=1900,MNK='zwds-menu-v3';let MSEL='';
 const mnMap=()=>{try{return JSON.parse(localStorage.getItem(MNK)||'{}')}catch(x){return{}}};
 const mnOf=()=>LAND&&LAND.v?(LAND.sample?MENU.map(x=>x[0]):mnMap()[openKey(LAND.v)]||[]):[];
 const STUDY={'자미':'스스로 목표를 세우고 이끌 때 공부가 잘 돼요. 반장·조장처럼 책임을 맡으면 더 열심히 해요.','천기':'머리 회전이 빠르고 이해력이 좋아요. 대신 금방 질리니 과목을 번갈아 가며 공부하면 좋아요.','태양':'남에게 설명하면서 배우는 타입이에요. 스터디를 이끌거나 가르쳐 보면 실력이 쑥 늘어요.','무곡':'한 번 정한 목표는 끝까지 파고들어요. 숫자·기술·자격증 공부에 강해요.','천동':'즐거워야 공부가 돼요. 압박보다 편한 분위기와 작은 보상이 맞아요.','염정':'규칙과 계획표가 있으면 집중이 잘 돼요. 경쟁이 있을 때 힘이 나요.','천부':'차근차근 쌓는 공부에 강해요. 기초를 꼼꼼히 다지면 오래 가요.','태음':'조용한 곳에서 혼자 할 때 집중이 잘 돼요. 정리 노트를 만들면 효과가 커요.','탐랑':'관심 있는 것엔 무섭게 몰입해요. 예체능·외국어처럼 즐길 수 있는 분야가 맞아요.','거문':'파고들고 따지는 공부에 강해요. 토론·논술·연구처럼 말과 글을 쓰는 공부가 맞아요.','천상':'선생님이나 좋은 선배를 따라가면 잘해요. 계획을 함께 세워 줄 사람이 있으면 좋아요.','천량':'원리부터 이해해야 머리에 남아요. 의학·법·교육처럼 깊이 있는 공부가 맞아요.','칠살':'짧고 굵게 몰아서 하는 타입이에요. 마감과 목표 점수가 있으면 힘이 나요.','파군':'틀에 박힌 공부는 지루해해요. 새로운 방식이나 실습 위주 공부가 맞아요.'};
-function monOf(g){const p=palBy(g);if(!p||!YD)return null;const i=idxOf(p);const a=YD.months.map(o=>({m:o.m,v:palScore(i,o.mm)}));const sb=[...a].sort((x,y)=>y.v-x.v);return {b:sb[0],w:sb[sb.length-1]}}
+function monOf(g){const p=palBy(g);if(!p||!YD)return null;const i=idxOf(p);const a=fieldMonths(i);const sb=[...a].sort((x,y)=>y.v-x.v);return {b:sb[0],w:sb[sb.length-1]}}
 function mstar(g){const p=palBy(g);if(!p)return '';const m=mainOf(idxOf(p));return m.st[0]?m.st[0].name:''}
 function fbody(n){const f=FIELDS.find(x=>x[0]===n);return f?f[2]:''}
 function menuDetail(t){const mo=g=>{const o=monOf(g);return o?'<p>가장 좋은 달은 <b>'+o.b.m+'월</b>('+o.b.v+'점), 조심할 달은 <b>'+o.w.m+'월</b>('+o.w.v+'점)이에요.</p>':''};
