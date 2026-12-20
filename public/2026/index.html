@@ -1733,6 +1733,23 @@ function yearScenes(){const Y=YD.Y,P=A.palaces,yi=Y.yearly.index,ym=Y.yearly.mut
   {const lu=wp(0),ki=wp(3),cj=idxOf(palBy('재백')),cs=(mainOf(cj).st[0]||{}).name;const r1=MRULE[cs]||MRULE['천부'],r2=vr(MRULE2,7),r3=vr(MRULE2.filter(x=>x!==r2),11);
    out.push('<div><h3 class="brk"'+ymore(['<b class="hl">기준 셋,</b> '+esc(r3),'돈 기준은 많을수록 지키기 어려워요. 하나라도 꾸준히 지키는 게 가장 큰 힘이에요.'])+'>돈이 들어오고 빠지는 구조</h3>'+(lu?scnP('들어오는 길','올해 화록이 '+esc(pname(P[lu.i]))+'에 들어 <b>'+esc(ew(lu.r))+'</b> 쪽에서 돈이 생기기 쉬워요.'):'')+(ki?scnP('빠지는 길','화기가 '+esc(pname(P[ki.i]))+'에 들어 <b>'+esc(ew(ki.r))+'</b> 쪽으로 돈이 나가기 쉬워요.'):'')+scnP('기준 하나,',esc(r1))+scnP('기준 둘,',esc(r2))+'</div>')}
   return out.join('')}
+function yearEnd(){const D=YD,Y=D.Y,P=A.palaces,yi=Y.yearly.index,ym=Y.yearly.mutagen;const ew=n=>EW[n]||PN2[n]||n;
+  const wp=k=>{const w=whereStar(ym[k]);return w<0?null:{i:w,r:pkey(P[w]),n:ym[k]}};const lu=wp(0),ki=wp(3),yr=pkey(P[yi]);
+  const s0=(mainOf(yi).st[0]||{}).name,h=s0&&HAB[s0];
+  const FL=[['재백','재물운'],['관록','직업운'],['부처','연애운'],['질액','건강운'],['자녀','자식운'],['부모','학업·문서운']].map(([g,n])=>{const q=palBy(g);return q?{n,v:palScore(idxOf(q),D.yrM)}:null}).filter(Boolean).sort((a,b)=>b.v-a.v);
+  const fb=FL[0],fw=FL[FL.length-1],t=D.total;
+  const tone=t>=58?'문이 넓게 열리는 해예요. 망설이던 일을 꺼내 보기 좋아요.':t<46?'속도를 늦추고 다지는 해예요. 크게 벌이기보다 지키는 쪽이 이겨요.':'오르막과 쉼이 고르게 섞인 해예요. 좋은 달에 움직이고 나머지 달에는 다지면 돼요.';
+  const A1='<div><h3 class="brk"'+ymore([(D.best.m===1?'새해가 오기 전에':'좋은 달 '+D.best.m+'월이 오기 전에')+' 할 일을 하나 적어 두세요. 그 한 줄이 한 해를 이끌어요.',D.worst.m+'월에는 새 일을 벌이기보다 하던 일을 마무리하는 데 힘을 쓰세요.','한 해 운은 점수보다 쓰는 법이 더 중요해요. 같은 운도 준비한 사람에게 더 크게 와요.'])+'>'+LY+'년을 돌아보며</h3>'
+   +scnP('한 해의 무대','올해 운은 <b class="hl">'+esc(PN2[yr]||yr)+'</b> 쪽에 머물러요. 전체운은 '+t+'점으로, '+tone)
+   +(lu?scnP('잡을 것','화록이 '+esc(pname(P[lu.i]))+'에 들어 <b>'+esc(ew(lu.r))+'</b>에서 좋은 일이 생기기 쉬워요. '+HADV['록']):'')
+   +(ki?scnP('놓아줄 것','화기가 '+esc(pname(P[ki.i]))+'에 들어 <b>'+esc(ew(ki.r))+'</b>에서는 마음먹은 대로 안 될 때가 있어요. '+HADV['기']):'')
+   +scnP('달력에 표시할 두 달','<b>'+D.best.m+'월</b>('+D.best.v+'점)은 움직일 달, <b>'+D.worst.m+'월</b>('+D.worst.v+'점)은 쉬어 갈 달이에요.')+'</div>';
+  const A2='<div><h3 class="brk"'+ymore(['당부가 많아 보여도 하나만 지키면 돼요. 가장 마음에 남는 한 줄을 휴대폰 메모에 옮겨 두세요.','한 해가 끝날 때 이 책을 다시 펼쳐 보세요. 맞은 것과 달랐던 것을 비교하면 내년이 더 잘 보여요.','운은 정해진 길이 아니라 날씨에 가까워요. 비가 온다는 걸 알면 우산을 챙기면 돼요.'])+'>칠성님의 당부</h3>'
+   +scnP('첫째,','<b>'+esc(fb.n)+'</b>('+fb.v+'점)이 올해 가장 힘 있는 분야예요. 여기에 시간과 마음을 먼저 쓰세요.')
+   +scnP('둘째,','<b>'+esc(fw.n)+'</b>('+fw.v+'점)은 '+(fw.v<46?'조금 약한':'상대적으로 힘이 덜 실리는')+' 분야예요. 무리하게 밀기보다 미리 점검하고 작은 약속부터 지키세요.')
+   +(h?scnP('셋째,',esc(h[0])):'')
+   +'<p class="fbl">별은 길을 비춰 줄 뿐, 걷는 건 늘 당신이에요. '+LY+'년 한 해도 칠성님이 곁에서 지켜볼게요.</p></div>';
+  return A1+A2}
 function ringSVG(v){const r=26,c=2*Math.PI*r,f=Math.max(0,Math.min(100,v))/100;return '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="#2f3f60" stroke-width="6"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="#e8c476" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="#e8ecff">'+v+'</text></svg>'}
 const grade=v=>v>=58?'A':v>=46?'B':'C';
 function fbHTML(k){const P=[];
@@ -1746,6 +1763,7 @@ function fbHTML(k){const P=[];
      const fr=([g,n])=>{const p=palBy(g);if(!p)return '';const i=idxOf(p),v=palScore(i,D.yrM),o=monOf(g);return '<li><b>'+n+'</b> · '+v+'점'+(v>=58?' <span class="tag-good">좋아요</span>':v<46?' <span class="tag-bad">조심</span>':'')+'<span class="lg">좋은 달 '+(o?o.b.m:'-')+'월 · 조심할 달 '+(o?o.w.m:'-')+'월</span></li>'};
      P.push(['분야별 올해 운','','<div class="ymon half yfl"><ul class="ymlist">'+FL.map(fr).join('')+'</ul></div>'])}
     let yh='';try{yh=yearHua(true)}catch(e){console.error(e)}if(yh)P.push(['올해 사화','올해 하늘이 바꿔 놓는 네 가지 기운이에요.',yh.replace(/class="ymon"/g,'class="yhx"')]);
+    {let ye='';try{ye=yearEnd()}catch(e){console.error(e)}if(ye)P.push(['마무리하며','',ye])}
     return P}
   if(k==='match')return matchBook();
   return fieldDeep(k)}
