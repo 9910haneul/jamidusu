@@ -1654,7 +1654,7 @@ function yearEvents(){const Y=YD.Y,P=A.palaces,yi=Y.yearly.index,oi=(yi+6)%12,nA
   const dl=whereStar(dm[0]),dk=whereStar(dm[3]);
   if(yi===dl||oi===dl)L.push('<b>큰 흐름과 만남</b> · 올해 자리가 지금 구간의 화록 자리와 한 줄이에요. 이 구간에 준비해 온 일이 올해 열매를 맺기 쉬워요.');
   else if(yi===dk||oi===dk)L.push('<b>큰 흐름과 만남</b> · 올해 자리가 지금 구간의 화기 자리와 한 줄이에요. 이 구간의 숙제가 올해 드러나니 무리하게 벌이기보다 정리하는 해로 쓰세요.');
-  return L.flatMap(x=>x.split(' 예를 들면 ').map((y,j)=>j?'예를 들면 '+y:y)).map(x=>'<p class="fbl">'+x+'</p>').join('')}
+  return L.flatMap(x=>x.split(' 예를 들면 ')).map(x=>'<p class="fbl">'+x+'</p>').join('')}
 // ----- 올해의 장면들 (푸리식: 쪽마다 소제목 + 짧은 단락 셋, 명반으로 문장 고르기) -----
 function seedOf(){const s=String(A.solarDate)+'|'+String(A.time)+'|'+String(A.gender);let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 const vr=(arr,salt)=>arr[(seedOf()+(salt||0)*7919)%arr.length];
