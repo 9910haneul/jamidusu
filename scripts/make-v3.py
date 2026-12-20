@@ -35,7 +35,7 @@ rep("  return out.join('')}\nfunction ringSVG", "  try{out.push(yearPeople())}ca
 # 격 더하기
 rep("  const myo=P.flatMap(p=>p.majorStars).filter(s=>s.brightness==='[+3]').length;", "  try{extraGeju(P,mi,bi,out)}catch(e){console.error(e)}\n  const myo=P.flatMap(p=>p.majorStars).filter(s=>s.brightness==='[+3]').length;")
 rep("'명궁과 신궁이 한 자리예요. 젊을 때와 나이 들어서의 모습이 한결같고, 자기 색이 뚜렷해요.'", "'명궁과 신궁이 한 자리예요. 젊을 때와 나이 들어서의 모습이 한결같고, 자기 색이 뚜렷해요. 마음을 조절해 주는 자리가 따로 없어서, 하나에 꽂히면 그 길로 끝까지 가는 힘이 있어요. 방향만 잘 고르면 큰 장점이 돼요.'")
-rep("'전체 풀이 1~8장'", "'전체 풀이 1~9장'")
+rep("'전체 풀이 1~9장'", "'전체 풀이 1~10장'")
 rep("전체 풀이 5장에, <b", "전체 풀이 6장에, <b")
 rep("는 4장에 적어", "는 5장에 적어")
 
