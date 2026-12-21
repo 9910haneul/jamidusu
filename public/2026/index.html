@@ -1694,6 +1694,17 @@ function decSVG(pts){const vv=pts.map(o=>o.v),y0=Math.min(...vv,50)-8,y1=Math.ma
   const hi=Math.max(...pts.map(o=>o.v)),lo=Math.min(...pts.map(o=>o.v));
   pts.forEach((o,k)=>{g+='<circle cx="'+X(k)+'" cy="'+Y(o.v)+'" r="'+(o.v===hi||o.v===lo?5.5:3.5)+'" fill="'+(o.v===hi?'#ffe9a8':o.v===lo?'#9ab8ff':'#ffd27a')+'"/><text x="'+X(k)+'" y="'+(Y(o.v)-9)+'" text-anchor="middle" font-size="17" fill="#e8ecff">'+o.v+'</text><text x="'+X(k)+'" y="'+(H-8)+'" text-anchor="middle" font-size="16" fill="#93a1b8">'+o.d.r[0]+'세</text>'});
   return g+'</svg>'}
+/* 평생 흐름 그래프: 10년 구간 점수 대신 해마다 점수(yearOne)를 이어 그림 (2026-12-21 하늘 "그래프만") */
+function yrSVG(k,fi,ds){const by=birthYear(),a0=Math.max(1,k==='child'?20:(FBC[k].from||1),ds[0].r[0]),a1=ds[ds.length-1].r[1],pts=[];
+  for(let a=a0;a<=a1;a++){const o=yearOne(k,fi,by+a-1);if(o)pts.push(o)}if(pts.length<2)return '';
+  const vv=pts.map(o=>o.v),y0=Math.min(...vv,50)-8,y1=Math.min(100,Math.max(...vv,50)+10);const W=480,H=200,L=16,Rr=16,T=26,B=30,X=a=>L+(W-L-Rr)*(a-a0)/Math.max(1,a1-a0),Y=v=>T+(H-T-B)*(1-(v-y0)/(y1-y0));
+  let g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="해마다 흐름"><line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(50)+'" y2="'+Y(50)+'" stroke="#3a4a6c" stroke-dasharray="4 4"/>';
+  ds.forEach((d,j)=>{const a=Math.max(a0,d.r[0]);if(j===0&&ds[1]&&ds[1].r[0]-a<4)return;g+='<line x1="'+X(a)+'" x2="'+X(a)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#2a3654"/><text x="'+X(a)+'" y="'+(H-8)+'" text-anchor="'+(a===a0?'start':'middle')+'" font-size="15" fill="#93a1b8">'+a+'세</text>'});
+  const cy=LY-by+1;if(cy>=a0&&cy<=a1)g+='<line x1="'+X(cy)+'" x2="'+X(cy)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#e8c476" stroke-dasharray="3 3" opacity=".6"/>';
+  g+='<polyline fill="none" stroke="#e8c476" stroke-width="2.2" stroke-linejoin="round" points="'+pts.map(o=>X(o.age)+','+Y(o.v)).join(' ')+'"/>';
+  const fu=pts.filter(o=>o.y>=LY),pp=fu.length>1?fu:pts,hi=pp.reduce((a,b)=>b.v>a.v?b:a),lo=pp.reduce((a,b)=>b.v<a.v?b:a);
+  [[hi,'#ffe9a8',-9],[lo,'#9ab8ff',20]].forEach(([o,c,dy])=>{const x=X(o.age),an=x<70?'start':x>W-70?'end':'middle';g+='<circle cx="'+x+'" cy="'+Y(o.v)+'" r="5" fill="'+c+'"/><text x="'+x+'" y="'+(Y(o.v)+dy)+'" text-anchor="'+an+'" font-size="15" fill="#e8ecff">'+o.y+'년 '+o.v+'점</text>'});
+  return g+'</svg><p class="lg">해마다의 점수예요. 세로줄은 10년 구간이 바뀌는 때'+(cy>=a0&&cy<=a1?', 노란 점선은 올해':'')+'예요. 점은 '+(fu.length>1?'올해부터 ':'')+'가장 높은 해와 가장 낮은 해예요.</p>'}
 const EW={'명궁':'나 자신의 일','천이':'이동과 변화','재백':'돈의 출입','복덕':'취미와 즐길 거리','관록':'일과 직장','부처':'배우자·연인','질액':'몸과 고장·수리','부모':'문서와 윗사람','형제':'동료와 협력','노복':'친구와 인간관계','자녀':'자녀와 아랫사람','전택':'집과 부동산'};
 const INN2=['명궁','천이','재백','복덕','부처','관록'];
 const EVX={'명궁':'새 일을 직접 시작하거나 이름을 걸고 나서는 일이 많아요. 이직·독립·이사처럼 내 삶의 틀을 바꾸는 결정이 생기기 쉬워요.','형제':'동료·형제·친한 친구와 함께하는 일이 늘어요. 같이 일을 벌이거나 형제 일에 손을 보태게 돼요.','부처':'연애·결혼·동업처럼 짝을 이루는 일이 한 해의 중심이 돼요. 만나는 사람이 있다면 관계를 정할 일이 생겨요.','자녀':'아이·후배·제자 일로 바쁜 해예요. 출산·입학, 후배를 가르치거나 새 팀원을 맡는 일이 생기기 쉬워요.','재백':'돈을 벌고 쓰는 일이 중심이에요. 연봉 협상, 부업, 큰 지출처럼 통장이 크게 움직이는 일이 생겨요.','질액':'몸과 일하는 환경을 돌볼 일이 많아요. 검진·운동 시작, 자리 이동이나 장비 교체 같은 일이 생기기 쉬워요.','천이':'출장·여행·이사·해외 일처럼 밖으로 움직일 일이 많아요. 집보다 밖에서 기회와 사람을 만나요.','노복':'친구·거래처·모임처럼 사람 만날 일이 많아요. 새 인맥이 생기고, 사람 사이 일로 마음 쓸 일도 생겨요.','관록':'일과 직장이 한 해의 한가운데 와요. 승진·이직·새 프로젝트처럼 일의 모양이 바뀌는 일이 생기기 쉬워요.','전택':'집과 가정 일이 중심이에요. 이사·집 계약·인테리어, 가족이 함께 정할 일이 생기기 쉬워요.','복덕':'마음과 취미에 시간을 쓰는 해예요. 배우고 싶던 것을 시작하거나 쉼과 여행으로 마음을 채우게 돼요.','부모':'서류와 윗사람 일이 많아요. 시험·자격증·계약서, 부모님이나 상사와 정할 일이 생기기 쉬워요.'};
@@ -2017,7 +2028,7 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
   P.push([Q[1],'',x]);
   if(k==='health')P.push(['마음은 어떤가요?','몸만큼 마음도 챙겨야 오래 건강해요.',mindHTML(cur)]);
   // 5. 평생 흐름
-  let fl2='<div class="ymg">'+decSVG(pts)+'</div><p>'+esc(nm)+'이 가장 좋은 때는 <b>'+hi.d.r[0]+'–'+hi.d.r[1]+'세</b>, 가장 조심할 때는 <b>'+lo.d.r[0]+'–'+lo.d.r[1]+'세</b>예요. 10년마다 운이 머무는 궁(대한 명궁)과 그 10년의 사화가 '+esc(nm)+' 자리를 건드리는지로 읽었어요.</p>';
+  let fl2='<div class="ymg">'+(yrSVG(k,fi,ds)||decSVG(pts))+'</div><p>'+esc(nm)+'이 가장 좋은 때는 <b>'+hi.d.r[0]+'–'+hi.d.r[1]+'세</b>, 가장 조심할 때는 <b>'+lo.d.r[0]+'–'+lo.d.r[1]+'세</b>예요. 10년마다 운이 머무는 궁(대한 명궁)과 그 10년의 사화가 '+esc(nm)+' 자리를 건드리는지로 읽었어요.</p>';
   fl2+=pts.map(o=>{const dk=pkey(A.palaces[o.d.i]),dm=decMut(o.d);const hit=dm.map((n,hh)=>{const q=whereStar(n);return q===fi?'대한 '+n+' 화'+HN4[hh]+'이 '+pname(p)+'에 들어와 '+HD[k][hh]+'.':q===oi?'대한 '+n+' 화'+HN4[hh]+'이 맞은편에서 비춰 '+HD[k][hh]+'.':''}).filter(Boolean);
     return '<p class="decl"><b>'+o.d.r[0]+'–'+o.d.r[1]+'세 · '+o.v+'점</b>'+(o===hi?' <span class="tag-good">가장 좋은 때</span>':o===lo?' <span class="tag-bad">조심할 때</span>':'')+'<br>'+esc(DTH[dk]||'')+'이에요. '+esc(C.dec[lv3(o.v)])+(hit.length?' '+esc(hit.join(' ')):'')+(()=>{const dy=decYears(k,fi,o.d).sort((a,b)=>b.v-a.v);if(!dy.length)return '';const t=dy[0],w=dy[dy.length-1];return '<br><span class="lg">중요한 해 '+t.y+'년('+t.age+'세)'+(w.v<45?' · 조심할 해 '+w.y+'년('+w.age+'세)':'')+'</span>'})()+'</p>'}).join('');
   P.push(['평생 흐름','10년(대한)마다 '+nm+'이 어떻게 흐르는지 볼게요.',fl2]);
