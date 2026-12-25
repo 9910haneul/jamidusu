@@ -116,7 +116,7 @@ main .grid{border:1px solid #3a4b6e;box-shadow:0 0 0 6px #0f1a2e,0 0 40px #1d356
 .bot::before{content:"✦ 칠성님";display:block;font-size:12px;color:#ffb59f;margin-bottom:2px}
 #log .me{background:#ff8a6b;color:#1a0f0c;border-top-right-radius:4px;align-self:flex-end}
 #chips{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-#paybox{background:#fff;color:#191f28;border-radius:16px;padding:14px 10px 12px;margin:10px 0}#paytop{display:flex;justify-content:space-between;align-items:center;padding:2px 14px 6px}#paytop b{font-size:17px}#paycancel{background:none;border:0;color:#6b7684;min-height:36px}#paybtn{display:block;width:calc(100% - 28px);margin:8px auto 0;min-height:52px;border:0;border-radius:12px;background:#ff8a6b;color:#fff;font-size:17px;font-weight:700}.paynote{text-align:center;color:#8b95a1;font-size:12px;margin:8px 0 0}
+#paybox{background:#fff;color:#191f28;border-radius:16px;padding:14px 10px 12px;margin:10px 0}#paytop{display:flex;justify-content:space-between;align-items:center;padding:2px 14px 6px}#paytop b{font-size:17px}#paycancel{background:none;border:0;color:#6b7684;min-height:36px}#paybtn{display:block;width:calc(100% - 28px);margin:8px auto 0;min-height:52px;border:0;border-radius:12px;background:#03c75a;color:#fff;font-size:17px;font-weight:700}#paybtn b{font-weight:900;margin-right:4px}#paykp{display:block;width:calc(100% - 28px);margin:8px auto 0;min-height:52px;border:0;border-radius:12px;background:#fee500;color:#191919;font-size:17px;font-weight:700}#paykp b{font-weight:900;margin-right:4px}.payorder{display:flex;justify-content:space-between;padding:8px 14px;color:#4e5968;font-size:14px}.paynote{text-align:center;color:#8b95a1;font-size:12px;margin:8px 0 0}
 #chips button{background:transparent;color:#ffd1c2;border:1px solid #ff8a6b;border-radius:999px;min-height:40px;padding:6px 14px;font-weight:500}
 #cf{display:flex;gap:8px;margin-top:6px}#cf input{flex:1}
 .sm{font-size:13px;color:#93a1b8;margin-top:8px}
@@ -575,7 +575,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 <div id="chat">
 <div id="log" aria-live="polite"></div>
 <div id="chips"></div>
-<div id="paybox" hidden><div id="paytop"><b>복채 <span id="price"></span>원</b><button type="button" id="paycancel">닫기</button></div><div id="payment-method"></div><div id="agreement"></div><button type="button" id="paybtn">결제하기</button><p class="paynote">결제 후 바로 전체 풀이가 열려요.</p></div>
+<div id="paybox" hidden><div id="paytop"><b>복채 <span id="price"></span>원</b><button type="button" id="paycancel">닫기</button></div><div class="payorder"><span>칠성님 명반 풀이</span><span id="paywho"></span></div><button type="button" id="paybtn"><b>N</b>네이버페이로 결제하기</button><button type="button" id="paykp"><b>pay</b>카카오페이로 결제하기</button><p class="paynote">고른 결제 창에서 결제 수단을 고르고 비밀번호를 넣으면 끝나요. 결제 후 바로 전체 풀이가 열려요.</p></div>
 <form id="cf" autocomplete="off"><input id="ci" aria-label="답하기" placeholder="예: 2000.01.01 양력 12:34 여자 서울"><button type="submit">보내기</button></form>
 <div class="chatfoot"><label class="chk sm"><input id="kst" type="checkbox" checked> 태어난 곳 기준 진태양시 보정 (경도·균시차)</label><button type="button" class="restart" id="restart">처음부터</button></div>
 </div>
@@ -625,7 +625,7 @@ body.reading footer.band,body.mine footer.band{background:#080d21}
 <script src="https://cdn.jsdelivr.net/npm/iztro@2.6.5/dist/iztro.min.js"></script>
 <script src="../solar.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="https://js.tosspayments.com/v2/standard"></script>
+<script src="https://nsp.pay.naver.com/sdk/js/naverpay.min.js"></script>
 <script>
 /* ?reset: 이 기기에 남은 기록(열람·맛보기·메뉴·최근 본 명반·입력값)을 모두 지움 */try{if(/[?&]reset\b/.test(location.search)){Object.keys(localStorage).filter(k=>k.startsWith('zwds-')).forEach(k=>localStorage.removeItem(k));Object.keys(sessionStorage).filter(k=>k.startsWith('zwds-')).forEach(k=>sessionStorage.removeItem(k));history.replaceState(null,'',location.pathname);alert('이 기기의 기록을 모두 지웠어요.')}}catch(e){}
 {
@@ -733,7 +733,7 @@ const STARHUA={'록':{'염정':'원칙 있게 일할수록 인정과 이익이 �
 '권':{'파군':'바꾸고 뒤엎는 힘이 커져요. 새 판을 짜는 일을 맡게 돼요.','천량':'어른 역할, 책임지는 자리가 와요. 남을 지키는 일에서 발언권이 커져요.','천기':'계획을 세우고 판을 짜는 결정권이 생겨요. 생각이 실행으로 이어져요.','천동':'느긋하던 일에 추진력이 붙어요. 편안함을 지키는 쪽에서 주도권을 잡아요.','태음':'조용하지만 단단한 영향력이 생겨요. 돈이나 집 관리를 맡게 돼요.','탐랑':'욕심과 추진력이 커져요. 사람을 모으고 이끄는 힘이 생겨요.','무곡':'돈을 다루는 실권이 생겨요. 결단이 빨라지고 실행력이 커져요.','태양':'앞에 나서서 이끄는 자리가 와요. 이름을 걸고 책임지는 일이 늘어요.','자미':'위에서 이끄는 권위가 생겨요. 결정하는 자리에 서게 돼요.','거문':'말에 힘이 실려요. 설득·협상·논쟁에서 이기기 쉬워요.'},
 '과':{'무곡':'돈 관리를 잘한다는 평판이 생기고 신용이 올라가요.','자미':'품위와 체면이 서요. 윗사람과 귀인에게 인정받아요.','문창':'시험·문서·자격증에서 이름이 나요. 쓴 글이 칭찬받아요.','천기':'머리 좋다는 평이 나요. 기획과 아이디어로 이름을 얻어요.','우필':'주변의 숨은 도움으로 일이 풀려요. 조력자 덕에 평판이 좋아져요.','천량':'믿을 만한 어른이라는 평판이 생겨요. 위기에서 도움의 손길이 와요.','태음':'섬세하고 깔끔하다는 평을 들어요. 조용히 인정받아요.','문곡':'말솜씨와 예술 감각으로 이름이 나요. 발표나 공연에서 칭찬받아요.','좌보':'도와주는 사람이 많아져요. 협력이 좋은 평판으로 이어져요.'},
 '기':{'태양':'애써도 공이 잘 드러나지 않거나, 윗사람·아버지·남편 쪽 일로 신경 쓸 일이 생겨요. 눈 건강도 챙기세요.','태음':'돈·집 문제나 어머니·아내·딸 쪽 일로 마음 쓸 일이 생겨요. 감정을 혼자 삭이지 마세요.','염정':'감정이 날카로워지고 원칙과 부딪히기 쉬워요. 서류나 법적인 일을 조심하세요.','거문':'말 때문에 오해와 시비가 생기기 쉬워요. 말보다 글로 남기세요.','천기':'생각이 많아 결정이 흔들리고 계획이 자꾸 바뀌기 쉬워요.','문곡':'말실수나 서류·약속 착오를 조심하세요.','천동':'마음이 불편하고 쉬어도 쉰 것 같지 않기 쉬워요. 감정 소모를 줄이세요.','문창':'문서·계약·시험에서 실수하기 쉬워요. 꼼꼼히 확인하세요.','무곡':'돈이 묶이거나 빠듯해지기 쉬워요. 큰 투자는 미루세요.','탐랑':'욕심이 앞서 손해 보기 쉬워요. 즐길 거리와 인간관계에 선을 지키세요.'}};
-const HADV={'록':'들어온 기회는 미루지 말고 잡으세요. 다 쥐려 하기보다 나눌수록 오래가요.','권':'맡겨진 자리는 피하지 말되, 혼자 정하기 전에 한 번 더 물어보세요.','과':'잘한 일은 기록으로 남기고 알리세요. 좋은 평판이 다음 기회를 불러와요.','기':'서두르지 말고 정리부터 하세요. 막히는 일은 한 달 단위로 나눠 풀면 덜 지쳐요.'};
+const HADV={'록':'들어온 기회는 미루지 말고 잡으세요. 다 쥐려 하기보다 나눌수록 오래가요.','권':'맡겨진 자리는 피하지 말되, 혼자 정하기 전에 한 번 더 물어보세요.','과':'잘한 일은 기록으로 남기고 알리세요. 좋은 평판이 다음 기회를 불러와요.','기':'서두르지 말고 정리부터 하세요. 막히는 일은 한 달 단위로 나눠 풀면 덜 지쳐요. 화기가 꼭 큰 탈은 아니라 아쉬움이 남는 정도로 지나가는 일이 많고, 나가는 돈은 사라지는 돈인지 내 이름의 문서(집·자격)를 얻는 값인지 가려 보면 돼요.'};
 function yearHua(full){const Y=A.horoscope(LY+'-7-1'),yn=Y.yearly,dn=Y.decadal;const pk2=n=>String(n).replace(/궁$/,'')==='명'?'명궁':String(n).replace(/궁$/,'');
   const st=yn.heavenlyStem+yn.earthlyBranch;const out=[];
   const mi=yn.index,nat=pk2(A.palaces[mi].name),dec=pk2(dn.palaceNames[mi]);
@@ -751,9 +751,12 @@ function yearHua(full){const Y=A.horoscope(LY+'-7-1'),yn=Y.yearly,dn=Y.decadal;c
     t+=sec(jo(n,'이','가')+' '+jo(H[0],'을','를')+' 받으면',esc((STARHUA[k]||{})[n]||''));
     const ex=k==='록'?EXL[na]:k==='기'?EXK[na]:(CHG[na]||[])[k==='권'?1:2];t+=sec('이 자리에서 생기는 일',esc(ex||''));
     let ov='';const nm=natM(i);
-    if(k==='록')ov=nm.includes('록')?'타고난 화록과 겹친 쌍록이라 올해 가장 큰 복이에요. ':nm.includes('기')?'타고난 화기 자리에 화록이 들어 오래 묵은 걱정이 풀리는 계기가 될 수 있어요. ':'';
+    if(k==='록')ov=nm.includes('록')?'타고난 화록과 겹친 쌍록이라 올해 가장 큰 복이에요. ':nm.includes('기')?'타고난 화기 자리에 화록이 들어가는 녹기전도 모양이라, 반갑게 시작한 일일수록 끝맺음을 꼼꼼히 해야 해요. ':'';
     else if(k==='기')ov=nm.includes('기')?'타고난 화기와 겹친 쌍기라 올해 가장 조심할 곳이에요. ':nm.includes('록')?'타고난 화록 자리에 화기가 들어 얻은 것을 지키는 데 신경 써야 해요. ':'';
     else if(nm.length)ov='타고난 화'+nm[0]+'와 같은 자리라 그 힘이 더 커져요. ';
+    if(k==='록'&&whereStar(dn.mutagen[3])===i)ov+='지금 구간의 화기 자리에 올해 화록이 들어가요(녹기전도). 좋아 보이는 제안도 조건을 한 번 더 따져 보세요. ';
+    if(k==='록'){const s2=second2(i,[...natPos('록'),lucunAt()]);if(s2>=0)ov+='타고난 록과 이어져 '+esc(pname(A.palaces[s2]))+'('+esc(LNW[pk2(A.palaces[s2].name)]||'')+')에서도 일이 생겨요(2차 발생). '}
+    if(k==='기'){const j2=second2(i,[...natPos('기'),whereStar(dn.mutagen[3])]);if(j2>=0)ov+='타고난 화기나 구간의 화기와 이어져 '+esc(pname(A.palaces[j2]))+'('+esc(LNW[pk2(A.palaces[j2].name)]||'')+')에서 결과가 맺히기 쉬워요(2차 결과). '}
     const inn=INNER.has(ln);ov+='지금 10년 구간으로 보면 '+esc(da==='명궁'?'대한 명궁':da+'궁')+(inn?'(안쪽 궁)':'(바깥 궁)')+'이라 '+(k==='록'?(inn?'들어온 좋은 것이 내 몫으로 남기 쉬워요.':'좋은 것이 나보다 남에게 흘러가기 쉬워요. 베푼 만큼 돌아온다고 보면 돼요.'):k==='기'?(inn?'내가 직접 감당할 일이 생기기 쉬워요.':'내 일보다 주변 사람의 일로 신경 쓰기 쉬워요.'):(inn?'그 힘이 내 일에 직접 쓰여요.':'그 힘이 주변 사람의 일에서 드러나요.'));
     const dk=whereStar(dn.mutagen[k==='기'?3:0]);if((k==='록'||k==='기')&&dk===i)ov+=' 이 구간의 화'+k+'와 같은 자리라 올해 그 일이 실제로 일어나기 쉬워요.';
     t+=sec('겹치는 기운',ov);
@@ -1001,7 +1004,14 @@ function special(){
   P.forEach((p,i)=>{if(at(i,'무곡','탐랑',['축','미']))out.push(['무탐동궁 (선빈후부)',pname(p)+'에 무곡·탐랑이 함께 있어요. "먼저 가난하고 뒤에 부자 된다"는 조합이라 '+area(i)+' 쪽은 서른 넘어 힘이 붙어요. 젊을 땐 조급해하지 않는 게 좋아요.'])});
   P.forEach((p,i)=>{if(p.majorStars.some(s=>s.name==='탐랑')&&p.minorStars.some(s=>['화성','영성'].includes(s.name)))out.push([(has(i,'화성')?'화탐격':'영탐격'),pname(p)+'에 탐랑과 '+(has(i,'화성')?'화성':'영성')+'이 함께 있어요. 뜻밖의 큰 기회가 갑자기 터지는 조합이라 '+area(i)+' 쪽에서 횡재 같은 일이 생길 수 있어요.'])});
   P.forEach((p,i)=>{const h=[...p.majorStars,...p.minorStars].filter(s=>s.mutagen);if(h.length>=2)out.push(['타고난 사화가 한 자리에',pname(p)+'에 '+h.map(s=>s.name+' 화'+s.mutagen).join('·')+'이 모였어요. '+area(i)+' 쪽이 인생의 큰 무대예요.'+(h.some(s=>s.mutagen==='록')&&h.some(s=>s.mutagen==='권')?' 록(기회)과 권(힘)이 함께 있어, 이쪽에서 돈과 힘을 같이 얻어요.':'')])});
-  P.forEach((p,i)=>{const j=[...p.majorStars,...p.minorStars].find(s=>s.mutagen==='기');if(j)out.push(['타고난 화기 자리',pname(p)+'에 '+j.name+' 화기가 있어요. '+area(i)+' 쪽은 평생 마음을 많이 쓰는 숙제 같은 자리예요.'+(has(i,'록존')?' 록존과 한 자리에 있어 얻는 것과 애태우는 것이 함께 와요.':'')+' 서두르지 않고 천천히 다지면 오히려 가장 단단한 부분이 돼요.'])});
+  P.forEach((p,i)=>{const j=[...p.majorStars,...p.minorStars].find(s=>s.mutagen==='기');if(j)out.push(['타고난 화기 자리',pname(p)+'에 '+j.name+' 화기가 있어요. '+area(i)+' 쪽은 평생 마음을 많이 쓰는 숙제 같은 자리예요.'+(has(i,'록존')?' 록존과 한 자리에 있어 얻는 것과 애태우는 것이 함께 와요.':'')+' 열두 궁 가운데 가장 약한 고리(아킬레스건)예요.'+(()=>{try{const hd=decsOf().filter(d=>{const m=decMut(d);return [0,3].some(h=>whereStar(m[h])===i)}).map(d=>d.r[0]+'–'+d.r[1]+'세');return hd.length?' 대한의 화록·화기가 이 자리를 다시 건드리는 '+hd.join(', ')+'에는 이쪽 일을 미리 챙겨 두세요.':''}catch(e){return ''}})()+' 서두르지 않고 천천히 다지면 오히려 가장 단단한 부분이 돼요.'])});
+  {const gi=P.findIndex(p=>p.name==='관록'),ni=P.findIndex(p=>p.name==='노복'),ad=i=>(P[i].adjectiveStars||[]).map(s=>s.name),cg=i=>has(i,'문창')||has(i,'문곡');
+   [[mi,'명궁'],[gi,'관록궁']].some(([t,lab])=>{if(t<0)return false;const near=[t,(t+1)%12,(t+11)%12,(t+4)%12,(t+8)%12,(t+6)%12];const a=near.find(i=>ad(i).includes('삼태')&&cg(i)),b=near.find(i=>ad(i).includes('팔좌')&&cg(i));
+     if(a===undefined||b===undefined)return false;out.push(['삼태·팔좌와 창곡','지위와 대중을 뜻하는 삼태·팔좌가 문창·문곡과 함께 '+lab+'을 받쳐요. '+(lab==='관록궁'?'하는 일':'내가 내는 글과 이름')+'이 대중적이면서도 격이 높아지는 배치라, 자격과 전문성을 갖춘 일에서 이름이 나기 쉬워요.']);return true});
+   if(gi>=0){const pr=[['태양','태음'],['천마','록존'],['봉고','태보']].find(([a,b])=>(nsA(mi).includes(a)&&nsA(gi).includes(b))||(nsA(mi).includes(b)&&nsA(gi).includes(a)));
+     if(pr){const [a,b]=nsA(mi).includes(pr[0])?pr:[pr[1],pr[0]];out.push(['짝별이 명궁·관록궁에','명궁의 '+a+'와 관록궁의 '+b+'가 짝을 이뤄 마음이 늘 일 쪽을 향해요. 돈을 바로 좇기보다 자리와 이름을 높일수록 돈이 뒤따르는 명이에요.'])}
+     if((nsA(mi).includes('고진')&&nsA(gi).includes('과숙'))||(nsA(mi).includes('과숙')&&nsA(gi).includes('고진')))out.push(['고진·과숙이 명궁·관록궁에','고독의 별 고진·과숙이 명궁과 관록궁에 나뉘어 있어요. 일에 마음을 쏟을수록 혼자 서는 시간이 길어지는 구조라, 위아래 없이 혼자 하는 전문직에서 힘을 내기 좋아요. 일 밖의 사람 시간은 일부러 챙기세요.'])}
+   if(ni>=0&&ad(ni).includes('천허')&&P[ni].boshi12==='대모')out.push(['사람으로 성패가 갈리는 명','노복궁에 천허와 대모가 얽혀 있어 사람 덕에 크게 얻기도, 사람 때문에 크게 잃기도 하는 구조예요. 넓게 사귀기보다 믿을 사람을 가려 깊게 사귀세요.'])}
   const L=(mi+11)%12,R=(mi+1)%12,two=(a,b)=>(has(L,a)&&has(R,b))||(has(L,b)&&has(R,a));
   if(two('좌보','우필'))out.push(['보필협명','명궁 양옆에 좌보·우필이 있어요. 늘 도와주는 사람이 곁에 있는 귀한 배치예요.']);
   if(two('문창','문곡'))out.push(['창곡협명','명궁 양옆에 문창·문곡이 있어요. 글과 공부 재주가 뛰어난 배치예요.']);
@@ -1029,8 +1039,9 @@ function drawAges(){
       const set=[d.i,(d.i+4)%12,(d.i+8)%12,(d.i+6)%12];const g=[...new Set(set.flatMap(k=>A.palaces[k].minorStars.filter(s=>MINOR[s.name]==='g').map(s=>s.name)))],b=[...new Set(set.flatMap(k=>A.palaces[k].minorStars.filter(s=>MINOR[s.name]==='b').map(s=>s.name)))];
       t+='<p>'+(g.length?'돕는 별('+esc(g.join('·'))+')이 비춰 주어 '+(g.some(n=>['좌보','우필','천괴','천월'].includes(n))?(kid?'좋은 선생님과 어른이 잘 이끌어 줘요. ':'도와주는 사람과 귀인이 나타나요. '):'')+(g.some(n=>['문창','문곡'].includes(n))?(kid?'공부와 글쓰기, 상장 운이 좋아요. ':'공부와 문서 일이 잘 풀려요. '):'')+(g.includes('록존')?(kid?'먹고 입는 복이 넉넉해요. ':'재물이 차곡차곡 쌓여요. '):'')+(g.includes('천마')?(kid?'여행·이사 등 움직임이 많아요. ':'움직일수록 기회가 와요. '):''):'돕는 별이 적어 스스로 힘으로 밀고 나가야 해요. ')+(b.length?'살성('+esc(b.join('·'))+')도 비추니 '+jo([b.some(n=>['경양','타라'].includes(n))?(kid?'친구와의 다툼, 넘어지고 다치는 일':'다툼과 지연'):'',b.some(n=>['화성','영성'].includes(n))?(kid?'짜증과 열·화상':'급한 결정과 스트레스'):'',b.some(n=>['지공','지겁'].includes(n))?(kid?'물건 잃어버리기와 헛된 기대':'뜻밖의 손실'):''].filter(Boolean).join(', '),'을','를')+' 조심하세요.':'살성이 없어 비교적 평온하게 지나가요.')+'</p>';
       if(mt.length){t+='<p>이 대한의 사화:</p><ul>'+mt.map((n,k)=>{const h='록권과기'[k];const wi=whereI(n);if(wi<0)return'';const pn=pk(A.palaces[wi].name);let x='<li><b>'+esc(n)+' 화'+h+'</b> → '+esc(pname(A.palaces[wi]))+': '+esc((kid?PSK:PS)[pn]||'')+'에서 '+esc(HV[h]);
-        const nat=natal[wi]||[];if(h==='기'&&nat.includes('기'))x+=' 타고난 화기와 겹쳐(쌍기) 특히 조심해야 해요.';else if(h==='록'&&nat.includes('록'))x+=' 타고난 화록과 겹쳐(쌍록) 큰 기회예요.';else if(h==='기'&&nat.includes('록'))x+=' 타고난 화록 자리라 얻었다 잃는 일을 조심해요.';
+        const nat=natal[wi]||[];if(!kid&&(h==='록'||h==='기'))x+=iceLine(h,nat);else if(h==='기'&&nat.includes('기'))x+=' 타고난 화기와 겹쳐(쌍기) 특히 조심해야 해요.';else if(h==='록'&&nat.includes('록'))x+=' 타고난 화록과 겹쳐(쌍록) 큰 기회예요.';else if(h==='기'&&nat.includes('록'))x+=' 타고난 화록 자리라 걱정과 달리 무난히 넘어가는 일이 많아요.';
         return x+'</li>'}).join('')+'</ul>'}
+      try{const o=decs.findIndex(z=>z.i===d.i);t+=decExtra(d,mt,o,decs[o-1],kid)}catch(e){console.error(e)}
       return t}).join('<hr>');
     const isNow=curAge>=ds[0].r[0]&&curAge<=ds[ds.length-1].r[1];
     return fx(nm,ds[0].r[0]+'–'+ds[ds.length-1].r[1]+'세','<p class="what">'+esc(STG[nm])+(nm==='유년기'&&ds[0].r[0]>1?' 첫 대한('+ds[0].r[0]+'세) 전까지는 타고난 명궁을 중심으로 봐요.':'')+'</p>'+body,'',isNow)}).join('');
@@ -1240,15 +1251,18 @@ async function saveCloud(v){if(!SB||!ME)return;const input=inpOf(v);
 async function initAuth(){if(!SB){drawAcct();return}
   const {data}=await SB.auth.getSession();ME=data.session?data.session.user:null;await loadCloud();drawAcct();resume();
   SB.auth.onAuthStateChange(async(ev,ses)=>{const was=!!ME;ME=ses?ses.user:null;if(!!ME!==was){await loadCloud();drawAcct();if(st!==3&&st!==4)start(true)}})}
-// ===== 복채(토스페이먼츠 결제위젯) =====
-const TOSS_CK='test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm';
-let PRICE=3900,WG=null,BOOT=null;const PK='zwds-pending';
+// ===== 복채(네이버페이 결제형 간편결제 + 카카오페이 단건결제) =====
+// 카카오페이는 비밀 키가 필요해서 결제 준비·승인 모두 서버(confirm-payment)가 한다. 사이트에는 넣을 값이 없다.
+// NPAY_CID: 네이버페이 가입 후 받은 Client ID (공개돼도 되는 값). Client Secret은 여기 넣지 말고 서버(confirm-payment) 비밀값에만.
+// NPAY_MODE: 검수 끝나기 전에는 'development'(test-pay.naver.com, 돈 안 나감), 검수 끝나면 'production'.
+const NPAY_CID='',NPAY_CHAIN='',NPAY_MODE='development';
+let PRICE=3900,WG=null,BOOT=null;const PK='zwds-pending',OIDK='zwds-oid';
 const inpOf=v=>({cal:v.cal,date:v.date,time:v.notime?'':v.time,sex:v.sex,leap:!!v.leap,kst:v.kst!==false,city:v.city||'',notime:!!v.notime,band:v.notime?'':(v.band||''),unk:!!v.unk,twn:v.twn>1?v.twn:0,two:v.twn>1?v.two:0});
 const openKey=v=>hlabel(inpOf(v.band&&BANDS[v.band]&&!v.unk?{...v,time:BANDS[v.band].t[1]}:v));
 const paid=v=>CLOUD.some(x=>openKey(x)===openKey(v));
 // ===== 복채(유료) 구조 =====
 // PAY_ON=false: 무료 기간. 잠긴 장(3~8장)은 "지금은 무료로 열기"를 누르면 바로 열린다.
-// PAY_ON=true 로 바꾸면: 카카오 로그인 → 토스 결제(복채 PRICE원) → 서버 승인 → 결제한 명반만 열린다. (setup_pay.sql, confirm-payment 함수 필요)
+// PAY_ON=true 로 바꾸면: 카카오 로그인 → 네이버페이 또는 카카오페이 결제(복채 PRICE원) → 서버 승인 → 결제한 명반만 열린다. (setup_pay.sql, confirm-payment 함수 필요)
 const PAY_ON=false;
 const FREE_CH=new Set([0]);   // 무료로 보여 주는 장: 1장 나의 명반 (명반 그림만)
 const OPENK='zwds-open-2026';
@@ -1269,7 +1283,7 @@ async function unlock(){const v=LAND&&LAND.v;if(!v)return;
   await loadPrice();$('lPayHold').appendChild($('paybox'));openPay()}
 function markOpen(v){const l=openList().filter(x=>x!==openKey(v));l.unshift(openKey(v));try{localStorage.setItem(OPENK,JSON.stringify(l.slice(0,50)))}catch(x){}OPEN=true}
 // 지금은 0원: 진짜 결제처럼 결제 화면을 보여 주고, 누르면 결제된 것처럼 연다 (돈은 나가지 않음)
-let PAYV=null,PAYM='kakao',PAYO=null;const PMN={kakao:'카카오페이',toss:'토스페이',card:'신용·체크카드'};
+let PAYV=null,PAYM='naver',PAYO=null;const PMN={naver:'네이버페이',kakao:'카카오페이'};
 function paySheet(open){$('payVeil').classList.toggle('open',open);$('paySheet').classList.toggle('open',open)}
 function fakePay(v,o){PAYV=v;PAYO=o||{title:'전체 풀이 1~9장',price:PRICE,done:'이제 이 명반의 전체 풀이를 모두 볼 수 있어요.',btn:'전체 풀이 보기',ok:()=>{markOpen(v);afterOpen()}};const who=vLabel(v);
   $('payIn').innerHTML='<div class="grab"></div><h3 id="payT">복채 놓기</h3><div class="order"><div>'+esc(PAYO.title)+'<small>'+esc(who)+'</small></div><div class="amt"><s>'+PAYO.price.toLocaleString()+'원</s><b>0원</b><small>무료 기간 할인</small></div></div>'+
@@ -1297,29 +1311,45 @@ function savePend(){try{sessionStorage.setItem(PK,JSON.stringify(inpOf(cur)))}ca
 function getPend(){try{return JSON.parse(sessionStorage.getItem(PK)||'null')}catch(x){return null}}
 async function loadPrice(){if(!SB)return;const {data}=await SB.from('app_settings').select('price').eq('id',1).maybeSingle();if(data&&data.price)PRICE=data.price}
 async function openPay(){const box=$('paybox');$('price').textContent=PRICE.toLocaleString();box.hidden=false;
-  try{if(!window.TossPayments)throw new Error('no toss');if(!WG)WG=TossPayments(TOSS_CK).widgets({customerKey:ME.id});
-    await WG.setAmount({currency:'KRW',value:PRICE});
-    if(!openPay.drawn){await Promise.all([WG.renderPaymentMethods({selector:'#payment-method',variantKey:'DEFAULT'}),WG.renderAgreement({selector:'#agreement',variantKey:'AGREEMENT'})]);openPay.drawn=1}
+  // 네이버페이 SDK가 없거나 Client ID가 아직 없으면 네이버페이 버튼만 숨기고 카카오페이는 그대로 둔다.
+  try{if(!WG&&window.Naver&&Naver.Pay&&NPAY_CID){const o={mode:NPAY_MODE,clientId:NPAY_CID,payType:'normal',openType:'page'};if(NPAY_CHAIN)o.chainId=NPAY_CHAIN;WG=Naver.Pay.create(o)}
+    $('paybtn').hidden=!WG;
+    $('paywho').textContent=cur?vLabel(cur):'';
     box.scrollIntoView({behavior:'smooth',block:'start'})}
   catch(e){console.error(e);box.hidden=true;payMsg('결제 화면을 여는 데 문제가 생겼어요. 잠시 뒤 다시 해 주세요.')}}
-async function payNow(){if(!ME||!WG)return;const b=$('paybtn');b.disabled=true;
+async function newOrder(b){b.disabled=true;
   const oid='cs'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
   const {error}=await SB.from('payments').insert({order_id:oid,amount:PRICE,input:inpOf(cur)});
-  if(error){b.disabled=false;console.error(error);alert('주문을 만들지 못했어요. 새로고침한 뒤 다시 해 주세요.');return}
-  savePend();const md=ME.user_metadata||{};
-  try{await WG.requestPayment({orderId:oid,orderName:'칠성님 명반 풀이',successUrl:location.origin+location.pathname+'?pay=ok',failUrl:location.origin+location.pathname+'?pay=fail',customerName:(md.name||md.nickname||'').slice(0,20)||undefined})}
-  catch(e){console.error(e)}b.disabled=false}
+  if(error){b.disabled=false;console.error(error);alert('주문을 만들지 못했어요. 새로고침한 뒤 다시 해 주세요.');return null}
+  savePend();try{sessionStorage.setItem(OIDK,oid)}catch(x){}return oid}
+async function payKakao(){if(!ME)return;const b=$('paykp'),oid=await newOrder(b);if(!oid)return;
+  const {data,error}=await SB.functions.invoke('confirm-payment',{body:{action:'kakao-ready',orderId:oid}});
+  if(error||!data||!data.ok){let m='';try{m=(await error.context.json()).error||''}catch(x){}console.error(error,data);b.disabled=false;
+    return payMsg('카카오페이 결제 창을 열지 못했어요.'+(m?' ('+m+')':'')+' 잠시 뒤 다시 해 주세요.')}
+  location.href=(matchMedia('(pointer:coarse)').matches&&data.mobile)?data.mobile:data.pc}
+async function payNow(){if(!ME||!WG)return;const b=$('paybtn'),oid=await newOrder(b);if(!oid)return;
+  try{WG.open({merchantPayKey:oid,productName:'칠성님 명반 풀이',productCount:1,totalPayAmount:PRICE,taxScopeAmount:PRICE,taxExScopeAmount:0,
+    returnUrl:location.origin+location.pathname+'?pay=np',productItems:[{categoryType:'ETC',categoryId:'ETC',uid:'reading',name:'칠성님 명반 풀이',count:1}]})}
+  catch(e){console.error(e);alert('네이버페이 창을 열지 못했어요. 잠시 뒤 다시 해 주세요.')}b.disabled=false}
 async function resume(){const q=new URLSearchParams(location.search),pay=q.get('pay'),pend=getPend();
   if(!pay&&!(pend&&ME))return;if(BOOT)await BOOT;
   if(pay){history.replaceState(null,'',location.pathname+location.hash);
-    if(pay==='ok'&&ME){st=4;await bot('놓아 준 복채를 확인하고 있단다…',[],300);
-      const {data,error}=await SB.functions.invoke('confirm-payment',{body:{paymentKey:q.get('paymentKey'),orderId:q.get('orderId'),amount:+q.get('amount')}});
+    // 네이버페이는 returnUrl 뒤에 resultCode(Success/Fail), paymentId, resultMessage 를 붙여 돌려보낸다.
+    let oid='';try{oid=sessionStorage.getItem(OIDK)||'';sessionStorage.removeItem(OIDK)}catch(x){}
+    if(pay==='np'&&q.get('resultCode')!=='Success'){if(pend){setForm(pend);landGo(pend)}
+      const rm=q.get('resultMessage')||'';return payMsg(/cancel|취소/i.test(rm)?'복채 놓기를 멈췄어요. 마음이 정해지면 다시 눌러 주세요.':'결제가 되지 않았어요.'+(rm?' ('+rm+')':'')+' 다시 해 주세요.')}
+    // 카카오페이는 approval_url(?pay=kp&oid=…&pg_token=…), 취소는 pay=kpc, 실패는 pay=kpf 로 돌아온다.
+    if(pay==='kpc'||pay==='kpf'){if(pend){setForm(pend);landGo(pend)}
+      return payMsg(pay==='kpc'?'복채 놓기를 멈췄어요. 마음이 정해지면 다시 눌러 주세요.':'카카오페이 결제가 되지 않았어요. 다시 해 주세요.')}
+    if((pay==='np'||pay==='kp')&&ME){st=4;await bot('놓아 준 복채를 확인하고 있단다…',[],300);
+      const body=pay==='kp'?{provider:'kakao',orderId:q.get('oid')||oid,pgToken:q.get('pg_token')}:{provider:'naver',paymentId:q.get('paymentId'),orderId:oid};
+      const {data,error}=await SB.functions.invoke('confirm-payment',{body});
       if(error||!data||!data.ok){let m='';try{m=(await error.context.json()).error||''}catch(x){}console.error(error,data);if(pend){setForm(pend);landGo(pend)}
         return payMsg('복채가 제대로 놓이지 않았어요.'+(m?' ('+m+')':'')+' 다시 해 주세요.')}
       try{sessionStorage.removeItem(PK)}catch(x){}await loadCloud();drawAcct();const v=inpOf(data.input);setForm(v);landGo(v);return}
     if(pend){setForm(pend);landGo(pend);payMsg('복채 놓기를 멈췄어요. 마음이 정해지면 다시 눌러 주세요.')}return}
   try{sessionStorage.removeItem(PK)}catch(x){}setForm(pend);landGo(pend);if(PAY_ON&&!paid(pend)){$('lPayHold').appendChild($('paybox'));await loadPrice();openPay()}}
-$('paybtn').onclick=payNow;$('restart').onclick=()=>answer('처음부터');$('restart2').onclick=()=>{history.pushState(null,'',location.pathname);chatView();setTimeout(()=>$('lForm').scrollIntoView({block:'start'}),30)};$('paycancel').onclick=()=>{$('paybox').hidden=true};
+$('paybtn').onclick=payNow;$('paykp').onclick=payKakao;$('restart').onclick=()=>answer('처음부터');$('restart2').onclick=()=>{history.pushState(null,'',location.pathname);chatView();setTimeout(()=>$('lForm').scrollIntoView({block:'start'}),30)};$('paycancel').onclick=()=>{$('paybox').hidden=true};
 const KEYH='zwds-history';
 const hist=()=>{if(ME)return CLOUD;try{return JSON.parse(localStorage.getItem(KEYH)||'[]').filter(x=>fresh(x.at))}catch(x){return[]}};
 const hlabel=v=>v.date.replace(/-/g,'.')+' '+(v.cal==='lunar'?'음력':'양력')+' '+(v.notime||!v.time?'시각 모름':v.unk?'시각 모름(13:30으로 계산)':v.band&&BANDS[v.band]?BANDS[v.band].n+'(시각 모름, '+v.time.replace(/:(\d)$/,':0$1')+' 예시)':v.time.replace(/:(\d)$/,':0$1'))+' '+(v.sex==='女'?'여자':'남자')+(v.city&&v.city!=='서울'?' '+v.city:'')+(v.twn>1?' · '+(v.twn===3?'세쌍둥이':'쌍둥이')+' '+TWO[v.two-1]:'');
@@ -1674,7 +1704,7 @@ function yearEvents(){const Y=YD.Y,P=A.palaces,yi=Y.yearly.index,oi=(yi+6)%12,nA
   const one=(k)=>{const n=ym[k],wi=whereStar(n);if(wi<0)return null;const r=pkey(P[wi]),dr=dRole(wi),inn=INN2.includes(dr);return {n,wi,r,dr,inn}};
   const lu=one(0);if(lu){let t='<b>들어오는 것 (화록 '+esc(lu.n)+')</b> · '+esc(pname(P[lu.wi]))+'에 들어 <b>'+esc(ew(lu.r))+'</b> 쪽에서 기회와 돈이 생겨요. '+(EXL[lu.r]?'예를 들면 '+esc(EXL[lu.r])+' ':'');
     t+=lu.inn?'지금 구간의 안쪽 자리라 실제로 내 손에 들어오는 쪽이에요.':'지금 구간의 바깥 자리라 내 몫보다 가족·주변을 위해 쓰거나 나가는 돈이 되기 쉬워요.';
-    if(nat(lu.wi).includes('록'))t+=' 타고난 화록과 겹쳐 올해 가장 큰 기회예요.';if(nat(lu.wi).includes('기'))t+=' 타고난 화기 자리라 얻는 만큼 신경 쓸 일도 함께 와요.';L.push(t)}
+    if(nat(lu.wi).includes('록'))t+=' 타고난 화록과 겹쳐 올해 가장 큰 기회예요.';if(nat(lu.wi).includes('기'))t+=' 타고난 화기 자리로 들어가는 녹기전도 모양이라, 좋게 시작한 일일수록 끝맺음을 꼼꼼히 하세요.';else if(whereStar(dm[3])===lu.wi)t+=' 지금 구간의 화기 자리로 들어가는 녹기전도 모양이라, 반가운 제안도 조건을 한 번 더 따져 보세요.';L.push(t)}
   const kw=one(1),kg=one(2);if(kw||kg)L.push('<b>힘과 이름</b> · '+(kw?'화권('+esc(kw.n)+')이 '+esc(pname(P[kw.wi]))+'에 들어 '+esc(ew(kw.r))+' 쪽에서 책임과 결정권이 커져요. ':'')+(kg?'화과('+esc(kg.n)+')는 '+esc(pname(P[kg.wi]))+'에 들어 '+esc(ew(kg.r))+' 쪽에서 좋은 평판·도움을 받아요.':''));
   const ki=one(3);if(ki){let t='<b>조심할 것 (화기 '+esc(ki.n)+')</b> · '+esc(pname(P[ki.wi]))+'에 들어 <b>'+esc(ew(ki.r))+'</b> 쪽에서 막히거나 애태우는 일이 생기기 쉬워요. '+(EXK[ki.r]?'예를 들면 '+esc(EXK[ki.r])+' ':'');
     const dk=whereStar(dm[3]);if(nat(ki.wi).includes('기'))t+='타고난 화기와 겹친 자리(쌍기)라 올해 가장 신경 써야 할 곳이에요. ';else if(dk===ki.wi)t+='이 구간의 화기와 같은 자리라 오래 묵은 숙제가 올해 드러날 수 있어요. ';
@@ -1685,6 +1715,8 @@ function yearEvents(){const Y=YD.Y,P=A.palaces,yi=Y.yearly.index,oi=(yi+6)%12,nA
     else if(['자녀','전택'].includes(ki.r))t+='집·자녀 줄이라 이사·수리·계약은 서두르지 마세요.';
     else t+='사람 관계 줄이라 보증·동업은 피하는 게 좋아요.';L.push(t)}
   const dl=whereStar(dm[0]),dk=whereStar(dm[3]);
+  {const nj=natPos('기')[0];if(nj!==undefined&&(dl===nj||dk===nj)){const st=setOf(nj),yh=[whereStar(ym[0]),whereStar(ym[3])];if(yh.some(q=>q>=0&&st.includes(q))){const busy=[...inPal(nj),...inPal((nj+6)%12)].filter(s=>s.name==='록존'||MINOR[s.name]).length;
+    L.push('<b>겹쳐 커지는 자리</b> · 타고난 화기 자리 '+esc(pname(P[nj]))+'를 지금 구간이 한 번 건드렸고, 올해 사화가 또 그 줄을 건드려요. 두 번 세 번 겹칠수록 일이 커지니 '+esc(ew(pkey(P[nj])))+' 쪽은 올해 특히 미리 챙기세요.'+(busy>=3?' 그 줄에 별이 많이 모여 있어 얽힌 일이 여럿일 수 있어요. 한 번에 하나씩 풀어 가세요.':''))}}}
   if(yi===dl||oi===dl)L.push('<b>큰 흐름과 만남</b> · 올해 자리가 지금 구간의 화록 자리와 한 줄이에요. 이 구간에 준비해 온 일이 올해 열매를 맺기 쉬워요.');
   else if(yi===dk||oi===dk)L.push('<b>큰 흐름과 만남</b> · 올해 자리가 지금 구간의 화기 자리와 한 줄이에요. 이 구간의 숙제가 올해 드러나니 무리하게 벌이기보다 정리하는 해로 쓰세요.');
   return L.flatMap(x=>x.split(' 예를 들면 ')).map(x=>'<p class="fbl">'+x+'</p>').join('')}
@@ -1796,6 +1828,44 @@ const HD={health:['몸이 회복되고 기운이 붙어요','몸 관리에 힘�
 const HN4='록권과기';
 const inPal=i=>[...A.palaces[i].majorStars,...A.palaces[i].minorStars];
 const birthYear=()=>+A.solarDate.split('-')[0];
+// ===== 운 보는 법 (운보는법 모음 노트: 얼음땡 여섯 경우, 대한 안쪽·바깥 궁, 2차 발생·결과, 궁선 중첩, 잡성 뭉침) =====
+const natHua=i=>i<0?[]:inPal(i).filter(s=>s.mutagen).map(s=>s.mutagen);
+const natPos=h=>A.palaces.map((_,i)=>i).filter(i=>natHua(i).includes(h));
+const lucunAt=()=>A.palaces.findIndex(p=>p.minorStars.some(s=>s.name==='록존'));
+// 2차: i의 록(기)이 ref 궁과 삼합이면 삼합의 남은 한 궁, 한 칸 건너 양옆이면 가운데 궁
+function second2(i,ref){if(i<0)return -1;for(const r of ref){if(r<0||r===i)continue;const tri=[i,(i+4)%12,(i+8)%12];if(tri.includes(r))return tri.find(q=>q!==i&&q!==r);if((i+2)%12===r)return (i+1)%12;if((i+10)%12===r)return (i+11)%12}return -1}
+const decName=(d,q)=>pkey(A.palaces[(q-d.i+idxOf(palBy('명궁'))+24)%12]);
+// 얼음땡: 선천 사화는 얼어 있고, 대한의 화록·화기만 깨운다 (권·과는 못 깨움)
+function iceLine(h,nat,pn){const L=nat.includes('록'),J=nat.includes('기');
+  if(h==='록'){if(L&&J)return ' 타고난 록과 기가 함께 있는 자리를 대한 화록이 깨워요. 좋은 일은 좋은 대로, 신경 쓸 일은 그대로 드러나 좋았다 나빴다가 되풀이되기 쉬우니 좋을 때 조금씩 쌓아 두세요.';
+    if(L)return ' 대한 화록이 타고난 화록을 깨워요(쌍록). 아주 좋은 흐름이라 이 자리에서 들어온 기회를 크게 키울 수 있어요.';
+    if(J)return ' 대한 화록이 타고난 화기 자리로 들어가요. 좋게 시작한 일이 끝에 꼬이기 쉬운 "녹기전도" 모양이라, 시작이 반가울수록 계약·돈·약속의 마무리를 꼼꼼히 하세요. 가장 약한 자리를 건드리니 몸과 마음이 무겁게 시작하기 쉬워요.'}
+  if(h==='기'){if(L&&J)return ' 타고난 록과 기가 함께 있는 자리를 대한 화기가 건드려요. 좋았다 나빴다가 되풀이되는데 신경 쓸 일 쪽이 조금 더 커요. 큰 결정은 두 번 확인하세요.';
+    if(L)return ' 대한 화기가 타고난 화록 자리를 건드려요. 걱정과 달리 뜻밖의 행운으로 나타나는 일이 많아, 이 10년은 대체로 평탄하게 지나가요.';
+    if(J)return ' 대한 화기가 타고난 화기 자리를 한 번 더 건드려요(쌍기). 이 자리의 숙제가 이 10년에 꼭 한 번 드러나니, 미리 대비해 두면 크게 다치지 않아요.'}
+  return ''}
+const OVL={'명천':'내 자리와 움직임이 그대로 흔들리는 구간이에요. 이사·이동, 스스로 고른 변화가 많고, 길 위의 안전도 함께 챙겨야 해요.','부관':'일과 짝이 함께 움직이는 구간이에요. 취직·이직·승진 같은 일의 변화와 연애·결혼 인연이 이 구간의 큰 줄기예요.','재복':'돈과 마음이 함께 움직이는 구간이에요. 버는 방식과 씀씀이, 계획과 판단, 집안 어른의 일까지 같이 출렁여요.','형노':'형제·어머니·친구·동료처럼 곁의 사람이 움직이는 구간이에요. 동업·협력, 사람을 통해 들어오고 나가는 일이 많아요.','자전':'집·일터·자녀가 움직이는 구간이에요. 이사, 일하는 곳의 변화, 집이나 자산 가치의 오르내림, 자녀 일이 많아요.','부질':'문서·윗사람·공공 기관, 그리고 내 몸이 움직이는 구간이에요. 자격·계약·인허가 같은 서류 일과 건강 관리가 함께 와요.'};
+const DOH=['홍란','천희','함지','천요'],KONG=['지공','지겁','천공','순공','절로','공망'];
+const cntIn=(ii,L)=>ii.reduce((a,i)=>a+[...inPal(i),...(A.palaces[i].adjectiveStars||[])].filter(s=>L.includes(s.name)).length,0);
+const GRP_A=['자미','천부','염정','무곡','천상','칠살','파군','탐랑'];
+function decExtra(d,dm,ord,prev,kid){const out=[],pn=i=>pname(A.palaces[i]),ar=i=>PS[pkey(A.palaces[i])]||'';
+  if(ord===1&&prev){const g=i=>{const n=mainOf(i).st.map(s=>s.name);return n.length?(n.every(x=>GRP_A.includes(x))?'A':n.every(x=>!GRP_A.includes(x))?'B':''):''};const a=g(prev.i),b=g(d.i);
+    if(a&&b&&a!==b)out.push('<b>별 무리가 바뀌어요</b> · 앞 구간의 '+(a==='A'?'자미·무곡·살파랑':'천기·태음·천동·천량·거문·태양')+' 쪽 별에서 이 구간엔 '+(b==='A'?'자미·무곡·살파랑':'천기·태음·천동·천량·거문·태양')+' 쪽 별로 옮겨 가요. 처음엔 어긋나는 느낌이 들 수 있지만, 공부와 또래 관계가 새로 짜이는 때라 서두르지 않아도 돼요.')}
+  if(kid)return out.map(x=>'<p>'+x+'</p>').join('');
+  if(ord===2)out.push('<b>이 구간의 과제</b> · 보통 짝과 결혼 일이 움직이는 때예요. 부처궁 흐름을 함께 살피면 좋아요.');
+  if(ord===3)out.push('<b>이 구간의 과제</b> · 쌓인 경험으로 지금 일을 이어 갈지, 사업·투자로 넓힐지 정하게 되는 때예요. 좋고 나쁨을 차분히 따져 보고 정하세요.');
+  if(ord===5||ord===6)out.push('<b>이 구간의 과제</b> · 몸을 보는 별의 움직임이 중요해지는 때라 정기 검진을 습관으로 두세요.');
+  const ln=LINE(pkey(A.palaces[d.i]));if(OVL[ln])out.push('<b>두 겹으로 보면</b> · 이 구간의 대한 명궁은 타고난 '+ln+' 줄 위에 있어요. '+OVL[ln]);
+  const dl=whereStar(dm[0]),dj=whereStar(dm[3]);
+  if(dl>=0&&dj>=0){const lL=LINE(decName(d,dl)),li=INNER.has(lL),ji=INNER.has(LINE(decName(d,dj)));
+    let t='<b>안쪽과 바깥</b> · '+(li&&!ji?'이 구간의 화록은 안쪽 궁(내 몫인 명천·재복·부관 줄), 화기는 바깥 궁에 떨어져 유리한 10년이에요. 얻은 것은 내게 남고, 신경 쓸 일은 바깥에서 지나가요.':!li&&ji?'화록은 바깥 궁, 화기는 안쪽 궁에 떨어져요. 애쓴 것이 남에게 흘러가고 감당할 일은 내게 오기 쉬우니, 벌이기보다 지키는 10년으로 쓰세요.':li?'화록과 화기가 모두 안쪽 궁이라 좋은 일도 숙제도 내가 직접 겪는 10년이에요.':'화록과 화기가 모두 바깥 궁이라 가족·주변 사람 일로 바쁜 10년이에요. 베푼 것이 돌아오는 구간으로 쓰면 좋아요.');
+    if(!li&&lL==='자전')t+=' 다만 화록이 이 구간의 자전 줄(집·자산)이라 자산 가치가 오르는 도움은 내 몫으로 와요.';out.push(t)}
+  const s2=second2(dl,[...natPos('록'),lucunAt()]),j2=second2(dj,natPos('기'));
+  if(s2>=0||j2>=0)out.push('<b>숨은 자리</b> · '+(s2>=0?'화록이 타고난 록과 이어져 '+pn(s2)+'('+ar(s2)+')도 함께 움직여요(2차 발생). ':'')+(j2>=0?'화기가 타고난 화기와 이어져 '+pn(j2)+'('+ar(j2)+') 쪽에서 일이 맺히기 쉬워요(2차 결과). 그쪽 일은 서두르지 마세요.':''));
+  const mi=idxOf(palBy('명궁')),nd=cntIn(setOf(mi),DOH),nk=cntIn(setOf(mi),KONG),dd=cntIn(setOf(d.i),DOH),dk=cntIn(setOf(d.i),KONG);
+  if(d.i!==mi&&nk>=3&&nd<=1&&dd>=3)out.push('<b>분위기</b> · 조용하던 사람이 번화한 곳에 나간 듯, 만남과 즐길 거리가 부쩍 늘어나는 10년이에요. 즐기되 선은 지키세요.');
+  else if(d.i!==mi&&nd>=3&&nk<=1&&dk>=3)out.push('<b>분위기</b> · 화려하던 생활이 잦아들고 공부·수행하듯 조용히 지내는 10년이에요. 안으로 다지는 시간으로 쓰면 좋아요.');
+  return out.map(x=>'<p>'+x+'</p>').join('')}
 // 궁간 사화가 날아가는 곳 (비성)
 function flyOf(i){const t=STEMH[A.palaces[i].heavenlyStem];if(!t)return [];return t.map((n,h)=>({n,h,q:whereStar(n)}))}
 // 해마다 분야 점수
@@ -1892,6 +1962,7 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
     const cb=CB.filter(([a])=>a.every(n=>mn.includes(n)));if(cb.length)x+='<p>'+esc(mn.join('·'))+' 조합이라 '+esc(cb.map(c=>c[1]).join(' '))+'</p>';
     const ill=['홍란','천희','천월','음살','천형'];const where=[fi,mi,bi].filter(i=>i>=0).map(i=>({i,n:A.palaces[i].adjectiveStars.map(z=>z.name).filter(n=>ill.includes(n)).concat(A.palaces[i].boshi12==='병부'?['병부']:[])})).filter(o=>o.n.length);
     x+='<p><b>질병을 보는 별</b> · '+(where.length?where.map(o=>esc(pname(A.palaces[o.i]))+'에 '+esc([...new Set(o.n)].map(adjName).join('·'))).join(', ')+'이 있어요. 이 별들은 운에서 움직일 때만 드러나니, 아래 "언제 몸을 아껴야 할까"의 해를 함께 보세요.':'명궁·질액궁·신궁에 질병을 보는 별이 적어 큰 병치레는 적은 편이에요.')+'</p>';
+    {const fu=idxOf(palBy('부모')),b1=A.palaces[mi].earthlyBranch,b2=A.palaces[fu].earthlyBranch,LH=['자축','축자','오미','미오','인해','해인','묘술','술묘','진유','유진','사신','신사'];if(LH.includes(b1+b2))x+='<p><b>부모님과 닮은 몸</b> · 명궁과 부모궁이 육합('+esc(b1+'·'+b2)+')으로 묶여 부모님과 떼기 어려운 사이라, 좋은 체질도 약한 곳도 물려받기 쉬워요. 부모님이 앓았던 곳을 알아 두고 건강 검진을 꾸준히 받으세요.</p>'}
     const bs=[...inPal(bk),...A.palaces[bk].adjectiveStars].map(z=>z.name),bh=inPal(bk).some(z=>z.mutagen==='기');const calm=['영성','문곡','천허','지공','지겁','타라'].filter(n=>bs.includes(n));
 }
   if(k==='work'){const mi=idxOf(palBy('명궁'));const ms2=[...mn,...mainOf(mi).st.map(s=>s.name)];const J=[...new Set(ms2.map(n=>JOBS[n]).filter(Boolean))];
@@ -1915,7 +1986,13 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
       row('나이',esc(AGE[st0]||'또래')),
       row('경제력',rich&&!poor?'든든한 편이에요':poor&&!rich?'돈 관리는 함께 챙기세요':'평범한 편이에요'),
       row('어디서',(where.includes('천마')?'여행·출장·이사 중, 먼 곳':where.some(n=>n==='좌보'||n==='우필')?'친구·지인 소개':where.some(n=>n==='문창'||n==='문곡')?'공부·모임·동호회':where.some(n=>n==='천괴'||n==='천월')?'윗사람·어른 소개':'일터나 학교처럼 날마다 가는 곳')),
-      row('언제',(gl?gl:'다음 장 참고')+(late&&!early?' · 늦을수록 단단':early&&!late?' · 일찍 오는 편':''))].join('<br>')+'</p><p class="fbl" style="margin-top:8px;font-size:14px">'+(late&&!early?'결혼은 서두르지 않는 편이 좋아요. 오래 알고 지낸 사람과 맺어질 때 단단해요.':early&&!late?'인연이 일찍, 자주 와요. 오래 지켜본 뒤 결정하세요.':'인연이 오는 때는 평범한 편이에요.')+' <small style="color:var(--sub)">(나이와 인상은 별 풀이로 짐작한 참고값이에요.)</small></p></div>'}
+      row('언제',(gl?gl:'다음 장 참고')+(late&&!early?' · 늦을수록 단단':early&&!late?' · 일찍 오는 편':''))].join('<br>')+'</p><p class="fbl" style="margin-top:8px;font-size:14px">'+(late&&!early?'결혼은 서두르지 않는 편이 좋아요. 오래 알고 지낸 사람과 맺어질 때 단단해요.':early&&!late?'인연이 일찍, 자주 와요. 오래 지켜본 뒤 결정하세요.':'인연이 오는 때는 평범한 편이에요.')+' <small style="color:var(--sub)">(나이와 인상은 별 풀이로 짐작한 참고값이에요.)</small></p></div>';
+    {const r=[];if(has('천수'))r.push('천수(오래됨의 별)가 있어 위든 아래든 나이 차가 꽤 나는 짝과 인연이 깊어요.');
+     if(has('천형')||has('천요'))r.push((has('천형')&&has('천요')?'천형·천요':has('천형')?'천형':'천요')+'가 있어 짝과 성격·생각·나이 가운데 무언가가 크게 달라요. 다름을 맞추려 하기보다 인정할수록 편해요.');
+     if(has('경양'))r.push('경양은 다듬어져야 쓰이는 별이라, 마음을 준 사람이 둘이고 뒤의 인연이 더 나은 모양으로 나타나는 일이 많아요. 첫 연애가 어긋나도 너무 아파하지 않아도 돼요.');
+     const sq=setOf(fi).some(i=>(A.palaces[i].adjectiveStars||[]).some(s=>s.name==='천곡'||s.name==='천허')),ms3=mainOf(mi).st.map(s=>s.name),base=['무곡','파군','천상'].some(n=>ms3.includes(n))||['지공','지겁'].some(has)||[(fi+1)%12,(fi+11)%12].every(i=>inPal(i).some(s=>MINOR[s.name]==='b'));
+     if(sq&&base)r.push('천곡·천허가 비추고 바탕도 흔들리는 편이라 연애에서 감정의 굴곡을 겪기 쉬워요. 마음이 크게 흔들릴 때는 혼자 견디지 말고 가까운 사람이나 상담의 도움을 받으세요.');
+     if(r.length)x+='<p><b>부처궁의 작은 별</b> · '+esc(r.join(' '))+'</p>'}}
   if(k==='child'){const ss=inPal(fi).map(s=>s.name),ad=A.palaces[fi].adjectiveStars.map(s=>s.name);
     x+='<p>'+mn.map(n=>esc(STARK[n]||'')).filter(Boolean).join(' ')+'</p>';
     const ty=inPal(fi).find(s=>s.name==='태양'&&s.mutagen);if(ty)x+='<p>자녀궁 태양 화'+ty.mutagen+' · '+(ty.mutagen==='기'?'첫째 일에 마음 쓸 일이 생기기 쉬워요. 첫째에게 짐을 너무 지우지 마세요.':'첫째가 크게 잘된다고 봐요.')+'</p>';
@@ -1927,7 +2004,7 @@ function fieldDeep(k){const C=FBC[k],p=palBy(C.g),fi=idxOf(p),m=mainOf(fi),P=[];
   if(k==='study'){const gi=idxOf(palBy('관록')),mi=idxOf(palBy('명궁'));const ms2=[...mainOf(gi).st,...mainOf(mi).st].map(s=>s.name);const M=[...new Set(ms2.map(n=>MAJ[n]).filter(Boolean))];
     x+='<p>명궁·관록궁 별로 보면 <b>'+esc(M.slice(0,2).join(' / '))+'</b> 쪽 공부가 잘 맞아요.</p>';
     const set=[mi,gi,fi];const all=set.flatMap(inPal);const cnt=all.filter(s=>['문창','문곡','천괴','천월'].includes(s.name)||s.mutagen==='과').length;
-    x+='<p>'+(cnt>=3?'시험운이 강한 편이에요. 자격증·고시처럼 시험으로 길을 여는 공부가 잘 맞아요.':cnt>=1?'시험운은 보통이에요. 꾸준히 문제를 풀며 실전 감각을 길러 두면 결과가 따라와요.':'시험 한 번보다 실력과 작품, 경험으로 인정받는 쪽이 맞아요. 포트폴리오를 쌓아 두세요.')+'</p>';
+    x+='<p>'+(cnt>=3?'시험운이 강한 편이에요. 자격증·고시처럼 시험으로 길을 여는 공부가 잘 맞아요.':cnt>=1?'시험운은 보통이에요. 꾸준히 문제를 풀며 실전 감각을 길러 두면 결과가 따라와요.':'시험 한 번보다 실력과 작품, 경험으로 인정받는 쪽이 맞아요. 포트폴리오를 쌓아 두세요.')+(cnt&&set.some(i=>(A.palaces[i].adjectiveStars||[]).some(s=>s.name==='은광'||s.name==='천귀'))?' 은광·천귀가 귀인 별의 힘을 키워 시험에서 끌어 주는 손이 있어요.':'')+'</p>';
     x+='<p>'+esc(STUDY[mainOf(gi).st[0]?mainOf(gi).st[0].name:'']||'')+'</p>'}
   P.push([Q[1],'',x]);
   if(k==='health')P.push(['마음은 어떤가요?','몸만큼 마음도 챙겨야 오래 건강해요.',mindHTML(cur)]);
